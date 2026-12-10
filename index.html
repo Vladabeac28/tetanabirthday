@@ -188,10 +188,10 @@
         }
 
         /* ==========================================================================
-           ВХІДНЕ ВІКНО WINDOWS 95 (SPLASH MODAL) ТА ТЕМИ КАСЕТ
+           ВХІДНЕ ВІКНО WINDOWS LIVE MESSENGER (ЧЕРВОНИЙ СТИЛЬ) ТА ТЕМИ КАСЕТ
            ========================================================================== */
         #entry-modal {
-            background: rgba(92, 36, 60, 0.45);
+            background: rgba(92, 36, 60, 0.48);
             backdrop-filter: blur(6px);
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
@@ -199,6 +199,34 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none !important;
+        }
+
+        /* Стиль вікна Windows Live Messenger (глянсове червоно-перламутрове) */
+        .wlm-toast {
+            background: linear-gradient(180deg, #fff5f7 0%, #ffe0e6 55%, #ffd1db 100%);
+            border: 2px solid #f43f5e;
+            box-shadow: 0 14px 34px rgba(190, 18, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .wlm-red-bar {
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 52%, #be123c 100%);
+            border-bottom: 1px solid #9f1239;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        /* Глянсова об'ємна рамка для фото котика зліва як у WLM */
+        .wlm-avatar-frame {
+            background: linear-gradient(145deg, #ffffff 0%, #fda4af 45%, #e11d48 100%);
+            padding: 4px;
+            border-radius: 14px;
+            border: 1.5px solid #be123c;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes wlmPopIn {
+            0% { opacity: 0; transform: translate(18px, 16px) scale(0.92); }
+            100% { opacity: 1; transform: translate(0, 0) scale(1); }
+        }
+        .wlm-pop-anim {
+            animation: wlmPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         /* Леопардовий акцент для касети у розділі «Факти» */
@@ -232,25 +260,81 @@
 <body class="p-3 sm:p-6 pb-16 relative">
 
     <!-- ==========================================================================
-         ВХІДНЕ МОДАЛЬНЕ ВІКНО У СТИЛІ WINDOWS 95 (БЕЗ СМАЙЛИКІВ)
+         ВХІДНЕ МОДАЛЬНЕ ВІКНО У СТИЛІ WINDOWS LIVE MESSENGER (ЧЕРВОНА ПАЛІТРА)
          ========================================================================== -->
     <div id="entry-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="win95-window rounded-xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div class="win95-titlebar px-3.5 py-2 flex items-center justify-between text-white">
-                <span class="font-pixel text-[10px] tracking-wide">BIRTHDAY_18.EXE</span>
-                <span class="bg-pink-100 text-pink-900 font-black text-xs w-5 h-5 flex items-center justify-center rounded-sm border border-white select-none">_</span>
-            </div>
-            <div class="p-6 sm:p-8 text-center bg-[#fff5f9]">
-                <div class="inline-block bg-pink-100 border border-pink-300 text-pink-700 font-pixel text-[9px] px-3 py-1 rounded-full mb-4">
-                    SYSTEM NOTIFICATION
+        <div class="relative max-w-md w-full">
+
+            <!-- 1. ОСНОВНЕ ВІКНО WINDOWS LIVE MESSENGER -->
+            <div id="wlm-main-window" class="wlm-toast rounded-2xl overflow-hidden transition duration-200">
+                <!-- Червона глянсова верхня полоска з хрестиком -->
+                <div class="wlm-red-bar px-3.5 py-2 flex items-center justify-between text-white select-none">
+                    <div class="flex items-center gap-2">
+                        <!-- Іконка-силует месенджера у червоно-рожевих тонах -->
+                        <span class="w-4 h-4 rounded-full bg-white/95 text-rose-600 font-black text-[10px] flex items-center justify-center shadow-xs">
+                            M
+                        </span>
+                        <span class="font-bold text-xs sm:text-sm tracking-tight drop-shadow-xs">
+                            Windows Live Messenger
+                        </span>
+                    </div>
+                    <button id="btn-wlm-main-close" onclick="handleMainWlmClose()" aria-label="Закрити" title="Закрити" class="cursor-pointer w-6 h-6 rounded-md bg-white/20 hover:bg-white/35 active:bg-rose-900/40 text-white font-black text-sm flex items-center justify-center border border-white/40 transition">
+                        ✕
+                    </button>
                 </div>
-                <h2 class="font-bubble text-2xl sm:text-3xl text-pink-600 leading-snug mb-6">
-                    18-річчя настало, вітаємо
-                </h2>
-                <button id="btn-open-gift" onclick="enterCelebration()" class="win95-btn cursor-pointer bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-extrabold text-sm sm:text-base px-7 py-3 rounded-xl shadow-md active:scale-95 transition">
-                    Відкрити подарунок
-                </button>
+
+                <!-- Контент основного вікна: зліва фото котика у рамці, справа повідомлення та кнопка -->
+                <div class="p-5 flex items-center gap-4">
+                    <div class="wlm-avatar-frame shrink-0 w-20 h-20 sm:w-24 sm:h-24 relative">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=240&q=80" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFE4E6/E11D48?text=Kitty';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
+                        <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-rose-500 border-2 border-white shadow-xs"></span>
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 mb-0.5">
+                            Нове повідомлення
+                        </div>
+                        <h2 class="font-extrabold text-lg sm:text-xl text-rose-950 leading-snug mb-3.5">
+                            18-річчя настало, вітаємо
+                        </h2>
+                        <button id="btn-open-gift" onclick="handleOpenGiftClick()" class="cursor-pointer bg-gradient-to-b from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-rose-300 shadow-md active:scale-95 transition">
+                            Відкрити подарунок
+                        </button>
+                    </div>
+                </div>
             </div>
+
+            <!-- 2. ДРУГЕ ВІКНО-ПОВІДОМЛЕННЯ ПОВЕРХ ЗБОКУ (З'ЯВЛЯЄТЬСЯ ПРИ НАТИСКАННІ ХРЕСТИКА) -->
+            <div id="wlm-warning-window" class="hidden wlm-toast rounded-2xl overflow-hidden w-72 sm:w-80 absolute -bottom-14 right-0 sm:-right-8 z-20 shadow-2xl">
+                <div class="wlm-red-bar px-3 py-1.5 flex items-center justify-between text-white select-none">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-white/95 text-rose-600 font-black text-[9px] flex items-center justify-center">
+                            !
+                        </span>
+                        <span class="font-bold text-xs tracking-tight">
+                            Windows Live Messenger
+                        </span>
+                    </div>
+                    <button id="btn-wlm-warn-close" onclick="closeWarningWlm()" aria-label="Закрити попередження" title="Закрити" class="cursor-pointer w-5 h-5 rounded bg-white/20 hover:bg-white/35 text-white font-black text-xs flex items-center justify-center border border-white/40 transition">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="p-4 flex items-center gap-3.5 bg-gradient-to-b from-white to-rose-50">
+                    <div class="wlm-avatar-frame shrink-0 w-16 h-16">
+                        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/160x160/FFE4E6/E11D48?text=Cat';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-extrabold text-sm sm:text-base text-rose-950 leading-snug">
+                            Ні, треба отримати подарунок
+                        </p>
+                        <p class="text-[11px] font-bold text-rose-600 mt-1">
+                            Закрий це вікно хрестиком, щоб продовжити
+                        </p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -746,41 +830,69 @@
         });
 
         function spawnCursorSparkle(x, y) {
-            const el = document.createElement('span');
-            el.className = 'cursor-sparkle';
-            el.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
-            el.style.left = x + 'px';
-            el.style.top = y + 'px';
-            el.style.fontSize = (12 + Math.random() * 8) + 'px';
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 850);
+            const span = document.createElement('span');
+            span.className = 'cursor-sparkle text-sm sm:text-base';
+            span.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
+            span.style.left = x + 'px';
+            span.style.top = y + 'px';
+            document.body.appendChild(span);
+            setTimeout(() => span.remove(), 860);
         }
 
         /* ==========================================================================
-           2. ФОНОВА МУЗИКА ПРИ ВХОДІ (INTRO.MP3), MUTE ТА ОКРЕМІ КАСЕТИ В РОЗДІЛАХ
+           2. СТАН АУДІО, ВХІДНЕ ВІКНО WLM ТА КАСЕТИ РОЗДІЛІВ
            ========================================================================== */
         const introAudioEl = document.getElementById('intro-audio-player');
-
         let isGlobalMuted = false;
         let isIntroPlaying = false;
-        let activeSectionCassette = null; // 'facts' | 'oracle' | 'coupons' | null
+        let activeSectionCassette = null;
         let chiptuneTimer = null;
         let chiptuneStep = 0;
 
-        // Мелодії для синтезованого фолбеку (якщо локальний .mp3 ще не поклали поруч з index.html)
         const fallbackMelodies = {
-            intro: [
-                261.63, 261.63, 293.66, 261.63, 349.23, 329.63,
-                261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
-                261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66,
-                466.16, 466.16, 440.00, 349.23, 392.00, 349.23
-            ],
-            facts: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33],
-            oracle: [440.00, 523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 523.25],
-            coupons: [587.33, 739.99, 880.00, 739.99, 987.77, 880.00, 739.99, 659.25]
+            intro: [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 261.63, 261.63, 293.66, 261.63, 392.00, 349.23],
+            facts: [329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66],
+            oracle: [293.66, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 349.23],
+            coupons: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63]
         };
 
-        // 1. Вхід у свято по натисканню «Відкрити подарунок»
+        // 1. Вхід у свято по натисканню «Відкрити подарунок» та логіка хрестиків WLM
+        let isWarningWlmOpen = false;
+
+        function handleMainWlmClose() {
+            const warnWin = document.getElementById('wlm-warning-window');
+            const mainWin = document.getElementById('wlm-main-window');
+            isWarningWlmOpen = true;
+
+            warnWin.classList.remove('hidden', 'wlm-pop-anim');
+            void warnWin.offsetWidth;
+            warnWin.classList.add('wlm-pop-anim');
+
+            // Візуально приглушуємо основне вікно, доки не закриють бічне попередження
+            mainWin.classList.add('opacity-60', 'pointer-events-none');
+        }
+
+        function closeWarningWlm() {
+            const warnWin = document.getElementById('wlm-warning-window');
+            const mainWin = document.getElementById('wlm-main-window');
+            isWarningWlmOpen = false;
+
+            warnWin.classList.add('hidden');
+            mainWin.classList.remove('opacity-60', 'pointer-events-none');
+        }
+
+        function handleOpenGiftClick() {
+            // Якщо відкрите бічне вікно «Ні, треба отримати подарунок» — не пускаємо далі, доки його не закриють хрестиком
+            if (isWarningWlmOpen) {
+                const warnWin = document.getElementById('wlm-warning-window');
+                warnWin.classList.remove('wlm-pop-anim');
+                void warnWin.offsetWidth;
+                warnWin.classList.add('wlm-pop-anim');
+                return;
+            }
+            enterCelebration();
+        }
+
         function enterCelebration() {
             const modal = document.getElementById('entry-modal');
             modal.classList.add('modal-hidden');
