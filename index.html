@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Bestie! 🎀 Y2K Scrapbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&family=Press+Start+2P&family=Rubik+Bubbles&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           БАЗОВІ СТИЛІ ТА ПАСТЕЛЬНА ШАХІВНИЦЯ (GINGHAM)
+           ========================================================================== */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #ffe6f0;
+            background-image:
+                linear-gradient(90deg, rgba(255, 182, 213, 0.38) 50%, transparent 50%),
+                linear-gradient(rgba(255, 182, 213, 0.38) 50%, transparent 50%);
+            background-size: 44px 44px;
+            color: #5c243c;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-bubble { font-family: 'Rubik Bubbles', cursive; }
+        .font-hand { font-family: 'Caveat', cursive; }
+        .font-pixel { font-family: 'Press Start 2P', monospace; }
+
+        /* Ефект вирізаної паперової наліпки */
+        .die-cut {
+            border: 4px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(214, 51, 132, 0.18), 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Скотч (Washi Tape) — строго не перехоплює кліки */
+        .washi-tape {
+            pointer-events: none !important;
+            background: rgba(255, 158, 198, 0.72);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(255, 255, 255, 0.8);
+            border-right: 2px dashed rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Декоративні фонові шари та сліди курсора — строго без блокування кліків */
+        #confetti-canvas, .cursor-sparkle, .bg-float-sticker {
+            pointer-events: none !important;
+        }
+
+        /* Анімація сліду курсора */
+        @keyframes sparkleFloat {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7) rotate(0deg); }
+            100% { opacity: 0; transform: translate(-50%, -140%) scale(1.25) rotate(25deg); }
+        }
+        .cursor-sparkle {
+            position: fixed;
+            z-index: 9999;
+            user-select: none;
+            animation: sparkleFloat 0.85s ease-out forwards;
+        }
+
+        /* Плавне погойдування фонових наліпок */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-10px) rotate(4deg); }
+        }
+        .bg-float-sticker {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        /* ==========================================================================
+           WINDOWS 95 UI СТИЛІ
+           ========================================================================== */
+        .win95-window {
+            background: #f3e6ec;
+            border-top: 3px solid #ffffff;
+            border-left: 3px solid #ffffff;
+            border-right: 3px solid #8c5c72;
+            border-bottom: 3px solid #8c5c72;
+            box-shadow: 4px 4px 0px rgba(140, 92, 114, 0.25);
+        }
+        .win95-titlebar {
+            background: linear-gradient(90deg, #ff66a3 0%, #c084fc 100%);
+            cursor: grab;
+            user-select: none;
+        }
+        .win95-titlebar:active {
+            cursor: grabbing;
+        }
+        .win95-btn {
+            background: #ffeef5;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #9e6b82;
+            border-bottom: 2px solid #9e6b82;
+            transition: transform 0.08s ease;
+        }
+        .win95-btn:active {
+            border-top: 2px solid #9e6b82;
+            border-left: 2px solid #9e6b82;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            transform: translate(1px, 1px);
+        }
+
+        /* ==========================================================================
+           КАСЕТНИЙ ПЛЕЄР (C90)
+           ========================================================================== */
+        @keyframes spinReel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .reel-spinning {
+            animation: spinReel 2.4s linear infinite;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(15%); }
+            50% { transform: translateX(-15%); }
+            100% { transform: translateX(15%); }
+        }
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .marquee-active {
+            animation: marqueeScroll 6s ease-in-out infinite;
+        }
+
+        /* ==========================================================================
+           БЛОКНОТ В ЛІНІЙКУ ТА ПЛАВНІ ПЕРЕХОДИ МІЖ ВКЛАДКАМИ
+           ========================================================================== */
+        .notebook-paper {
+            background-color: #fffcfd;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 29px,
+                #ffd6e7 30px
+            );
+            background-position: 0 12px;
+        }
+
+        @keyframes pageFlipIn {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98) rotate(-0.6deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+        .page-animate {
+            animation: pageFlipIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 3D перевертання карток Оракула */
+        .oracle-card {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .oracle-card.flipped {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        /* Штамп "ВИКОРИСТАНО" на купонах */
+        @keyframes stampSlam {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(2.4) rotate(-25deg); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(0.92) rotate(-12deg); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-14deg); }
+        }
+        .coupon-stamp {
+            animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Фільтри цифрової камери Y2K */
+        .cam-filter-normal { filter: none; }
+        .cam-filter-pink { filter: contrast(1.08) saturate(1.25) sepia(0.18) hue-rotate(-18deg) brightness(1.05); }
+        .cam-filter-retro { filter: contrast(1.18) saturate(0.85) sepia(0.32) brightness(1.02); }
+        .cam-filter-dream { filter: contrast(0.96) saturate(1.3) brightness(1.1) drop-shadow(0 0 6px rgba(255,182,213,0.8)); }
+
+        /* Підсвітка тексту в режимі редагування */
+        [contenteditable="true"] {
+            outline: 2px dashed #ec4899;
+            background-color: rgba(255, 240, 246, 0.9);
+            border-radius: 6px;
+            padding: 1px 4px;
+            cursor: text;
+        }
+
+        /* ==========================================================================
+           ВХІДНЕ ВІКНО WINDOWS 95 (SPLASH MODAL) ТА ТЕМИ КАСЕТ
+           ========================================================================== */
+        #entry-modal {
+            background: rgba(92, 36, 60, 0.45);
+            backdrop-filter: blur(6px);
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #entry-modal.modal-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none !important;
+        }
+
+        /* Леопардовий акцент для касети у розділі «Факти» */
+        .cassette-theme-facts {
+            background:
+                radial-gradient(circle at 20% 25%, rgba(190, 24, 93, 0.16) 4px, transparent 5px),
+                radial-gradient(circle at 75% 65%, rgba(190, 24, 93, 0.16) 5px, transparent 6px),
+                radial-gradient(circle at 45% 80%, rgba(157, 23, 77, 0.14) 3px, transparent 4px),
+                linear-gradient(135deg, #fecdd3 0%, #fbcfe8 50%, #fda4af 100%);
+            background-size: 36px 36px, 42px 42px, 30px 30px, 100% 100%;
+        }
+
+        /* Містична лавандово-зоряна тема касети для «Оракула» */
+        .cassette-theme-oracle {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 1.5px, transparent 2px),
+                radial-gradient(circle at 82% 30%, rgba(255, 255, 255, 0.85) 2px, transparent 2.5px),
+                radial-gradient(circle at 60% 78%, rgba(255, 255, 255, 0.75) 1.5px, transparent 2px),
+                linear-gradient(135deg, #e9d5ff 0%, #c4b5fd 50%, #ddd6fe 100%);
+        }
+
+        /* Ніжна пастельно-блакитна / полунично-вершкова тема касети для «Купонів» */
+        .cassette-theme-coupons {
+            background:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+                linear-gradient(135deg, #bae6fd 0%, #fce7f3 55%, #e0f2fe 100%);
+            background-size: 24px 24px, 100% 100%;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 pb-16 relative">
+
+    <!-- ==========================================================================
+         ВХІДНЕ МОДАЛЬНЕ ВІКНО У СТИЛІ WINDOWS 95 (БЕЗ СМАЙЛИКІВ)
+         ========================================================================== -->
+    <div id="entry-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="win95-window rounded-xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="win95-titlebar px-3.5 py-2 flex items-center justify-between text-white">
+                <span class="font-pixel text-[10px] tracking-wide">BIRTHDAY_18.EXE</span>
+                <span class="bg-pink-100 text-pink-900 font-black text-xs w-5 h-5 flex items-center justify-center rounded-sm border border-white select-none">_</span>
+            </div>
+            <div class="p-6 sm:p-8 text-center bg-[#fff5f9]">
+                <div class="inline-block bg-pink-100 border border-pink-300 text-pink-700 font-pixel text-[9px] px-3 py-1 rounded-full mb-4">
+                    SYSTEM NOTIFICATION
+                </div>
+                <h2 class="font-bubble text-2xl sm:text-3xl text-pink-600 leading-snug mb-6">
+                    18-річчя настало, вітаємо
+                </h2>
+                <button id="btn-open-gift" onclick="enterCelebration()" class="win95-btn cursor-pointer bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-extrabold text-sm sm:text-base px-7 py-3 rounded-xl shadow-md active:scale-95 transition">
+                    Відкрити подарунок
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         ФІКСОВАНА КНОПКА ВИМКНЕННЯ ЗВУКУ (MUTE) + ШВИДКИЙ ТЕСТ ФОНОВОЇ МЕЛОДІЇ ЗБОКУ
+         ========================================================================== -->
+    <div class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-2 group">
+        <button id="btn-global-mute" onclick="toggleGlobalMute()" aria-label="Вимкнути або увімкнути звук" title="Вимкнути / увімкнути звук" class="win95-btn cursor-pointer w-12 h-12 rounded-2xl flex items-center justify-center text-pink-700 hover:bg-pink-100 shadow-lg transition active:scale-95">
+            <!-- Іконка активного динаміка -->
+            <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <!-- Іконка перекресленого динаміка -->
+            <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+        </button>
+
+        <!-- Спливаюча кнопка перевірки локального intro.mp3 ще до заливки на GitHub -->
+        <label for="intro-test-upload" title="Перевірити свій файл intro.mp3 прямо зараз" class="win95-btn cursor-pointer opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold text-pink-800 bg-white/95 shadow-md transition whitespace-nowrap flex items-center gap-1">
+            <span>🎵</span>
+            <span>Тест intro.mp3</span>
+        </label>
+        <input id="intro-test-upload" type="file" accept="audio/*" class="hidden" onchange="handleIntroTestUpload(event)">
+    </div>
+
+    <!-- Прихований аудіоплеєр для вступного треку intro.mp3 (перейменуй свій mp3 у intro.mp3 поруч з index.html) -->
+    <audio id="intro-audio-player" src="intro.mp3" preload="auto" loop class="hidden"></audio>
+
+    <!-- Полотно для плавного 5-секундного конфетті (pointer-events: none гарантовано) -->
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full z-50 pointer-events-none"></canvas>
+
+    <!-- Декоративні фонові стікери (pointer-events: none) -->
+    <div class="bg-float-sticker fixed top-20 left-3 text-3xl opacity-45 z-0 hidden xl:block">🍓</div>
+    <div class="bg-float-sticker fixed bottom-16 left-6 text-4xl opacity-45 z-0 hidden xl:block" style="animation-delay: 1.5s;">🧸</div>
+    <div class="bg-float-sticker fixed top-28 right-5 text-3xl opacity-45 z-0 hidden xl:block" style="animation-delay: 2.3s;">🦋</div>
+    <div class="bg-float-sticker fixed bottom-20 right-6 text-4xl opacity-45 z-0 hidden xl:block" style="animation-delay: 0.8s;">🍰</div>
+
+    <!-- ==========================================================================
+         ВЕРХНЯ ПАНЕЛЬ З ЗАГОЛОВКОМ ТА КНОПКАМИ КЕРУВАННЯ
+         ========================================================================== -->
+    <header class="max-w-6xl mx-auto mb-6 relative z-20">
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-5 die-cut flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Заголовок-наліпка -->
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <span class="text-3xl sm:text-4xl select-none">🎂</span>
+                <div>
+                    <div class="inline-block bg-pink-100 text-pink-600 font-pixel text-[9px] px-2.5 py-1 rounded-full mb-1">
+                        ★ EDITION 18th BIRTHDAY SCRAPBOOK ★
+                    </div>
+                    <h1 class="editable-text font-bubble text-2xl sm:text-4xl text-pink-500 tracking-wide drop-shadow-sm">
+                        HAPPY 18th BIRTHDAY, BESTIE! 🎀
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Панель інтерактивних кнопок -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button id="btn-dopamine" onclick="triggerSlowDopamine()" class="cursor-pointer bg-gradient-to-r from-pink-500 via-rose-400 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-white shadow-md active:scale-95 transition flex items-center gap-1.5">
+                    <span>✨</span>
+                    <span>Екстрений дофамін</span>
+                </button>
+
+                <button id="btn-edit-mode" onclick="toggleEditMode()" class="cursor-pointer bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-pink-300 shadow-sm active:scale-95 transition flex items-center gap-1.5">
+                    <span>✏️</span>
+                    <span id="edit-btn-label">Редагувати тексти</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         ОСНОВНА СІТКА СКРАПБУКІНГУ (2 КОЛОНКИ)
+         ========================================================================== -->
+    <main class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
+
+        <!-- ======================================================================
+             ЛІВА КОЛОНКА: КАМЕРА + ПОЛАРОЇД, WINDOWS 95 ERROR ТА VIBE CHECK (БЕЗ КАСЕТИ!)
+             ====================================================================== -->
+        <div class="lg:col-span-5 space-y-6">
+
+            <!-- 1. ЦИФРОВА КАМЕРА Y2K + ПОЛАРОЇД ДЛЯ ВАШИХ ФОТО -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+                <!-- Цифрова камера -->
+                <div class="bg-gradient-to-br from-sky-200 via-blue-100 to-pink-200 rounded-3xl p-4 die-cut relative">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block animate-pulse"></span>
+                            <span class="font-pixel text-[9px] text-sky-900">DIGICAM Y2K</span>
+                        </div>
+                        <button onclick="cycleCameraFilter()" class="cursor-pointer bg-white/90 hover:bg-white text-sky-800 font-extrabold text-[11px] px-2.5 py-1 rounded-full border border-sky-300 shadow-sm active:scale-95 transition">
+                            🎨 Фільтр: <span id="filter-name">Normal</span>
+                        </button>
+                    </div>
+
+                    <label for="cam-photo-input" class="block relative aspect-[4/3] bg-pink-50 rounded-2xl border-4 border-slate-700 overflow-hidden cursor-pointer group">
+                        <img id="cam-photo-img" src="https://placehold.co/400x300/FFD1DC/D63384?text=Тицьни,+щоб+додати+наше+фото!+📸" alt="Наше фото" class="w-full h-full object-cover cam-filter-normal transition duration-300">
+                        <div class="absolute inset-0 bg-pink-500/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+                            <span class="bg-white text-pink-700 font-extrabold text-xs px-3 py-1.5 rounded-full shadow">📷 Обрати фото</span>
+                        </div>
+                        <span class="absolute top-2 left-2 font-pixel text-[8px] text-white bg-black/45 px-1.5 py-0.5 rounded pointer-events-none">REC ●</span>
+                        <span class="absolute bottom-2 right-2 font-pixel text-[8px] text-yellow-200 bg-black/45 px-1.5 py-0.5 rounded pointer-events-none">2005/12/05</span>
+                    </label>
+                    <input id="cam-photo-input" type="file" accept="image/*" class="hidden" onchange="loadImagePreview(event, 'cam-photo-img')">
+                </div>
+
+                <!-- Полароїд на скотчі -->
+                <div class="bg-white rounded-2xl p-3.5 pb-4 die-cut relative transform -rotate-1 hover:rotate-0 transition">
+                    <div class="washi-tape w-24 h-6 -top-3 left-1/2 -translate-x-1/2 absolute rounded-sm"></div>
+                    <label for="polaroid-photo-input" class="block relative aspect-[4/3] bg-pink-50 rounded-xl overflow-hidden cursor-pointer group border border-pink-100">
+                        <img id="polaroid-photo-img" src="https://placehold.co/400x300/FFE4E6/E11D48?text=Наш+вайб+2026+✨" alt="Полароїд" class="w-full h-full object-cover transition duration-300">
+                        <div class="absolute inset-0 bg-pink-500/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+                            <span class="bg-white text-pink-700 font-extrabold text-xs px-3 py-1.5 rounded-full shadow">🖼️ Змінити фото</span>
+                        </div>
+                    </label>
+                    <input id="polaroid-photo-input" type="file" accept="image/*" class="hidden" onchange="loadImagePreview(event, 'polaroid-photo-img')">
+                    <p class="editable-text font-hand text-2xl text-center text-pink-700 mt-2 font-bold">
+                        Besties forever &amp; ever 💕
+                    </p>
+                </div>
+            </section>
+
+            <!-- 2. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 (SYSTEM ERROR) -->
+            <section id="win95-error-box" class="win95-window rounded-lg overflow-hidden relative select-none">
+                <div id="win95-drag-handle" class="win95-titlebar px-3 py-1.5 flex items-center justify-between text-white">
+                    <span class="font-pixel text-[9px] tracking-tight">System_Error.exe</span>
+                    <button onclick="spawnMiniHeartBurst(event)" class="cursor-pointer bg-pink-100 text-pink-900 font-black text-xs w-5 h-5 flex items-center justify-center rounded-sm border border-white">
+                        ×
+                    </button>
+                </div>
+
+                <div class="p-4">
+                    <div class="flex items-start gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-rose-500 text-white font-black text-xl flex items-center justify-center shrink-0 border-2 border-white shadow">
+                            !
+                        </div>
+                        <p class="editable-text text-xs sm:text-sm font-bold text-pink-950 leading-snug">
+                            <strong>System Error:</strong> Виявлено критичний рівень краси, харизми та гумору. Недоліків не знайдено!
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-3 relative min-h-[38px]">
+                        <button onclick="acceptWin95Error(event)" class="win95-btn cursor-pointer px-4 py-1.5 text-xs font-extrabold text-pink-900 rounded">
+                            ОК 💖
+                        </button>
+                        <button id="btn-dodge" onmouseover="dodgeIgnoreButton()" onclick="dodgeIgnoreButton()" class="win95-btn cursor-pointer px-4 py-1.5 text-xs font-extrabold text-slate-600 rounded transition-transform duration-150">
+                            Ігнорувати
+                        </button>
+                    </div>
+                    <p id="win95-feedback" class="text-center text-[11px] font-bold text-pink-600 mt-2 hidden"></p>
+                </div>
+            </section>
+
+            <!-- 3. ІНДИКАТОР VIBE CHECK (WINDOWS 95) -->
+            <section class="win95-window rounded-lg p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-pixel text-[8px] text-pink-800">VIBE_CHECK_18.SYS</span>
+                    <span class="font-pixel text-[8px] text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">100% ICONIC</span>
+                </div>
+                <div class="w-full h-4 bg-white border-2 border-pink-300 rounded overflow-hidden p-0.5">
+                    <div class="h-full w-full bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 rounded-xs"></div>
+                </div>
+                <p class="editable-text text-[11px] font-bold text-pink-900 mt-1.5 text-center">
+                    Рівень головного персонажа: МАКСИМАЛЬНИЙ ✨
+                </p>
+            </section>
+        </div>
+
+        <!-- ======================================================================
+             ПРАВА КОЛОНКА: ІНТЕРАКТИВНИЙ БЛОКНОТ-ЩОДЕННИК З ВКЛАДКАМИ
+             ====================================================================== -->
+        <div class="lg:col-span-7">
+            <!-- Вкладки блокнота зверху -->
+            <nav class="flex flex-wrap gap-2 px-3 relative z-10">
+                <button id="tab-facts" onclick="switchNotebookTab('facts')" class="cursor-pointer bg-white text-pink-600 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white shadow-sm transition transform -translate-y-0.5">
+                    📋 Факти про тебе
+                </button>
+                <button id="tab-oracle" onclick="switchNotebookTab('oracle')" class="cursor-pointer bg-pink-200/90 hover:bg-pink-100 text-pink-800 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white/70 transition">
+                    🔮 Оракул на рік
+                </button>
+                <button id="tab-coupons" onclick="switchNotebookTab('coupons')" class="cursor-pointer bg-pink-200/90 hover:bg-pink-100 text-pink-800 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white/70 transition">
+                    🎟️ Купони бажань
+                </button>
+            </nav>
+
+            <!-- Сторінка блокнота в лінійку -->
+            <div class="notebook-paper rounded-3xl p-5 sm:p-7 die-cut relative min-h-[540px]">
+                <!-- Пружинки блокнота зліва -->
+                <div class="hidden sm:flex flex-col justify-between h-[85%] absolute left-2.5 top-8 pointer-events-none">
+                    <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
+                    <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
+                    <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
+                    <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
+                    <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
+                    <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
+                    <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
+                </div>
+
+                <div class="sm:pl-5">
+                    <!-- ==============================================================
+                         ВКЛАДКА 1: ФАКТИ, КАСЕТА CHERRY LEOPARD, СТАТИСТИКА ТА СКРЕТЧ-КАРТКА
+                         ============================================================== -->
+                    <div id="panel-facts" class="page-animate space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-pink-200 pb-3">
+                            <h2 class="editable-text font-hand text-3xl sm:text-4xl font-bold text-pink-600">
+                                Секретне досьє іменинниці 🌸
+                            </h2>
+                            <span class="bg-pink-100 text-pink-700 font-pixel text-[8px] px-2.5 py-1 rounded-full">
+                                FILE #001-BESTIE
+                            </span>
+                        </div>
+
+                        <!-- Окрема вбудована міні-касета C90 для розділу «Факти» (facts.mp3) -->
+                        <div class="cassette-theme-facts rounded-2xl p-3.5 border-2 border-white shadow-md">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-pixel text-[8px] text-pink-800 bg-white/85 px-2 py-0.5 rounded">🍒 CHERRY LEOPARD C90</span>
+                                <span id="status-facts" class="text-[11px] font-extrabold text-pink-800 bg-white/90 px-2 py-0.5 rounded-full">⏸ На паузі</span>
+                            </div>
+                            <div class="bg-white/95 border border-pink-300 rounded-xl p-2.5 flex items-center justify-between gap-3">
+                                <div id="reel-facts-l" class="w-9 h-9 rounded-full bg-pink-100 border-2 border-pink-400 flex items-center justify-center shrink-0">
+                                    <div class="w-3 h-3 rounded-full bg-pink-500"></div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div id="title-facts" class="font-hand text-lg font-bold text-pink-700 truncate">
+                                        🍒 Main Character Energy (facts.mp3)
+                                    </div>
+                                    <input id="prog-facts" type="range" min="0" max="100" value="0" oninput="seekSectionAudio('facts', this.value)" class="w-full accent-pink-500 cursor-pointer h-1 bg-pink-200 rounded">
+                                </div>
+                                <div id="reel-facts-r" class="w-9 h-9 rounded-full bg-pink-100 border-2 border-pink-400 flex items-center justify-center shrink-0">
+                                    <div class="w-3 h-3 rounded-full bg-pink-500"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button id="btn-play-facts" onclick="toggleSectionCassette('facts')" class="flex-1 cursor-pointer bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs py-1.5 px-3 rounded-xl shadow active:scale-95 transition">
+                                    ▶ Увімкнути вайб розділу
+                                </button>
+                                <label for="upload-facts" class="cursor-pointer bg-white/90 hover:bg-white text-pink-700 font-extrabold text-[11px] py-1.5 px-2.5 rounded-xl border border-dashed border-pink-400 transition">
+                                    📼 Свій MP3
+                                </label>
+                                <input id="upload-facts" type="file" accept="audio/*" class="hidden" onchange="uploadSectionAudio('facts', event)">
+                            </div>
+                            <audio id="audio-facts" src="facts.mp3" preload="metadata" class="hidden"></audio>
+                        </div>
+
+                        <!-- Картки кумедних фактів -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="bg-pink-50/95 border-2 border-pink-200 rounded-2xl p-3.5 shadow-xs">
+                                <div class="text-xs font-black text-pink-500 uppercase tracking-wider mb-1">⚡ Суперсила</div>
+                                <p class="editable-text text-sm font-bold text-pink-950">
+                                    Здатна перетворити звичайний похід у магазин на легендарну пригоду з сюжетними поворотами.
+                                </p>
+                            </div>
+
+                            <div class="bg-purple-50/95 border-2 border-purple-200 rounded-2xl p-3.5 shadow-xs">
+                                <div class="text-xs font-black text-purple-500 uppercase tracking-wider mb-1">👑 Головне правило</div>
+                                <p class="editable-text text-sm font-bold text-purple-950">
+                                    Спочатку робимо 47 фото для історії, і тільки потім їмо, поки не охололо.
+                                </p>
+                            </div>
+
+                            <div class="bg-amber-50/95 border-2 border-amber-200 rounded-2xl p-3.5 shadow-xs">
+                                <div class="text-xs font-black text-amber-600 uppercase tracking-wider mb-1">💬 Коронна фраза</div>
+                                <p class="editable-text text-sm font-bold text-amber-950">
+                                    «Я буквально на 5 хвилин зайду подивитися» (і виходиш з пакетами через 2 години).
+                                </p>
+                            </div>
+
+                            <div class="bg-sky-50/95 border-2 border-sky-200 rounded-2xl p-3.5 shadow-xs">
+                                <div class="text-xs font-black text-sky-600 uppercase tracking-wider mb-1">🧠 Секретний талант</div>
+                                <p class="editable-text text-sm font-bold text-sky-950">
+                                    Розуміємо одна одну з одного погляду, навіть у найабсурдніших ситуаціях.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Нижній блок: Генератор компліментів + Скретч-картка -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <!-- Генератор компліментів -->
+                            <div class="bg-gradient-to-br from-pink-100 to-rose-100 border-2 border-pink-300 rounded-2xl p-4 flex flex-col justify-between">
+                                <div>
+                                    <span class="font-pixel text-[8px] text-pink-600">LOVE GENERATOR</span>
+                                    <p id="compliment-display" class="text-sm font-extrabold text-pink-900 mt-2 min-h-[60px] transition-opacity duration-200">
+                                        Ти — людина-свято, з якою навіть мовчати смішно! 💖
+                                    </p>
+                                </div>
+                                <button onclick="generateRandomCompliment()" class="mt-3 cursor-pointer bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs py-2 px-3 rounded-xl shadow active:scale-95 transition">
+                                    💌 Ще комплімент!
+                                </button>
+                            </div>
+
+                            <!-- Скретч-картка -->
+                            <div class="bg-white border-2 border-purple-300 rounded-2xl p-4 flex flex-col justify-between">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-pixel text-[8px] text-purple-600">SCRATCH ME!</span>
+                                    <button onclick="resetScratchCard()" class="cursor-pointer text-[11px] font-bold text-purple-500 hover:underline">
+                                        Скинути
+                                    </button>
+                                </div>
+                                <div class="relative w-full h-24 rounded-xl overflow-hidden bg-gradient-to-r from-yellow-100 via-pink-100 to-purple-100 border border-pink-200 flex items-center justify-center p-2 text-center select-none">
+                                    <p class="editable-text font-extrabold text-xs sm:text-sm text-pink-700">
+                                        🎉 Ти виграла безлімітні обійми та святковий торт сьогодні!
+                                    </p>
+                                    <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-crosshair touch-none"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================================
+                         ВКЛАДКА 2: ОРАКУЛ НА РІК (КАСЕТА MYSTIC LAVENDER + КАРТКИ)
+                         ============================================================== -->
+                    <div id="panel-oracle" class="hidden space-y-4">
+                        <div class="bg-purple-100/90 border border-purple-200 rounded-2xl p-3 text-center">
+                            <p class="text-xs sm:text-sm font-extrabold text-purple-900">
+                                🔮 Натисни на кожну картку, щоб відкрити твоє передбачення на 18-й рік!
+                            </p>
+                        </div>
+
+                        <!-- Окрема вбудована міні-касета C90 для розділу «Оракул» (oracle.mp3) -->
+                        <div class="cassette-theme-oracle rounded-2xl p-3.5 border-2 border-white shadow-md">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-pixel text-[8px] text-purple-900 bg-white/85 px-2 py-0.5 rounded">🔮 MYSTIC LAVENDER C90</span>
+                                <span id="status-oracle" class="text-[11px] font-extrabold text-purple-900 bg-white/90 px-2 py-0.5 rounded-full">⏸ На паузі</span>
+                            </div>
+                            <div class="bg-white/95 border border-purple-300 rounded-xl p-2.5 flex items-center justify-between gap-3">
+                                <div id="reel-oracle-l" class="w-9 h-9 rounded-full bg-purple-100 border-2 border-purple-400 flex items-center justify-center shrink-0">
+                                    <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div id="title-oracle" class="font-hand text-lg font-bold text-purple-800 truncate">
+                                        🌙 Cosmic Destiny 18 (oracle.mp3)
+                                    </div>
+                                    <input id="prog-oracle" type="range" min="0" max="100" value="0" oninput="seekSectionAudio('oracle', this.value)" class="w-full accent-purple-500 cursor-pointer h-1 bg-purple-200 rounded">
+                                </div>
+                                <div id="reel-oracle-r" class="w-9 h-9 rounded-full bg-purple-100 border-2 border-purple-400 flex items-center justify-center shrink-0">
+                                    <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button id="btn-play-oracle" onclick="toggleSectionCassette('oracle')" class="flex-1 cursor-pointer bg-purple-500 hover:bg-purple-600 text-white font-extrabold text-xs py-1.5 px-3 rounded-xl shadow active:scale-95 transition">
+                                    ▶ Увімкнути магічний вайб
+                                </button>
+                                <label for="upload-oracle" class="cursor-pointer bg-white/90 hover:bg-white text-purple-800 font-extrabold text-[11px] py-1.5 px-2.5 rounded-xl border border-dashed border-purple-400 transition">
+                                    📼 Свій MP3
+                                </label>
+                                <input id="upload-oracle" type="file" accept="audio/*" class="hidden" onchange="uploadSectionAudio('oracle', event)">
+                            </div>
+                            <audio id="audio-oracle" src="oracle.mp3" preload="metadata" class="hidden"></audio>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Картка 1 -->
+                            <div onclick="flipOracleCard(this, 0)" class="oracle-card cursor-pointer bg-gradient-to-br from-pink-400 to-rose-500 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
+                                <span class="text-3xl mb-2">✨</span>
+                                <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #1</span>
+                                <p class="text-xs font-bold mt-2 opacity-90">Тицьни, щоб відкрити</p>
+                            </div>
+
+                            <!-- Картка 2 -->
+                            <div onclick="flipOracleCard(this, 1)" class="oracle-card cursor-pointer bg-gradient-to-br from-purple-400 to-pink-500 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
+                                <span class="text-3xl mb-2">🦋</span>
+                                <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #2</span>
+                                <p class="text-xs font-bold mt-2 opacity-90">Тицьни, щоб відкрити</p>
+                            </div>
+
+                            <!-- Картка 3 -->
+                            <div onclick="flipOracleCard(this, 2)" class="oracle-card cursor-pointer bg-gradient-to-br from-rose-400 to-amber-400 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
+                                <span class="text-3xl mb-2">🍓</span>
+                                <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #3</span>
+                                <p class="text-xs font-bold mt-2 opacity-90">Тицьни, щоб відкрити</p>
+                            </div>
+
+                            <!-- Картка 4 -->
+                            <div onclick="flipOracleCard(this, 3)" class="oracle-card cursor-pointer bg-gradient-to-br from-indigo-400 to-purple-500 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
+                                <span class="text-3xl mb-2">👑</span>
+                                <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #4</span>
+                                <p class="text-xs font-bold mt-2 opacity-90">Тицьни, щоб відкрити</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================================
+                         ВКЛАДКА 3: КУПОНИ БАЖАНЬ (КАСЕТА STRAWBERRY SKY + ШТАМПИ)
+                         ============================================================== -->
+                    <div id="panel-coupons" class="hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-pink-100/90 border border-pink-200 rounded-2xl p-3">
+                            <p class="text-xs font-extrabold text-pink-900">
+                                🎟️ Натисни на купон, щоб активувати його (поставити штамп)!
+                            </p>
+                            <button onclick="addNewCoupon()" class="cursor-pointer bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl shadow active:scale-95 transition">
+                                + Додати купон
+                            </button>
+                        </div>
+
+                        <!-- Окрема вбудована міні-касета C90 для розділу «Купони» (coupons.mp3) -->
+                        <div class="cassette-theme-coupons rounded-2xl p-3.5 border-2 border-white shadow-md">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-pixel text-[8px] text-sky-900 bg-white/85 px-2 py-0.5 rounded">🍓 STRAWBERRY SKY C90</span>
+                                <span id="status-coupons" class="text-[11px] font-extrabold text-sky-900 bg-white/90 px-2 py-0.5 rounded-full">⏸ На паузі</span>
+                            </div>
+                            <div class="bg-white/95 border border-sky-300 rounded-xl p-2.5 flex items-center justify-between gap-3">
+                                <div id="reel-coupons-l" class="w-9 h-9 rounded-full bg-sky-100 border-2 border-sky-400 flex items-center justify-center shrink-0">
+                                    <div class="w-3 h-3 rounded-full bg-sky-500"></div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div id="title-coupons" class="font-hand text-lg font-bold text-sky-800 truncate">
+                                        🍓 Sweet VIP Pass (coupons.mp3)
+                                    </div>
+                                    <input id="prog-coupons" type="range" min="0" max="100" value="0" oninput="seekSectionAudio('coupons', this.value)" class="w-full accent-sky-500 cursor-pointer h-1 bg-sky-200 rounded">
+                                </div>
+                                <div id="reel-coupons-r" class="w-9 h-9 rounded-full bg-sky-100 border-2 border-sky-400 flex items-center justify-center shrink-0">
+                                    <div class="w-3 h-3 rounded-full bg-sky-500"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button id="btn-play-coupons" onclick="toggleSectionCassette('coupons')" class="flex-1 cursor-pointer bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs py-1.5 px-3 rounded-xl shadow active:scale-95 transition">
+                                    ▶ Увімкнути затишний вайб
+                                </button>
+                                <label for="upload-coupons" class="cursor-pointer bg-white/90 hover:bg-white text-sky-800 font-extrabold text-[11px] py-1.5 px-2.5 rounded-xl border border-dashed border-sky-400 transition">
+                                    📼 Свій MP3
+                                </label>
+                                <input id="upload-coupons" type="file" accept="audio/*" class="hidden" onchange="uploadSectionAudio('coupons', event)">
+                            </div>
+                            <audio id="audio-coupons" src="coupons.mp3" preload="metadata" class="hidden"></audio>
+                        </div>
+
+                        <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Купон 1 -->
+                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-pink-100 to-rose-50 border-2 border-dashed border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-pixel text-[8px] text-pink-600">COUPON #01</span>
+                                    <span class="text-lg">☕</span>
+                                </div>
+                                <h3 class="editable-text font-extrabold text-sm text-pink-900">Кава / матча + десерт</h3>
+                                <p class="editable-text text-xs text-pink-800/80 mt-1">Повністю за мій рахунок у будь-який день, коли захочеш солоденького.</p>
+                            </div>
+
+                            <!-- Купон 2 -->
+                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-purple-100 to-pink-50 border-2 border-dashed border-purple-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-pixel text-[8px] text-purple-600">COUPON #02</span>
+                                    <span class="text-lg">🚕</span>
+                                </div>
+                                <h3 class="editable-text font-extrabold text-sm text-purple-900">Будь-яка авантюра</h3>
+                                <p class="editable-text text-xs text-purple-800/80 mt-1">Я погоджуюся на твою ідею без зайвих питань (навіть якщо це фотосесія о 7 ранку).</p>
+                            </div>
+
+                            <!-- Купон 3 -->
+                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-amber-100 to-pink-50 border-2 border-dashed border-amber-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-pixel text-[8px] text-amber-600">COUPON #03</span>
+                                    <span class="text-lg">📸</span>
+                                </div>
+                                <h3 class="editable-text font-extrabold text-sm text-amber-900">Особистий фотограф</h3>
+                                <p class="editable-text text-xs text-amber-800/80 mt-1">100 кадрів з різних ракурсів, поки не вийде той самий ідеальний для аватарки.</p>
+                            </div>
+
+                            <!-- Купон 4 -->
+                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-sky-100 to-purple-50 border-2 border-dashed border-sky-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-pixel text-[8px] text-sky-600">COUPON #04</span>
+                                    <span class="text-lg">🍿</span>
+                                </div>
+                                <h3 class="editable-text font-extrabold text-sm text-sky-900">Кіновечір + смаколики</h3>
+                                <p class="editable-text text-xs text-sky-800/80 mt-1">Ти обираєш фільм або серіал, я приношу улюблені снеки та плед.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+         ЧИСТИЙ JAVASCRIPT БЕЗ ДУБЛЮВАННЯ ТА ПОМИЛОК
+         ========================================================================== -->
+    <script>
+        /* ==========================================================================
+           1. АНІМОВАНИЙ СЛІД КУРСОРА (ЗІРОЧКИ ТА СЕРДЕЧКА БЕЗ БЛОКУВАННЯ КЛІКІВ)
+           ========================================================================== */
+        const sparkleIcons = ['✨', '💖', '🌸', '🎀', '⭐'];
+        let lastSparkleTime = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastSparkleTime < 95) return;
+            lastSparkleTime = now;
+            spawnCursorSparkle(e.clientX, e.clientY);
+        });
+
+        function spawnCursorSparkle(x, y) {
+            const el = document.createElement('span');
+            el.className = 'cursor-sparkle';
+            el.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.fontSize = (12 + Math.random() * 8) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 850);
+        }
+
+        /* ==========================================================================
+           2. ФОНОВА МУЗИКА ПРИ ВХОДІ (INTRO.MP3), MUTE ТА ОКРЕМІ КАСЕТИ В РОЗДІЛАХ
+           ========================================================================== */
+        const introAudioEl = document.getElementById('intro-audio-player');
+
+        let isGlobalMuted = false;
+        let isIntroPlaying = false;
+        let activeSectionCassette = null; // 'facts' | 'oracle' | 'coupons' | null
+        let chiptuneTimer = null;
+        let chiptuneStep = 0;
+
+        // Мелодії для синтезованого фолбеку (якщо локальний .mp3 ще не поклали поруч з index.html)
+        const fallbackMelodies = {
+            intro: [
+                261.63, 261.63, 293.66, 261.63, 349.23, 329.63,
+                261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
+                261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66,
+                466.16, 466.16, 440.00, 349.23, 392.00, 349.23
+            ],
+            facts: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33],
+            oracle: [440.00, 523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 523.25],
+            coupons: [587.33, 739.99, 880.00, 739.99, 987.77, 880.00, 739.99, 659.25]
+        };
+
+        // 1. Вхід у свято по натисканню «Відкрити подарунок»
+        function enterCelebration() {
+            const modal = document.getElementById('entry-modal');
+            modal.classList.add('modal-hidden');
+
+            // Повільний 5-секундний салют конфетті
+            triggerSlowDopamine();
+
+            // Автоматично запускаємо фонову мелодію intro.mp3
+            startIntroMusic();
+        }
+
+        function startIntroMusic() {
+            stopAllSectionCassettes();
+            stopFallbackChiptune();
+            isIntroPlaying = true;
+            introAudioEl.muted = isGlobalMuted;
+
+            const playPromise = introAudioEl.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Якщо файл intro.mp3 ще не лежить у папці поруч (наприклад, у прев'ю до заливки на GitHub), грає 8-бітна мелодія
+                    startFallbackChiptune(fallbackMelodies.intro, 'triangle', 380, null);
+                });
+            }
+        }
+
+        // Тестування свого локального intro.mp3 прямо в браузері до заливки на GitHub
+        function handleIntroTestUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            introAudioEl.src = URL.createObjectURL(file);
+            startIntroMusic();
+        }
+
+        // 2. Фіксована кнопка вимкнення / увімкнення всього звуку (Mute)
+        function toggleGlobalMute() {
+            isGlobalMuted = !isGlobalMuted;
+            introAudioEl.muted = isGlobalMuted;
+
+            ['facts', 'oracle', 'coupons'].forEach(sec => {
+                const el = document.getElementById(`audio-${sec}`);
+                if (el) el.muted = isGlobalMuted;
+            });
+
+            const iconOn = document.getElementById('icon-sound-on');
+            const iconOff = document.getElementById('icon-sound-off');
+
+            if (isGlobalMuted) {
+                iconOn.classList.add('hidden');
+                iconOff.classList.remove('hidden');
+            } else {
+                iconOn.classList.remove('hidden');
+                iconOff.classList.add('hidden');
+            }
+        }
+
+        // 3. Синтезований фолбек без зовнішніх файлів (враховує isGlobalMuted)
+        function startFallbackChiptune(notesArray, waveType, tempoMs, sectionName) {
+            stopFallbackChiptune();
+            chiptuneStep = 0;
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+
+            chiptuneTimer = setInterval(() => {
+                if (isGlobalMuted) return;
+                const freq = notesArray[chiptuneStep % notesArray.length];
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = waveType;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.075, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+
+                chiptuneStep++;
+                if (sectionName) {
+                    const prog = document.getElementById(`prog-${sectionName}`);
+                    if (prog) {
+                        prog.value = ((chiptuneStep % notesArray.length) / notesArray.length) * 100;
+                    }
+                }
+            }, tempoMs);
+        }
+
+        function stopFallbackChiptune() {
+            if (chiptuneTimer) {
+                clearInterval(chiptuneTimer);
+                chiptuneTimer = null;
+            }
+        }
+
+        // 4. Керування вбудованими міні-касетами всередині кожного розділу блокнота
+        function setSectionCassetteVisuals(sec, playing) {
+            const reelL = document.getElementById(`reel-${sec}-l`);
+            const reelR = document.getElementById(`reel-${sec}-r`);
+            const statusEl = document.getElementById(`status-${sec}`);
+            const btnEl = document.getElementById(`btn-play-${sec}`);
+
+            const defaultLabels = {
+                facts: '▶ Увімкнути вайб розділу',
+                oracle: '▶ Увімкнути магічний вайб',
+                coupons: '▶ Увімкнути затишний вайб'
+            };
+
+            if (playing) {
+                reelL.classList.add('reel-spinning');
+                reelR.classList.add('reel-spinning');
+                statusEl.textContent = '🎶 Грає касета';
+                btnEl.textContent = '⏸ Зупинити касету';
+            } else {
+                reelL.classList.remove('reel-spinning');
+                reelR.classList.remove('reel-spinning');
+                statusEl.textContent = '⏸ На паузі';
+                btnEl.textContent = defaultLabels[sec];
+            }
+        }
+
+        function stopAllSectionCassettes() {
+            stopFallbackChiptune();
+            ['facts', 'oracle', 'coupons'].forEach(sec => {
+                const el = document.getElementById(`audio-${sec}`);
+                if (el) el.pause();
+                setSectionCassetteVisuals(sec, false);
+            });
+            activeSectionCassette = null;
+        }
+
+        function toggleSectionCassette(sec) {
+            const targetAudio = document.getElementById(`audio-${sec}`);
+
+            // Якщо ця касета вже грає — ставимо її на паузу
+            if (activeSectionCassette === sec) {
+                stopAllSectionCassettes();
+                return;
+            }
+
+            // Ставимо фонову музику intro.mp3 на паузу, щоб треки не накладалися
+            introAudioEl.pause();
+            isIntroPlaying = false;
+            stopAllSectionCassettes();
+
+            activeSectionCassette = sec;
+            targetAudio.muted = isGlobalMuted;
+
+            const playPromise = targetAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    setSectionCassetteVisuals(sec, true);
+                }).catch(() => {
+                    // Фолбек-мелодія для розділу, якщо відповідний .mp3 ще не поклали поруч
+                    setSectionCassetteVisuals(sec, true);
+                    startFallbackChiptune(fallbackMelodies[sec], 'sine', 360, sec);
+                });
+            }
+        }
+
+        function uploadSectionAudio(sec, event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const audioEl = document.getElementById(`audio-${sec}`);
+            const titleEl = document.getElementById(`title-${sec}`);
+            audioEl.src = URL.createObjectURL(file);
+            titleEl.textContent = '🎵 ' + file.name;
+
+            // Одразу запускаємо завантажений трек
+            if (activeSectionCassette === sec) {
+                activeSectionCassette = null;
+            }
+            toggleSectionCassette(sec);
+        }
+
+        function seekSectionAudio(sec, val) {
+            const audioEl = document.getElementById(`audio-${sec}`);
+            if (audioEl && audioEl.duration) {
+                audioEl.currentTime = (val / 100) * audioEl.duration;
+            }
+        }
+
+        // Прив'язка прогрес-барів та події завершення для кожної з 3 касет у розділах
+        ['facts', 'oracle', 'coupons'].forEach(sec => {
+            const el = document.getElementById(`audio-${sec}`);
+            const prog = document.getElementById(`prog-${sec}`);
+            if (!el || !prog) return;
+
+            el.addEventListener('timeupdate', () => {
+                if (!el.duration) return;
+                prog.value = (el.currentTime / el.duration) * 100;
+            });
+
+            el.addEventListener('ended', () => {
+                setSectionCassetteVisuals(sec, false);
+                if (activeSectionCassette === sec) {
+                    activeSectionCassette = null;
+                }
+            });
+        });
+
+        /* ==========================================================================
+           3. ПОВІЛЬНИЙ 5-СЕКУНДНИЙ «ЕКСТРЕНИЙ ДОФАМІН» (НА CANVAS + ЗВУК)
+           ========================================================================== */
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function playSoftChime() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+                    gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.16 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.9);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.16);
+                    osc.stop(ctx.currentTime + i * 0.16 + 0.95);
+                });
+            } catch (e) {
+                // Ігноруємо, якщо браузер обмежив звук
+            }
+        }
+
+        function triggerSlowDopamine() {
+            playSoftChime();
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#ff66a3', '#ff99c8', '#c084fc', '#fde047', '#ffffff', '#fb7185'];
+            const emojis = ['💖', '✨', '🎀', '🌸', '👑'];
+
+            // Створюємо плавні, повільні частинки
+            for (let i = 0; i < 85; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * (canvas.height * 0.45),
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: 0.9 + Math.random() * 1.4, // Повільне падіння
+                    size: 7 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    emoji: Math.random() > 0.72 ? emojis[Math.floor(Math.random() * emojis.length)] : null,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.04,
+                    alpha: 1
+                });
+            }
+
+            if (!confettiAnimId) {
+                animateSlowConfetti();
+            }
+        }
+
+        function animateSlowConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiParticles.forEach((p) => {
+                p.x += p.vx + Math.sin(p.angle) * 0.6;
+                p.y += p.vy;
+                p.angle += p.spin;
+                if (p.y > canvas.height * 0.75) {
+                    p.alpha -= 0.012;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+
+                if (p.emoji) {
+                    ctx.font = `${p.size + 8}px sans-serif`;
+                    ctx.fillText(p.emoji, 0, 0);
+                } else {
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                }
+                ctx.restore();
+            });
+
+            confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < canvas.height + 30);
+
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateSlowConfetti);
+            } else {
+                confettiAnimId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        /* ==========================================================================
+           4. РЕЖИМ РЕДАГУВАННЯ ТЕКСТІВ НА СТОРІНЦІ
+           ========================================================================== */
+        let isEditMode = false;
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editables = document.querySelectorAll('.editable-text');
+            const btnLabel = document.getElementById('edit-btn-label');
+            const btn = document.getElementById('btn-edit-mode');
+
+            editables.forEach(el => {
+                el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+            });
+
+            if (isEditMode) {
+                btnLabel.textContent = 'Зберегти тексти';
+                btn.classList.replace('bg-pink-100', 'bg-emerald-200');
+                btn.classList.replace('text-pink-800', 'text-emerald-900');
+            } else {
+                btnLabel.textContent = 'Редагувати тексти';
+                btn.classList.replace('bg-emerald-200', 'bg-pink-100');
+                btn.classList.replace('text-emerald-900', 'text-pink-800');
+            }
+        }
+
+        /* ==========================================================================
+           5. ЦИФРОВА КАМЕРА Y2K (ФІЛЬТРИ + ЗАВАНТАЖЕННЯ ФОТО) ТА ПОЛАРОЇД
+           ========================================================================== */
+        const camFilters = [
+            { name: 'Normal', cls: 'cam-filter-normal' },
+            { name: 'Y2K Pink', cls: 'cam-filter-pink' },
+            { name: 'Retro 2005', cls: 'cam-filter-retro' },
+            { name: 'Soft Dream', cls: 'cam-filter-dream' }
+        ];
+        let currentFilterIdx = 0;
+
+        function cycleCameraFilter() {
+            const img = document.getElementById('cam-photo-img');
+            img.classList.remove(camFilters[currentFilterIdx].cls);
+            currentFilterIdx = (currentFilterIdx + 1) % camFilters.length;
+            img.classList.add(camFilters[currentFilterIdx].cls);
+            document.getElementById('filter-name').textContent = camFilters[currentFilterIdx].name;
+        }
+
+        function loadImagePreview(event, targetImgId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById(targetImgId).src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ==========================================================================
+           6. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 ТА КНОПКА-ВТІКАЧКА
+           ========================================================================== */
+        (function initDraggableWin95() {
+            const winBox = document.getElementById('win95-error-box');
+            const handle = document.getElementById('win95-drag-handle');
+            let isDragging = false;
+            let startX = 0, startY = 0, offsetX = 0, offsetY = 0;
+
+            handle.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX - offsetX;
+                startY = e.clientY - offsetY;
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                offsetX = e.clientX - startX;
+                offsetY = e.clientY - startY;
+                winBox.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+        })();
+
+        function dodgeIgnoreButton() {
+            const btn = document.getElementById('btn-dodge');
+            const randomX = (Math.random() - 0.5) * 90;
+            const randomY = (Math.random() - 0.5) * 36;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function acceptWin95Error(e) {
+            const fb = document.getElementById('win95-feedback');
+            fb.textContent = '💖 Підтверджено! Діагноз: офіційна ікона стилю.';
+            fb.classList.remove('hidden');
+            spawnMiniHeartBurst(e);
+        }
+
+        function spawnMiniHeartBurst(e) {
+            for (let i = 0; i < 8; i++) {
+                const ox = (Math.random() - 0.5) * 60;
+                const oy = (Math.random() - 0.5) * 60;
+                spawnCursorSparkle(e.clientX + ox, e.clientY + oy);
+            }
+        }
+
+        /* ==========================================================================
+           7. ПЕРЕМИКАННЯ ВКЛАДОК БЛОКНОТА З ПЛАВНОЮ АНІМАЦІЄЮ
+           ========================================================================== */
+        function switchNotebookTab(tabName) {
+            // При переході на інший розділ зупиняємо касету попереднього розділу, щоб не було накладання
+            if (activeSectionCassette && activeSectionCassette !== tabName) {
+                stopAllSectionCassettes();
+            }
+
+            const tabs = ['facts', 'oracle', 'coupons'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+
+                if (t === tabName) {
+                    btn.classList.remove('bg-pink-200/90', 'text-pink-800', 'border-white/70');
+                    btn.classList.add('bg-white', 'text-pink-600', 'border-white', '-translate-y-0.5');
+                    panel.classList.remove('hidden', 'page-animate');
+                    void panel.offsetWidth; // перезапуск CSS-анімації
+                    panel.classList.add('page-animate');
+                } else {
+                    btn.classList.add('bg-pink-200/90', 'text-pink-800', 'border-white/70');
+                    btn.classList.remove('bg-white', 'text-pink-600', 'border-white', '-translate-y-0.5');
+                    panel.classList.add('hidden');
+                }
+            });
+
+            if (tabName === 'facts') {
+                setTimeout(initScratchCard, 50);
+            }
+        }
+
+        /* ==========================================================================
+           8. ГЕНЕРАТОР КОМПЛІМЕНТІВ ТА ІНТЕРАКТИВНА СКРЕТЧ-КАРТКА
+           ========================================================================== */
+        const funCompliments = [
+            'Ти — людина-свято, з якою навіть мовчати смішно! 💖',
+            'Твій вайб настільки потужний, що заряджає телефон на 100% без кабелю ⚡',
+            'Навіть якби ми потрапили на безлюдний острів, ми б знайшли там кав’ярню і попліткували ☕',
+            'Ти робиш цей світ на 200% яскравішим просто своєю присутністю 🌸',
+            'Офіційно: ти найкращий подарунок долі у моєму житті! 👑'
+        ];
+        let complimentIdx = 0;
+
+        function generateRandomCompliment() {
+            complimentIdx = (complimentIdx + 1) % funCompliments.length;
+            const el = document.getElementById('compliment-display');
+            el.style.opacity = '0';
+            setTimeout(() => {
+                el.textContent = funCompliments[complimentIdx];
+                el.style.opacity = '1';
+            }, 150);
+        }
+
+        function initScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width || 240;
+            canvas.height = rect.height || 96;
+
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#f472b6');
+            grad.addColorStop(0.5, '#c084fc');
+            grad.addColorStop(1, '#fb7185');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Текст на скретч-шарі
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 13px Nunito, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('✨ Потри тут, щоб відкрити ✨', canvas.width / 2, canvas.height / 2 + 4);
+
+            let scratching = false;
+
+            const scratchAt = (clientX, clientY) => {
+                const bounds = canvas.getBoundingClientRect();
+                const x = clientX - bounds.left;
+                const y = clientY - bounds.top;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 16, 0, Math.PI * 2);
+                ctx.fill();
+            };
+
+            canvas.onmousedown = (e) => { scratching = true; scratchAt(e.clientX, e.clientY); };
+            canvas.onmousemove = (e) => { if (scratching) scratchAt(e.clientX, e.clientY); };
+            window.addEventListener('mouseup', () => { scratching = false; });
+
+            canvas.ontouchstart = (e) => {
+                scratching = true;
+                const t = e.touches[0];
+                scratchAt(t.clientX, t.clientY);
+            };
+            canvas.ontouchmove = (e) => {
+                if (!scratching) return;
+                e.preventDefault();
+                const t = e.touches[0];
+                scratchAt(t.clientX, t.clientY);
+            };
+            canvas.ontouchend = () => { scratching = false; };
+        }
+
+        function resetScratchCard() {
+            initScratchCard();
+        }
+
+        /* ==========================================================================
+           9. КАРТКИ ОРАКУЛА (ПЕРЕДБАЧЕННЯ НА РІК)
+           ========================================================================== */
+        const oraclePredictions = [
+            { icon: '✈️', title: 'Подорож мрії', text: 'Цього року на тебе чекає спонтанна поїздка, з якої ти привезеш 1000+ крутих фото!' },
+            { icon: '💸', title: 'Фінансовий магніт', text: 'Гроші будуть знаходити тебе самі, а всі «хотілки» з вішліста почнуть збуватися.' },
+            { icon: '🥂', title: 'Море сміху', text: 'На тебе чекають вечори, після яких болітиме прес від сміху до сліз.' },
+            { icon: '✨', title: 'Головний апгрейд', text: 'Усі двері відкриватимуться з першого разу — це твій рік сяяти на максимум!' }
+        ];
+
+        function flipOracleCard(cardEl, index) {
+            if (cardEl.classList.contains('flipped')) return;
+            const pred = oraclePredictions[index];
+            cardEl.classList.add('flipped');
+            cardEl.classList.remove('from-pink-400', 'to-rose-500', 'from-purple-400', 'to-pink-500', 'from-rose-400', 'to-amber-400', 'from-indigo-400', 'to-purple-500', 'text-white');
+            cardEl.classList.add('bg-white', 'text-pink-900', 'border-pink-300');
+
+            cardEl.innerHTML = `
+                <span class="text-3xl mb-1">${pred.icon}</span>
+                <h4 class="editable-text font-extrabold text-sm text-pink-600" ${isEditMode ? 'contenteditable="true"' : ''}>${pred.title}</h4>
+                <p class="editable-text text-xs text-pink-950/85 mt-1 leading-snug" ${isEditMode ? 'contenteditable="true"' : ''}>${pred.text}</p>
+            `;
+        }
+
+        /* ==========================================================================
+           10. КУПОНИ БАЖАНЬ (ШТАМП «ВИКОРИСТАНО» + ДОДАВАННЯ НОВИХ)
+           ========================================================================== */
+        function toggleCouponStamp(couponEl) {
+            // Якщо увімкнений режим редагування тексту — не ставимо штамп при кліку на текст
+            if (isEditMode) return;
+
+            const existingStamp = couponEl.querySelector('.coupon-stamp');
+            if (existingStamp) {
+                existingStamp.remove();
+            } else {
+                const stamp = document.createElement('div');
+                stamp.className = 'coupon-stamp pointer-events-none absolute top-1/2 left-1/2 border-4 border-pink-600 text-pink-600 bg-white/90 font-pixel text-[10px] px-2.5 py-1 rounded-lg shadow-md whitespace-nowrap';
+                stamp.textContent = 'ВИКОРИСТАНО 💖';
+                couponEl.appendChild(stamp);
+            }
+        }
+
+        let couponCount = 4;
+        function addNewCoupon() {
+            couponCount++;
+            const grid = document.getElementById('coupons-grid');
+            const numStr = String(couponCount).padStart(2, '0');
+            const div = document.createElement('div');
+            div.setAttribute('onclick', 'toggleCouponStamp(this)');
+            div.className = 'coupon-item cursor-pointer relative bg-gradient-to-r from-pink-100 to-purple-50 border-2 border-dashed border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden page-animate';
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-1">
+                    <span class="font-pixel text-[8px] text-pink-600">COUPON #${numStr}</span>
+                    <span class="text-lg">🎁</span>
+                </div>
+                <h3 class="editable-text font-extrabold text-sm text-pink-900" ${isEditMode ? 'contenteditable="true"' : ''}>Твоє особливе бажання</h3>
+                <p class="editable-text text-xs text-pink-800/80 mt-1" ${isEditMode ? 'contenteditable="true"' : ''}>Натисни «Редагувати тексти» зверху, щоб вписати сюди будь-який приз!</p>
+            `;
+            grid.appendChild(div);
+        }
+
+        // Ініціалізація скретч-картки при завантаженні сторінки
+        window.addEventListener('load', () => {
+            initScratchCard();
+        });
+    </script>
+</body>
+</html>
