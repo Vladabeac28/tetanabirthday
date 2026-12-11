@@ -284,25 +284,28 @@
                 </div>
             </div>
 
-            <!-- 2. ДРУГЕ ВІКНО-ПОВІДОМЛЕННЯ ПОВЕРХ ЗБОКУ (ЧИСТИЙ БІЛИЙ ФОН + ЧЕРВОНИЙ) -->
-            <div id="wlm-warning-window" class="hidden wlm-toast bg-white rounded-2xl overflow-hidden w-72 sm:w-80 absolute -bottom-14 right-0 sm:-right-8 z-20 shadow-2xl">
-                <div class="wlm-red-bar px-3 py-1.5 flex items-center justify-between text-white select-none">
-                    <span class="font-bold text-xs tracking-tight">Windows Live Messenger</span>
-                    <button id="btn-wlm-warn-close" onclick="closeWarningWlm()" aria-label="Закрити попередження" title="Закрити" class="cursor-pointer w-5 h-5 rounded bg-white/20 hover:bg-white/35 text-white font-black text-xs flex items-center justify-center border border-white/40 transition">
+            <!-- 2. ДРУГЕ ВІКНО-ПОВІДОМЛЕННЯ ПОВЕРХ ПЕРШОГО (ТАКОГО Ж ВЕЛИКОГО РОЗМІРУ) -->
+            <div id="wlm-warning-window" class="hidden wlm-toast bg-white rounded-2xl overflow-hidden w-full absolute top-3 left-3 sm:top-4 sm:left-4 z-20 shadow-2xl">
+                <div class="wlm-red-bar px-3.5 py-2 flex items-center justify-between text-white select-none">
+                    <span class="font-bold text-xs sm:text-sm tracking-tight">Windows Live Messenger</span>
+                    <button id="btn-wlm-warn-close" onclick="closeWarningWlm()" aria-label="Закрити попередження" title="Закрити" class="cursor-pointer w-6 h-6 rounded-md bg-white/20 hover:bg-white/35 text-white font-black text-sm flex items-center justify-center border border-white/40 transition">
                         ✕
                     </button>
                 </div>
 
-                <div class="p-4 flex items-center gap-3.5 bg-white">
-                    <div class="wlm-avatar-frame shrink-0 w-16 h-16 bg-white">
+                <div class="p-5 flex items-center gap-4 bg-white">
+                    <div class="wlm-avatar-frame shrink-0 w-20 h-20 sm:w-24 sm:h-24 bg-white">
                         <!-- ФОТО КОТИКА №2: заміни src на своє фото (наприклад, cat2.jpg), якщо захочеш -->
-                        <img id="wlm-cat-warn" src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/160x160/FFFFFF/DC2626?text=Cat';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
+                        <img id="wlm-cat-warn" src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFFFFF/DC2626?text=Cat';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
                     </div>
-                    <div class="flex-1 bg-white">
-                        <p class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">
+                    <div class="flex-1 min-w-0 bg-white">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-red-600 mb-0.5">
+                            Увага!
+                        </div>
+                        <p class="font-extrabold text-lg sm:text-xl text-slate-900 leading-snug">
                             Ні, треба отримати подарунок
                         </p>
-                        <p class="text-[11px] font-bold text-red-600 mt-1">
+                        <p class="text-xs font-bold text-red-600 mt-1.5">
                             Закрий це вікно хрестиком, щоб продовжити
                         </p>
                     </div>
@@ -830,7 +833,6 @@
         function enterCelebration() {
             const modal = document.getElementById('entry-modal');
             modal.classList.add('modal-hidden');
-            triggerSlowDopamine();
             startIntroMusic();
         }
 
@@ -1002,19 +1004,19 @@
             if (!el || !prog) return;
 
             el.addEventListener('timeupdate', () => {
-                if (!el.duration) return;
-                prog.value = (el.currentTime / el.duration) * 100;
+                if (el.duration) {
+                    prog.value = (el.currentTime / el.duration) * 100;
+                }
             });
 
             el.addEventListener('ended', () => {
+                prog.value = 0;
                 setSectionCassetteVisuals(sec, false);
-                if (activeSectionCassette === sec) {
-                    activeSectionCassette = null;
-                }
+                activeSectionCassette = null;
             });
         });
 
-        /* 3. ПОВІЛЬНИЙ 5-СЕКУНДНИЙ «ЕКСТРЕНИЙ ДОФАМІН» */
+        /* 3. ШВИДКИЙ 3-СЕКУНДНИЙ САЛЮТ «ЕКСТРЕНИЙ ДОФАМІН» */
         let confettiParticles = [];
         let confettiAnimId = null;
 
@@ -1026,20 +1028,22 @@
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
-                    gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
-                    gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.16 + 0.05);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.9);
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.1 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.1 + 0.55);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
-                    osc.start(ctx.currentTime + i * 0.16);
-                    osc.stop(ctx.currentTime + i * 0.16 + 0.95);
+                    osc.start(ctx.currentTime + i * 0.1);
+                    osc.stop(ctx.currentTime + i * 0.1 + 0.6);
                 });
             } catch (e) {}
         }
 
-        function triggerSlowDopamine() {
-            playSoftChime();
+        function triggerSlowDopamine(withChime = true) {
+            if (withChime && !isGlobalMuted) {
+                playSoftChime();
+            }
             const canvas = document.getElementById('confetti-canvas');
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;
@@ -1047,19 +1051,27 @@
 
             const colors = ['#ff66a3', '#ff99c8', '#c084fc', '#fde047', '#ffffff', '#fb7185'];
             const emojis = ['💖', '✨', '🎀', '🌸', '👑'];
+            const originX = canvas.width / 2;
+            const originY = canvas.height * 0.42;
 
-            for (let i = 0; i < 85; i++) {
+            confettiParticles = [];
+            for (let i = 0; i < 95; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 5 + Math.random() * 11;
                 confettiParticles.push({
-                    x: Math.random() * canvas.width,
-                    y: -20 - Math.random() * (canvas.height * 0.45),
-                    vx: (Math.random() - 0.5) * 1.4,
-                    vy: 0.9 + Math.random() * 1.4,
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    gravity: 0.35,
+                    drag: 0.96,
                     size: 7 + Math.random() * 8,
                     color: colors[Math.floor(Math.random() * colors.length)],
-                    emoji: Math.random() > 0.72 ? emojis[Math.floor(Math.random() * emojis.length)] : null,
+                    emoji: Math.random() > 0.7 ? emojis[Math.floor(Math.random() * emojis.length)] : null,
                     angle: Math.random() * Math.PI * 2,
-                    spin: (Math.random() - 0.5) * 0.04,
-                    alpha: 1
+                    spin: (Math.random() - 0.5) * 0.15,
+                    alpha: 1,
+                    born: Date.now()
                 });
             }
 
@@ -1072,17 +1084,22 @@
             const canvas = document.getElementById('confetti-canvas');
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const now = Date.now();
 
             confettiParticles.forEach((p) => {
-                p.x += p.vx + Math.sin(p.angle) * 0.6;
+                p.vx *= p.drag;
+                p.vy = p.vy * p.drag + p.gravity;
+                p.x += p.vx;
                 p.y += p.vy;
                 p.angle += p.spin;
-                if (p.y > canvas.height * 0.75) {
-                    p.alpha -= 0.012;
+
+                const elapsed = now - p.born;
+                if (elapsed > 2100) {
+                    p.alpha = Math.max(0, 1 - (elapsed - 2100) / 900);
                 }
 
                 ctx.save();
-                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.globalAlpha = p.alpha;
                 ctx.translate(p.x, p.y);
                 ctx.rotate(p.angle);
 
@@ -1096,7 +1113,7 @@
                 ctx.restore();
             });
 
-            confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < canvas.height + 30);
+            confettiParticles = confettiParticles.filter(p => (now - p.born) < 3000 && p.alpha > 0);
 
             if (confettiParticles.length > 0) {
                 confettiAnimId = requestAnimationFrame(animateSlowConfetti);
