@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Bestie! 🎀 Y2K Scrapbook</title>
+    <title>Happy 18th Birthday! 🎀 Y2K Scrapbook</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&family=Press+Start+2P&family=Rubik+Bubbles&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&family=Press+Start+2P&family=Rubik+Bubbles&display=swap" rel="stylesheet">
     <style>
-        /* ==========================================================================
-           БАЗОВІ СТИЛІ ТА ПАСТЕЛЬНА ШАХІВНИЦЯ (GINGHAM)
-           ========================================================================== */
+        /* Базові налаштування Y2K скрапбукінгу */
         body {
             font-family: 'Nunito', sans-serif;
             background-color: #ffe6f0;
             background-image:
-                linear-gradient(90deg, rgba(255, 182, 213, 0.38) 50%, transparent 50%),
-                linear-gradient(rgba(255, 182, 213, 0.38) 50%, transparent 50%);
-            background-size: 44px 44px;
-            color: #5c243c;
+                linear-gradient(45deg, rgba(255, 182, 213, 0.36) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 182, 213, 0.36) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255, 182, 213, 0.36) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255, 182, 213, 0.36) 75%);
+            background-size: 48px 48px;
+            background-position: 0 0, 0 24px, 24px -24px, -24px 0;
             overflow-x: hidden;
-            min-height: 100vh;
+            color: #5c243c;
         }
 
         .font-bubble { font-family: 'Rubik Bubbles', cursive; }
@@ -114,19 +116,6 @@
             animation: spinReel 2.4s linear infinite;
         }
 
-        @keyframes marqueeScroll {
-            0% { transform: translateX(15%); }
-            50% { transform: translateX(-15%); }
-            100% { transform: translateX(15%); }
-        }
-        .marquee-text {
-            display: inline-block;
-            white-space: nowrap;
-        }
-        .marquee-active {
-            animation: marqueeScroll 6s ease-in-out infinite;
-        }
-
         /* ==========================================================================
            БЛОКНОТ В ЛІНІЙКУ ТА ПЛАВНІ ПЕРЕХОДИ МІЖ ВКЛАДКАМИ
            ========================================================================== */
@@ -188,7 +177,7 @@
         }
 
         /* ==========================================================================
-           ВХІДНЕ ВІКНО WINDOWS LIVE MESSENGER (ЧЕРВОНИЙ СТИЛЬ) ТА ТЕМИ КАСЕТ
+           ВХІДНЕ ВІКНО WINDOWS LIVE MESSENGER (ЧИСТИЙ БІЛИЙ ФОН + ЧЕРВОНІ АКЦЕНТИ)
            ========================================================================== */
         #entry-modal {
             background: rgba(92, 36, 60, 0.48);
@@ -201,24 +190,22 @@
             pointer-events: none !important;
         }
 
-        /* Стиль вікна Windows Live Messenger (глянсове червоно-перламутрове) */
         .wlm-toast {
-            background: linear-gradient(180deg, #fff5f7 0%, #ffe0e6 55%, #ffd1db 100%);
-            border: 2px solid #f43f5e;
-            box-shadow: 0 14px 34px rgba(190, 18, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            background-color: #ffffff !important;
+            border: 2px solid #dc2626;
+            box-shadow: 0 14px 34px rgba(185, 28, 28, 0.22), inset 0 1px 0 #ffffff;
         }
         .wlm-red-bar {
-            background: linear-gradient(180deg, #fb7185 0%, #e11d48 52%, #be123c 100%);
-            border-bottom: 1px solid #9f1239;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            background: linear-gradient(180deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+            border-bottom: 1px solid #991b1b;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
         }
-        /* Глянсова об'ємна рамка для фото котика зліва як у WLM */
         .wlm-avatar-frame {
-            background: linear-gradient(145deg, #ffffff 0%, #fda4af 45%, #e11d48 100%);
+            background: linear-gradient(145deg, #ffffff 0%, #fecaca 45%, #dc2626 100%);
             padding: 4px;
             border-radius: 14px;
-            border: 1.5px solid #be123c;
-            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            border: 1.5px solid #b91c1c;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.22), inset 0 1px 2px #ffffff;
         }
 
         @keyframes wlmPopIn {
@@ -260,75 +247,62 @@
 <body class="p-3 sm:p-6 pb-16 relative">
 
     <!-- ==========================================================================
-         ВХІДНЕ МОДАЛЬНЕ ВІКНО У СТИЛІ WINDOWS LIVE MESSENGER (ЧЕРВОНА ПАЛІТРА)
+         ВХІДНЕ МОДАЛЬНЕ ВІКНО У СТИЛІ WINDOWS LIVE MESSENGER (БІЛИЙ ФОН + ЧЕРВОНИЙ)
          ========================================================================== -->
     <div id="entry-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="relative max-w-md w-full">
 
             <!-- 1. ОСНОВНЕ ВІКНО WINDOWS LIVE MESSENGER -->
-            <div id="wlm-main-window" class="wlm-toast rounded-2xl overflow-hidden transition duration-200">
-                <!-- Червона глянсова верхня полоска з хрестиком -->
+            <div id="wlm-main-window" class="wlm-toast bg-white rounded-2xl overflow-hidden transition duration-200">
+                <!-- Червона верхня полоска без значків перед назвою -->
                 <div class="wlm-red-bar px-3.5 py-2 flex items-center justify-between text-white select-none">
-                    <div class="flex items-center gap-2">
-                        <!-- Іконка-силует месенджера у червоно-рожевих тонах -->
-                        <span class="w-4 h-4 rounded-full bg-white/95 text-rose-600 font-black text-[10px] flex items-center justify-center shadow-xs">
-                            M
-                        </span>
-                        <span class="font-bold text-xs sm:text-sm tracking-tight drop-shadow-xs">
-                            Windows Live Messenger
-                        </span>
-                    </div>
-                    <button id="btn-wlm-main-close" onclick="handleMainWlmClose()" aria-label="Закрити" title="Закрити" class="cursor-pointer w-6 h-6 rounded-md bg-white/20 hover:bg-white/35 active:bg-rose-900/40 text-white font-black text-sm flex items-center justify-center border border-white/40 transition">
+                    <span class="font-bold text-xs sm:text-sm tracking-tight">Windows Live Messenger</span>
+                    <button id="btn-wlm-main-close" onclick="handleMainWlmClose()" aria-label="Закрити" title="Закрити" class="cursor-pointer w-6 h-6 rounded-md bg-white/20 hover:bg-white/35 active:bg-red-900/40 text-white font-black text-sm flex items-center justify-center border border-white/40 transition">
                         ✕
                     </button>
                 </div>
 
-                <!-- Контент основного вікна: зліва фото котика у рамці, справа повідомлення та кнопка -->
-                <div class="p-5 flex items-center gap-4">
-                    <div class="wlm-avatar-frame shrink-0 w-20 h-20 sm:w-24 sm:h-24 relative">
-                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=240&q=80" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFE4E6/E11D48?text=Kitty';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
-                        <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-rose-500 border-2 border-white shadow-xs"></span>
+                <!-- Контент основного вікна на чисто білому фоні -->
+                <div class="p-5 flex items-center gap-4 bg-white">
+                    <div class="wlm-avatar-frame shrink-0 w-20 h-20 sm:w-24 sm:h-24 relative bg-white">
+                        <!-- ФОТО КОТИКА №1: заміни src на своє фото (наприклад, cat1.jpg), якщо захочеш -->
+                        <img id="wlm-cat-main" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=240&q=80" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFFFFF/DC2626?text=Kitty';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
+                        <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-red-600 border-2 border-white shadow-xs"></span>
                     </div>
 
-                    <div class="flex-1 min-w-0">
-                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 mb-0.5">
+                    <div class="flex-1 min-w-0 bg-white">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-red-600 mb-0.5">
                             Нове повідомлення
                         </div>
-                        <h2 class="font-extrabold text-lg sm:text-xl text-rose-950 leading-snug mb-3.5">
+                        <h2 class="font-extrabold text-lg sm:text-xl text-slate-900 leading-snug mb-3.5">
                             18-річчя настало, вітаємо
                         </h2>
-                        <button id="btn-open-gift" onclick="handleOpenGiftClick()" class="cursor-pointer bg-gradient-to-b from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-rose-300 shadow-md active:scale-95 transition">
+                        <button id="btn-open-gift" onclick="handleOpenGiftClick()" class="cursor-pointer bg-gradient-to-b from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-red-300 shadow-md active:scale-95 transition">
                             Відкрити подарунок
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. ДРУГЕ ВІКНО-ПОВІДОМЛЕННЯ ПОВЕРХ ЗБОКУ (З'ЯВЛЯЄТЬСЯ ПРИ НАТИСКАННІ ХРЕСТИКА) -->
-            <div id="wlm-warning-window" class="hidden wlm-toast rounded-2xl overflow-hidden w-72 sm:w-80 absolute -bottom-14 right-0 sm:-right-8 z-20 shadow-2xl">
+            <!-- 2. ДРУГЕ ВІКНО-ПОВІДОМЛЕННЯ ПОВЕРХ ЗБОКУ (ЧИСТИЙ БІЛИЙ ФОН + ЧЕРВОНИЙ) -->
+            <div id="wlm-warning-window" class="hidden wlm-toast bg-white rounded-2xl overflow-hidden w-72 sm:w-80 absolute -bottom-14 right-0 sm:-right-8 z-20 shadow-2xl">
                 <div class="wlm-red-bar px-3 py-1.5 flex items-center justify-between text-white select-none">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 rounded-full bg-white/95 text-rose-600 font-black text-[9px] flex items-center justify-center">
-                            !
-                        </span>
-                        <span class="font-bold text-xs tracking-tight">
-                            Windows Live Messenger
-                        </span>
-                    </div>
+                    <span class="font-bold text-xs tracking-tight">Windows Live Messenger</span>
                     <button id="btn-wlm-warn-close" onclick="closeWarningWlm()" aria-label="Закрити попередження" title="Закрити" class="cursor-pointer w-5 h-5 rounded bg-white/20 hover:bg-white/35 text-white font-black text-xs flex items-center justify-center border border-white/40 transition">
                         ✕
                     </button>
                 </div>
 
-                <div class="p-4 flex items-center gap-3.5 bg-gradient-to-b from-white to-rose-50">
-                    <div class="wlm-avatar-frame shrink-0 w-16 h-16">
-                        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/160x160/FFE4E6/E11D48?text=Cat';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
+                <div class="p-4 flex items-center gap-3.5 bg-white">
+                    <div class="wlm-avatar-frame shrink-0 w-16 h-16 bg-white">
+                        <!-- ФОТО КОТИКА №2: заміни src на своє фото (наприклад, cat2.jpg), якщо захочеш -->
+                        <img id="wlm-cat-warn" src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/160x160/FFFFFF/DC2626?text=Cat';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
                     </div>
-                    <div class="flex-1">
-                        <p class="font-extrabold text-sm sm:text-base text-rose-950 leading-snug">
+                    <div class="flex-1 bg-white">
+                        <p class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">
                             Ні, треба отримати подарунок
                         </p>
-                        <p class="text-[11px] font-bold text-rose-600 mt-1">
+                        <p class="text-[11px] font-bold text-red-600 mt-1">
                             Закрий це вікно хрестиком, щоб продовжити
                         </p>
                     </div>
@@ -365,13 +339,13 @@
         <input id="intro-test-upload" type="file" accept="audio/*" class="hidden" onchange="handleIntroTestUpload(event)">
     </div>
 
-    <!-- Прихований аудіоплеєр для вступного треку intro.mp3 (перейменуй свій mp3 у intro.mp3 поруч з index.html) -->
+    <!-- Прихований аудіоплеєр для вступного треку intro.mp3 -->
     <audio id="intro-audio-player" src="intro.mp3" preload="auto" loop class="hidden"></audio>
 
-    <!-- Полотно для плавного 5-секундного конфетті (pointer-events: none гарантовано) -->
+    <!-- Полотно для плавного 5-секундного конфетті -->
     <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full z-50 pointer-events-none"></canvas>
 
-    <!-- Декоративні фонові стікери (pointer-events: none) -->
+    <!-- Декоративні фонові стікери -->
     <div class="bg-float-sticker fixed top-20 left-3 text-3xl opacity-45 z-0 hidden xl:block">🍓</div>
     <div class="bg-float-sticker fixed bottom-16 left-6 text-4xl opacity-45 z-0 hidden xl:block" style="animation-delay: 1.5s;">🧸</div>
     <div class="bg-float-sticker fixed top-28 right-5 text-3xl opacity-45 z-0 hidden xl:block" style="animation-delay: 2.3s;">🦋</div>
@@ -382,7 +356,6 @@
          ========================================================================== -->
     <header class="max-w-6xl mx-auto mb-6 relative z-20">
         <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-5 die-cut flex flex-col md:flex-row items-center justify-between gap-4">
-            <!-- Заголовок-наліпка -->
             <div class="flex items-center gap-3 text-center md:text-left">
                 <span class="text-3xl sm:text-4xl select-none">🎂</span>
                 <div>
@@ -395,7 +368,6 @@
                 </div>
             </div>
 
-            <!-- Панель інтерактивних кнопок -->
             <div class="flex flex-wrap items-center justify-center gap-2.5">
                 <button id="btn-dopamine" onclick="triggerSlowDopamine()" class="cursor-pointer bg-gradient-to-r from-pink-500 via-rose-400 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-white shadow-md active:scale-95 transition flex items-center gap-1.5">
                     <span>✨</span>
@@ -415,14 +387,10 @@
          ========================================================================== -->
     <main class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
 
-        <!-- ======================================================================
-             ЛІВА КОЛОНКА: КАМЕРА + ПОЛАРОЇД, WINDOWS 95 ERROR ТА VIBE CHECK (БЕЗ КАСЕТИ!)
-             ====================================================================== -->
+        <!-- ЛІВА КОЛОНКА -->
         <div class="lg:col-span-5 space-y-6">
-
             <!-- 1. ЦИФРОВА КАМЕРА Y2K + ПОЛАРОЇД ДЛЯ ВАШИХ ФОТО -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
-                <!-- Цифрова камера -->
                 <div class="bg-gradient-to-br from-sky-200 via-blue-100 to-pink-200 rounded-3xl p-4 die-cut relative">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-1.5">
@@ -445,7 +413,6 @@
                     <input id="cam-photo-input" type="file" accept="image/*" class="hidden" onchange="loadImagePreview(event, 'cam-photo-img')">
                 </div>
 
-                <!-- Полароїд на скотчі -->
                 <div class="bg-white rounded-2xl p-3.5 pb-4 die-cut relative transform -rotate-1 hover:rotate-0 transition">
                     <div class="washi-tape w-24 h-6 -top-3 left-1/2 -translate-x-1/2 absolute rounded-sm"></div>
                     <label for="polaroid-photo-input" class="block relative aspect-[4/3] bg-pink-50 rounded-xl overflow-hidden cursor-pointer group border border-pink-100">
@@ -507,11 +474,8 @@
             </section>
         </div>
 
-        <!-- ======================================================================
-             ПРАВА КОЛОНКА: ІНТЕРАКТИВНИЙ БЛОКНОТ-ЩОДЕННИК З ВКЛАДКАМИ
-             ====================================================================== -->
+        <!-- ПРАВА КОЛОНКА: БЛОКНОТ-ЩОДЕННИК -->
         <div class="lg:col-span-7">
-            <!-- Вкладки блокнота зверху -->
             <nav class="flex flex-wrap gap-2 px-3 relative z-10">
                 <button id="tab-facts" onclick="switchNotebookTab('facts')" class="cursor-pointer bg-white text-pink-600 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white shadow-sm transition transform -translate-y-0.5">
                     📋 Факти про тебе
@@ -524,9 +488,7 @@
                 </button>
             </nav>
 
-            <!-- Сторінка блокнота в лінійку -->
             <div class="notebook-paper rounded-3xl p-5 sm:p-7 die-cut relative min-h-[540px]">
-                <!-- Пружинки блокнота зліва -->
                 <div class="hidden sm:flex flex-col justify-between h-[85%] absolute left-2.5 top-8 pointer-events-none">
                     <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
                     <span class="w-4 h-2.5 rounded-full bg-pink-300 border border-pink-400"></span>
@@ -538,9 +500,7 @@
                 </div>
 
                 <div class="sm:pl-5">
-                    <!-- ==============================================================
-                         ВКЛАДКА 1: ФАКТИ, КАСЕТА CHERRY LEOPARD, СТАТИСТИКА ТА СКРЕТЧ-КАРТКА
-                         ============================================================== -->
+                    <!-- ВКЛАДКА 1: ФАКТИ -->
                     <div id="panel-facts" class="page-animate space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-pink-200 pb-3">
                             <h2 class="editable-text font-hand text-3xl sm:text-4xl font-bold text-pink-600">
@@ -551,7 +511,6 @@
                             </span>
                         </div>
 
-                        <!-- Окрема вбудована міні-касета C90 для розділу «Факти» (facts.mp3) -->
                         <div class="cassette-theme-facts rounded-2xl p-3.5 border-2 border-white shadow-md">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-pixel text-[8px] text-pink-800 bg-white/85 px-2 py-0.5 rounded">🍒 CHERRY LEOPARD C90</span>
@@ -583,7 +542,6 @@
                             <audio id="audio-facts" src="facts.mp3" preload="metadata" class="hidden"></audio>
                         </div>
 
-                        <!-- Картки кумедних фактів -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div class="bg-pink-50/95 border-2 border-pink-200 rounded-2xl p-3.5 shadow-xs">
                                 <div class="text-xs font-black text-pink-500 uppercase tracking-wider mb-1">⚡ Суперсила</div>
@@ -614,9 +572,7 @@
                             </div>
                         </div>
 
-                        <!-- Нижній блок: Генератор компліментів + Скретч-картка -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                            <!-- Генератор компліментів -->
                             <div class="bg-gradient-to-br from-pink-100 to-rose-100 border-2 border-pink-300 rounded-2xl p-4 flex flex-col justify-between">
                                 <div>
                                     <span class="font-pixel text-[8px] text-pink-600">LOVE GENERATOR</span>
@@ -629,7 +585,6 @@
                                 </button>
                             </div>
 
-                            <!-- Скретч-картка -->
                             <div class="bg-white border-2 border-purple-300 rounded-2xl p-4 flex flex-col justify-between">
                                 <div class="flex items-center justify-between mb-1.5">
                                     <span class="font-pixel text-[8px] text-purple-600">SCRATCH ME!</span>
@@ -647,9 +602,7 @@
                         </div>
                     </div>
 
-                    <!-- ==============================================================
-                         ВКЛАДКА 2: ОРАКУЛ НА РІК (КАСЕТА MYSTIC LAVENDER + КАРТКИ)
-                         ============================================================== -->
+                    <!-- ВКЛАДКА 2: ОРАКУЛ -->
                     <div id="panel-oracle" class="hidden space-y-4">
                         <div class="bg-purple-100/90 border border-purple-200 rounded-2xl p-3 text-center">
                             <p class="text-xs sm:text-sm font-extrabold text-purple-900">
@@ -657,7 +610,6 @@
                             </p>
                         </div>
 
-                        <!-- Окрема вбудована міні-касета C90 для розділу «Оракул» (oracle.mp3) -->
                         <div class="cassette-theme-oracle rounded-2xl p-3.5 border-2 border-white shadow-md">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-pixel text-[8px] text-purple-900 bg-white/85 px-2 py-0.5 rounded">🔮 MYSTIC LAVENDER C90</span>
@@ -690,28 +642,24 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Картка 1 -->
                             <div onclick="flipOracleCard(this, 0)" class="oracle-card cursor-pointer bg-gradient-to-br from-pink-400 to-rose-500 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
                                 <span class="text-3xl mb-2">✨</span>
                                 <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #1</span>
                                 <p class="text-xs font-bold mt-2 opacity-90">Тицьни, щоб відкрити</p>
                             </div>
 
-                            <!-- Картка 2 -->
                             <div onclick="flipOracleCard(this, 1)" class="oracle-card cursor-pointer bg-gradient-to-br from-purple-400 to-pink-500 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
                                 <span class="text-3xl mb-2">🦋</span>
                                 <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #2</span>
                                 <p class="text-xs font-bold mt-2 opacity-90">Тицьни, щоб відкрити</p>
                             </div>
 
-                            <!-- Картка 3 -->
                             <div onclick="flipOracleCard(this, 2)" class="oracle-card cursor-pointer bg-gradient-to-br from-rose-400 to-amber-400 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
                                 <span class="text-3xl mb-2">🍓</span>
                                 <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #3</span>
                                 <p class="text-xs font-bold mt-2 opacity-90">Тицьни, щоб відкрити</p>
                             </div>
 
-                            <!-- Картка 4 -->
                             <div onclick="flipOracleCard(this, 3)" class="oracle-card cursor-pointer bg-gradient-to-br from-indigo-400 to-purple-500 text-white rounded-2xl p-5 border-4 border-white shadow-md min-h-[150px] flex flex-col items-center justify-center text-center select-none">
                                 <span class="text-3xl mb-2">👑</span>
                                 <span class="font-pixel text-[9px] bg-white/25 px-2.5 py-1 rounded-full">КАРТКА #4</span>
@@ -720,9 +668,7 @@
                         </div>
                     </div>
 
-                    <!-- ==============================================================
-                         ВКЛАДКА 3: КУПОНИ БАЖАНЬ (КАСЕТА STRAWBERRY SKY + ШТАМПИ)
-                         ============================================================== -->
+                    <!-- ВКЛАДКА 3: КУПОНИ БАЖАНЬ -->
                     <div id="panel-coupons" class="hidden space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2 bg-pink-100/90 border border-pink-200 rounded-2xl p-3">
                             <p class="text-xs font-extrabold text-pink-900">
@@ -733,7 +679,6 @@
                             </button>
                         </div>
 
-                        <!-- Окрема вбудована міні-касета C90 для розділу «Купони» (coupons.mp3) -->
                         <div class="cassette-theme-coupons rounded-2xl p-3.5 border-2 border-white shadow-md">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-pixel text-[8px] text-sky-900 bg-white/85 px-2 py-0.5 rounded">🍓 STRAWBERRY SKY C90</span>
@@ -766,7 +711,6 @@
                         </div>
 
                         <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <!-- Купон 1 -->
                             <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-pink-100 to-rose-50 border-2 border-dashed border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
                                 <div class="flex justify-between items-center mb-1">
                                     <span class="font-pixel text-[8px] text-pink-600">COUPON #01</span>
@@ -776,7 +720,6 @@
                                 <p class="editable-text text-xs text-pink-800/80 mt-1">Повністю за мій рахунок у будь-який день, коли захочеш солоденького.</p>
                             </div>
 
-                            <!-- Купон 2 -->
                             <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-purple-100 to-pink-50 border-2 border-dashed border-purple-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
                                 <div class="flex justify-between items-center mb-1">
                                     <span class="font-pixel text-[8px] text-purple-600">COUPON #02</span>
@@ -786,7 +729,6 @@
                                 <p class="editable-text text-xs text-purple-800/80 mt-1">Я погоджуюся на твою ідею без зайвих питань (навіть якщо це фотосесія о 7 ранку).</p>
                             </div>
 
-                            <!-- Купон 3 -->
                             <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-amber-100 to-pink-50 border-2 border-dashed border-amber-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
                                 <div class="flex justify-between items-center mb-1">
                                     <span class="font-pixel text-[8px] text-amber-600">COUPON #03</span>
@@ -796,7 +738,6 @@
                                 <p class="editable-text text-xs text-amber-800/80 mt-1">100 кадрів з різних ракурсів, поки не вийде той самий ідеальний для аватарки.</p>
                             </div>
 
-                            <!-- Купон 4 -->
                             <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-sky-100 to-purple-50 border-2 border-dashed border-sky-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
                                 <div class="flex justify-between items-center mb-1">
                                     <span class="font-pixel text-[8px] text-sky-600">COUPON #04</span>
@@ -813,12 +754,10 @@
     </main>
 
     <!-- ==========================================================================
-         ЧИСТИЙ JAVASCRIPT БЕЗ ДУБЛЮВАННЯ ТА ПОМИЛОК
+         JAVASCRIPT
          ========================================================================== -->
     <script>
-        /* ==========================================================================
-           1. АНІМОВАНИЙ СЛІД КУРСОРА (ЗІРОЧКИ ТА СЕРДЕЧКА БЕЗ БЛОКУВАННЯ КЛІКІВ)
-           ========================================================================== */
+        /* 1. АНІМОВАНИЙ СЛІД КУРСОРА */
         const sparkleIcons = ['✨', '💖', '🌸', '🎀', '⭐'];
         let lastSparkleTime = 0;
 
@@ -839,9 +778,7 @@
             setTimeout(() => span.remove(), 860);
         }
 
-        /* ==========================================================================
-           2. СТАН АУДІО, ВХІДНЕ ВІКНО WLM ТА КАСЕТИ РОЗДІЛІВ
-           ========================================================================== */
+        /* 2. СТАН АУДІО, ВХІДНЕ ВІКНО WLM ТА КАСЕТИ РОЗДІЛІВ */
         const introAudioEl = document.getElementById('intro-audio-player');
         let isGlobalMuted = false;
         let isIntroPlaying = false;
@@ -856,7 +793,6 @@
             coupons: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63]
         };
 
-        // 1. Вхід у свято по натисканню «Відкрити подарунок» та логіка хрестиків WLM
         let isWarningWlmOpen = false;
 
         function handleMainWlmClose() {
@@ -868,7 +804,6 @@
             void warnWin.offsetWidth;
             warnWin.classList.add('wlm-pop-anim');
 
-            // Візуально приглушуємо основне вікно, доки не закриють бічне попередження
             mainWin.classList.add('opacity-60', 'pointer-events-none');
         }
 
@@ -882,7 +817,6 @@
         }
 
         function handleOpenGiftClick() {
-            // Якщо відкрите бічне вікно «Ні, треба отримати подарунок» — не пускаємо далі, доки його не закриють хрестиком
             if (isWarningWlmOpen) {
                 const warnWin = document.getElementById('wlm-warning-window');
                 warnWin.classList.remove('wlm-pop-anim');
@@ -896,11 +830,7 @@
         function enterCelebration() {
             const modal = document.getElementById('entry-modal');
             modal.classList.add('modal-hidden');
-
-            // Повільний 5-секундний салют конфетті
             triggerSlowDopamine();
-
-            // Автоматично запускаємо фонову мелодію intro.mp3
             startIntroMusic();
         }
 
@@ -913,13 +843,11 @@
             const playPromise = introAudioEl.play();
             if (playPromise !== undefined) {
                 playPromise.catch(() => {
-                    // Якщо файл intro.mp3 ще не лежить у папці поруч (наприклад, у прев'ю до заливки на GitHub), грає 8-бітна мелодія
                     startFallbackChiptune(fallbackMelodies.intro, 'triangle', 380, null);
                 });
             }
         }
 
-        // Тестування свого локального intro.mp3 прямо в браузері до заливки на GitHub
         function handleIntroTestUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -927,7 +855,6 @@
             startIntroMusic();
         }
 
-        // 2. Фіксована кнопка вимкнення / увімкнення всього звуку (Mute)
         function toggleGlobalMute() {
             isGlobalMuted = !isGlobalMuted;
             introAudioEl.muted = isGlobalMuted;
@@ -949,7 +876,6 @@
             }
         }
 
-        // 3. Синтезований фолбек без зовнішніх файлів (враховує isGlobalMuted)
         function startFallbackChiptune(notesArray, waveType, tempoMs, sectionName) {
             stopFallbackChiptune();
             chiptuneStep = 0;
@@ -987,7 +913,6 @@
             }
         }
 
-        // 4. Керування вбудованими міні-касетами всередині кожного розділу блокнота
         function setSectionCassetteVisuals(sec, playing) {
             const reelL = document.getElementById(`reel-${sec}-l`);
             const reelR = document.getElementById(`reel-${sec}-r`);
@@ -1026,13 +951,11 @@
         function toggleSectionCassette(sec) {
             const targetAudio = document.getElementById(`audio-${sec}`);
 
-            // Якщо ця касета вже грає — ставимо її на паузу
             if (activeSectionCassette === sec) {
                 stopAllSectionCassettes();
                 return;
             }
 
-            // Ставимо фонову музику intro.mp3 на паузу, щоб треки не накладалися
             introAudioEl.pause();
             isIntroPlaying = false;
             stopAllSectionCassettes();
@@ -1045,7 +968,6 @@
                 playPromise.then(() => {
                     setSectionCassetteVisuals(sec, true);
                 }).catch(() => {
-                    // Фолбек-мелодія для розділу, якщо відповідний .mp3 ще не поклали поруч
                     setSectionCassetteVisuals(sec, true);
                     startFallbackChiptune(fallbackMelodies[sec], 'sine', 360, sec);
                 });
@@ -1061,7 +983,6 @@
             audioEl.src = URL.createObjectURL(file);
             titleEl.textContent = '🎵 ' + file.name;
 
-            // Одразу запускаємо завантажений трек
             if (activeSectionCassette === sec) {
                 activeSectionCassette = null;
             }
@@ -1075,7 +996,6 @@
             }
         }
 
-        // Прив'язка прогрес-барів та події завершення для кожної з 3 касет у розділах
         ['facts', 'oracle', 'coupons'].forEach(sec => {
             const el = document.getElementById(`audio-${sec}`);
             const prog = document.getElementById(`prog-${sec}`);
@@ -1094,16 +1014,14 @@
             });
         });
 
-        /* ==========================================================================
-           3. ПОВІЛЬНИЙ 5-СЕКУНДНИЙ «ЕКСТРЕНИЙ ДОФАМІН» (НА CANVAS + ЗВУК)
-           ========================================================================== */
+        /* 3. ПОВІЛЬНИЙ 5-СЕКУНДНИЙ «ЕКСТРЕНИЙ ДОФАМІН» */
         let confettiParticles = [];
         let confettiAnimId = null;
 
         function playSoftChime() {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                const notes = [523.25, 659.25, 783.99, 1046.50];
                 notes.forEach((freq, i) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -1117,9 +1035,7 @@
                     osc.start(ctx.currentTime + i * 0.16);
                     osc.stop(ctx.currentTime + i * 0.16 + 0.95);
                 });
-            } catch (e) {
-                // Ігноруємо, якщо браузер обмежив звук
-            }
+            } catch (e) {}
         }
 
         function triggerSlowDopamine() {
@@ -1132,13 +1048,12 @@
             const colors = ['#ff66a3', '#ff99c8', '#c084fc', '#fde047', '#ffffff', '#fb7185'];
             const emojis = ['💖', '✨', '🎀', '🌸', '👑'];
 
-            // Створюємо плавні, повільні частинки
             for (let i = 0; i < 85; i++) {
                 confettiParticles.push({
                     x: Math.random() * canvas.width,
                     y: -20 - Math.random() * (canvas.height * 0.45),
                     vx: (Math.random() - 0.5) * 1.4,
-                    vy: 0.9 + Math.random() * 1.4, // Повільне падіння
+                    vy: 0.9 + Math.random() * 1.4,
                     size: 7 + Math.random() * 8,
                     color: colors[Math.floor(Math.random() * colors.length)],
                     emoji: Math.random() > 0.72 ? emojis[Math.floor(Math.random() * emojis.length)] : null,
@@ -1191,9 +1106,7 @@
             }
         }
 
-        /* ==========================================================================
-           4. РЕЖИМ РЕДАГУВАННЯ ТЕКСТІВ НА СТОРІНЦІ
-           ========================================================================== */
+        /* 4. РЕЖИМ РЕДАГУВАННЯ ТЕКСТІВ */
         let isEditMode = false;
 
         function toggleEditMode() {
@@ -1217,9 +1130,7 @@
             }
         }
 
-        /* ==========================================================================
-           5. ЦИФРОВА КАМЕРА Y2K (ФІЛЬТРИ + ЗАВАНТАЖЕННЯ ФОТО) ТА ПОЛАРОЇД
-           ========================================================================== */
+        /* 5. ЦИФРОВА КАМЕРА Y2K ТА ПОЛАРОЇД */
         const camFilters = [
             { name: 'Normal', cls: 'cam-filter-normal' },
             { name: 'Y2K Pink', cls: 'cam-filter-pink' },
@@ -1246,9 +1157,7 @@
             reader.readAsDataURL(file);
         }
 
-        /* ==========================================================================
-           6. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 ТА КНОПКА-ВТІКАЧКА
-           ========================================================================== */
+        /* 6. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 */
         (function initDraggableWin95() {
             const winBox = document.getElementById('win95-error-box');
             const handle = document.getElementById('win95-drag-handle');
@@ -1295,11 +1204,8 @@
             }
         }
 
-        /* ==========================================================================
-           7. ПЕРЕМИКАННЯ ВКЛАДОК БЛОКНОТА З ПЛАВНОЮ АНІМАЦІЄЮ
-           ========================================================================== */
+        /* 7. ПЕРЕМИКАННЯ ВКЛАДОК БЛОКНОТА */
         function switchNotebookTab(tabName) {
-            // При переході на інший розділ зупиняємо касету попереднього розділу, щоб не було накладання
             if (activeSectionCassette && activeSectionCassette !== tabName) {
                 stopAllSectionCassettes();
             }
@@ -1313,7 +1219,7 @@
                     btn.classList.remove('bg-pink-200/90', 'text-pink-800', 'border-white/70');
                     btn.classList.add('bg-white', 'text-pink-600', 'border-white', '-translate-y-0.5');
                     panel.classList.remove('hidden', 'page-animate');
-                    void panel.offsetWidth; // перезапуск CSS-анімації
+                    void panel.offsetWidth;
                     panel.classList.add('page-animate');
                 } else {
                     btn.classList.add('bg-pink-200/90', 'text-pink-800', 'border-white/70');
@@ -1327,9 +1233,7 @@
             }
         }
 
-        /* ==========================================================================
-           8. ГЕНЕРАТОР КОМПЛІМЕНТІВ ТА ІНТЕРАКТИВНА СКРЕТЧ-КАРТКА
-           ========================================================================== */
+        /* 8. ГЕНЕРАТОР КОМПЛІМЕНТІВ ТА СКРЕТЧ-КАРТКА */
         const funCompliments = [
             'Ти — людина-свято, з якою навіть мовчати смішно! 💖',
             'Твій вайб настільки потужний, що заряджає телефон на 100% без кабелю ⚡',
@@ -1364,7 +1268,6 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Текст на скретч-шарі
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 13px Nunito, sans-serif';
             ctx.textAlign = 'center';
@@ -1404,9 +1307,7 @@
             initScratchCard();
         }
 
-        /* ==========================================================================
-           9. КАРТКИ ОРАКУЛА (ПЕРЕДБАЧЕННЯ НА РІК)
-           ========================================================================== */
+        /* 9. КАРТКИ ОРАКУЛА */
         const oraclePredictions = [
             { icon: '✈️', title: 'Подорож мрії', text: 'Цього року на тебе чекає спонтанна поїздка, з якої ти привезеш 1000+ крутих фото!' },
             { icon: '💸', title: 'Фінансовий магніт', text: 'Гроші будуть знаходити тебе самі, а всі «хотілки» з вішліста почнуть збуватися.' },
@@ -1428,11 +1329,8 @@
             `;
         }
 
-        /* ==========================================================================
-           10. КУПОНИ БАЖАНЬ (ШТАМП «ВИКОРИСТАНО» + ДОДАВАННЯ НОВИХ)
-           ========================================================================== */
+        /* 10. КУПОНИ БАЖАНЬ */
         function toggleCouponStamp(couponEl) {
-            // Якщо увімкнений режим редагування тексту — не ставимо штамп при кліку на текст
             if (isEditMode) return;
 
             const existingStamp = couponEl.querySelector('.coupon-stamp');
@@ -1465,7 +1363,6 @@
             grid.appendChild(div);
         }
 
-        // Ініціалізація скретч-картки при завантаженні сторінки
         window.addEventListener('load', () => {
             initScratchCard();
         });
