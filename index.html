@@ -265,8 +265,8 @@
                 <!-- Контент основного вікна на чисто білому фоні -->
                 <div class="p-5 flex items-center gap-4 bg-white">
                     <div class="wlm-avatar-frame shrink-0 w-20 h-20 sm:w-24 sm:h-24 relative bg-white">
-                        <!-- ФОТО КОТИКА №1: заміни src на своє фото (наприклад, cat1.jpg), якщо захочеш -->
-                        <img id="wlm-cat-main" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=240&q=80" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFFFFF/DC2626?text=Kitty';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
+                        <!-- ФОТО КОТИКА №1 -->
+                        <img id="wlm-cat-main" src="https://i.pinimg.com/736x/67/cc/50/67cc50cf1ddc973fb012d738e33dd3c5.jpg" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFFFFF/DC2626?text=Kitty';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
                         <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-red-600 border-2 border-white shadow-xs"></span>
                     </div>
 
@@ -295,8 +295,8 @@
 
                 <div class="p-5 flex items-center gap-4 bg-white">
                     <div class="wlm-avatar-frame shrink-0 w-20 h-20 sm:w-24 sm:h-24 bg-white">
-                        <!-- ФОТО КОТИКА №2: заміни src на своє фото (наприклад, cat2.jpg), якщо захочеш -->
-                        <img id="wlm-cat-warn" src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=200&q=80" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFFFFF/DC2626?text=Cat';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
+                        <!-- ФОТО КОТИКА №2 -->
+                        <img id="wlm-cat-warn" src="https://i.pinimg.com/736x/3e/ef/e2/3eefe274901feeb8830c7194c7cc738f.jpg" onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFFFFF/DC2626?text=Cat';" alt="Котик" class="w-full h-full object-cover rounded-[10px] bg-white">
                     </div>
                     <div class="flex-1 min-w-0 bg-white">
                         <div class="text-[11px] font-extrabold uppercase tracking-wider text-red-600 mb-0.5">
@@ -951,27 +951,28 @@
         }
 
         function toggleSectionCassette(sec) {
-            const targetAudio = document.getElementById(`audio-${sec}`);
+            const audioEl = document.getElementById(`audio-${sec}`);
+            if (!audioEl) return;
 
-            if (activeSectionCassette === sec) {
+            if (activeSectionCassette === sec && (!audioEl.paused || chiptuneTimer)) {
                 stopAllSectionCassettes();
                 return;
             }
 
-            introAudioEl.pause();
-            isIntroPlaying = false;
+            if (isIntroPlaying && !introAudioEl.paused) {
+                introAudioEl.pause();
+            }
+
             stopAllSectionCassettes();
-
             activeSectionCassette = sec;
-            targetAudio.muted = isGlobalMuted;
+            audioEl.muted = isGlobalMuted;
+            setSectionCassetteVisuals(sec, true);
 
-            const playPromise = targetAudio.play();
+            const waveMap = { facts: 'square', oracle: 'sine', coupons: 'triangle' };
+            const playPromise = audioEl.play();
             if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    setSectionCassetteVisuals(sec, true);
-                }).catch(() => {
-                    setSectionCassetteVisuals(sec, true);
-                    startFallbackChiptune(fallbackMelodies[sec], 'sine', 360, sec);
+                playPromise.catch(() => {
+                    startFallbackChiptune(fallbackMelodies[sec], waveMap[sec], 300, sec);
                 });
             }
         }
@@ -979,63 +980,87 @@
         function uploadSectionAudio(sec, event) {
             const file = event.target.files[0];
             if (!file) return;
-
             const audioEl = document.getElementById(`audio-${sec}`);
             const titleEl = document.getElementById(`title-${sec}`);
             audioEl.src = URL.createObjectURL(file);
-            titleEl.textContent = '🎵 ' + file.name;
-
-            if (activeSectionCassette === sec) {
-                activeSectionCassette = null;
-            }
+            titleEl.textContent = `🎵 ${file.name}`;
+            stopAllSectionCassettes();
             toggleSectionCassette(sec);
         }
 
-        function seekSectionAudio(sec, val) {
+        function seekSectionAudio(sec, percent) {
             const audioEl = document.getElementById(`audio-${sec}`);
             if (audioEl && audioEl.duration) {
-                audioEl.currentTime = (val / 100) * audioEl.duration;
+                audioEl.currentTime = (percent / 100) * audioEl.duration;
             }
         }
 
         ['facts', 'oracle', 'coupons'].forEach(sec => {
-            const el = document.getElementById(`audio-${sec}`);
-            const prog = document.getElementById(`prog-${sec}`);
-            if (!el || !prog) return;
+            const audioEl = document.getElementById(`audio-${sec}`);
+            const progEl = document.getElementById(`prog-${sec}`);
+            if (!audioEl || !progEl) return;
 
-            el.addEventListener('timeupdate', () => {
-                if (el.duration) {
-                    prog.value = (el.currentTime / el.duration) * 100;
+            audioEl.addEventListener('timeupdate', () => {
+                if (audioEl.duration) {
+                    progEl.value = (audioEl.currentTime / audioEl.duration) * 100;
                 }
             });
 
-            el.addEventListener('ended', () => {
-                prog.value = 0;
+            audioEl.addEventListener('ended', () => {
                 setSectionCassetteVisuals(sec, false);
+                progEl.value = 0;
                 activeSectionCassette = null;
             });
         });
 
-        /* 3. ШВИДКИЙ 3-СЕКУНДНИЙ САЛЮТ «ЕКСТРЕНИЙ ДОФАМІН» */
+        /* 3. ШВИДКИЙ САЛЮТ «ЕКСТРЕНИЙ ДОФАМІН» ЗІ ЗВИЧАЙНИМИ СИСТЕМНИМИ СМАЙЛИКАМИ */
+        // 👇 ВПИШИ СЮДИ БУДЬ-ЯКІ СВОЇ СМАЙЛИКИ ДЛЯ САЛЮТУ:
+        const DOPAMINE_EMOJIS = ['💖', '✨', '🎀', '🌸', '👑', '🍓', '🦋', '🎉', '🥂', '🧸'];
+
         let confettiParticles = [];
         let confettiAnimId = null;
+        let sharedAudioCtx = null;
+        const spriteCache = {};
+
+        function getSprite(emoji, size) {
+            const key = `${emoji}_${size}`;
+            if (spriteCache[key]) return spriteCache[key];
+            const off = document.createElement('canvas');
+            const pad = Math.ceil(size * 1.5);
+            off.width = pad;
+            off.height = pad;
+            const octx = off.getContext('2d');
+            octx.font = `${size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            octx.textAlign = 'center';
+            octx.textBaseline = 'middle';
+            octx.fillText(emoji, pad / 2, pad / 2);
+            spriteCache[key] = off;
+            return off;
+        }
 
         function playSoftChime() {
             try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (!sharedAudioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    sharedAudioCtx = new AudioCtx();
+                }
+                if (sharedAudioCtx.state === 'suspended') {
+                    sharedAudioCtx.resume();
+                }
+                const now = sharedAudioCtx.currentTime;
                 const notes = [523.25, 659.25, 783.99, 1046.50];
                 notes.forEach((freq, i) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
+                    const osc = sharedAudioCtx.createOscillator();
+                    const gain = sharedAudioCtx.createGain();
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
-                    gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.1);
-                    gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.1 + 0.04);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.1 + 0.55);
+                    osc.frequency.setValueAtTime(freq, now + i * 0.05);
+                    gain.gain.setValueAtTime(0.001, now + i * 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.05 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.05 + 0.32);
                     osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(ctx.currentTime + i * 0.1);
-                    osc.stop(ctx.currentTime + i * 0.1 + 0.6);
+                    gain.connect(sharedAudioCtx.destination);
+                    osc.start(now + i * 0.05);
+                    osc.stop(now + i * 0.05 + 0.35);
                 });
             } catch (e) {}
         }
@@ -1045,57 +1070,69 @@
                 playSoftChime();
             }
             const canvas = document.getElementById('confetti-canvas');
-            const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
 
-            const colors = ['#ff66a3', '#ff99c8', '#c084fc', '#fde047', '#ffffff', '#fb7185'];
-            const emojis = ['💖', '✨', '🎀', '🌸', '👑'];
+            const colors = ['#ff66a3', '#ff99c8', '#c084fc', '#fde047', '#ffffff', '#fb7185', '#38bdf8'];
+
             const originX = canvas.width / 2;
-            const originY = canvas.height * 0.42;
+            const originY = canvas.height / 2;
+            const maxRadius = Math.hypot(originX, originY);
 
             confettiParticles = [];
-            for (let i = 0; i < 95; i++) {
+            const now = performance.now();
+
+            for (let i = 0; i < 160; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const speed = 5 + Math.random() * 11;
+                const speed = (maxRadius / 150) * (0.45 + Math.random() * 1.15);
+                const isEmoji = Math.random() > 0.35;
+                const size = isEmoji ? (26 + Math.floor(Math.random() * 14)) : (8 + Math.random() * 9);
+                const emojiChar = isEmoji ? DOPAMINE_EMOJIS[Math.floor(Math.random() * DOPAMINE_EMOJIS.length)] : null;
+
                 confettiParticles.push({
                     x: originX,
                     y: originY,
                     vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 4,
-                    gravity: 0.35,
-                    drag: 0.96,
-                    size: 7 + Math.random() * 8,
+                    vy: Math.sin(angle) * speed,
+                    drag: 0.992,
+                    gravity: 0.035,
+                    size: size,
                     color: colors[Math.floor(Math.random() * colors.length)],
-                    emoji: Math.random() > 0.7 ? emojis[Math.floor(Math.random() * emojis.length)] : null,
+                    sprite: isEmoji ? getSprite(emojiChar, size) : null,
                     angle: Math.random() * Math.PI * 2,
-                    spin: (Math.random() - 0.5) * 0.15,
+                    spin: (Math.random() - 0.5) * 0.14,
                     alpha: 1,
-                    born: Date.now()
+                    born: now
                 });
             }
 
             if (!confettiAnimId) {
-                animateSlowConfetti();
+                confettiAnimId = requestAnimationFrame(animateSlowConfetti);
             }
         }
 
-        function animateSlowConfetti() {
+        function animateSlowConfetti(now) {
             const canvas = document.getElementById('confetti-canvas');
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const now = Date.now();
 
-            confettiParticles.forEach((p) => {
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                const elapsed = now - p.born;
+
+                if (elapsed >= 5000) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+
                 p.vx *= p.drag;
                 p.vy = p.vy * p.drag + p.gravity;
                 p.x += p.vx;
                 p.y += p.vy;
                 p.angle += p.spin;
 
-                const elapsed = now - p.born;
-                if (elapsed > 2100) {
-                    p.alpha = Math.max(0, 1 - (elapsed - 2100) / 900);
+                if (elapsed > 4000) {
+                    p.alpha = Math.max(0, 1 - (elapsed - 4000) / 1000);
                 }
 
                 ctx.save();
@@ -1103,17 +1140,14 @@
                 ctx.translate(p.x, p.y);
                 ctx.rotate(p.angle);
 
-                if (p.emoji) {
-                    ctx.font = `${p.size + 8}px sans-serif`;
-                    ctx.fillText(p.emoji, 0, 0);
+                if (p.sprite) {
+                    ctx.drawImage(p.sprite, -p.sprite.width / 2, -p.sprite.height / 2);
                 } else {
                     ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
                 }
                 ctx.restore();
-            });
-
-            confettiParticles = confettiParticles.filter(p => (now - p.born) < 3000 && p.alpha > 0);
+            }
 
             if (confettiParticles.length > 0) {
                 confettiAnimId = requestAnimationFrame(animateSlowConfetti);
