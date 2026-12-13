@@ -250,6 +250,273 @@
                 linear-gradient(135deg, #bae6fd 0%, #fce7f3 55%, #e0f2fe 100%);
             background-size: 24px 24px, 100% 100%;
         }
+
+        /* ==========================================================================
+           IPHONE LOCK SCREEN PASSCODE + 3D HOLOGRAPHIC PRISM PHOTO REVEAL
+           ========================================================================== */
+        .ios-keypad-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 232, 244, 0.86) 55%, rgba(243, 232, 255, 0.88) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .ios-key-btn {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 8px rgba(214, 51, 132, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, box-shadow 0.14s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-key-btn:hover {
+            background: rgba(255, 240, 247, 0.98);
+        }
+        .ios-key-btn:active, .ios-key-btn.key-pressed {
+            transform: scale(0.88);
+            background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+            color: #ffffff;
+            box-shadow: 0 1px 4px rgba(214, 51, 132, 0.25);
+        }
+        .ios-key-btn:active span, .ios-key-btn.key-pressed span {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        @keyframes passcodeShake {
+            0%, 100% { transform: translateX(0); }
+            18% { transform: translateX(-8px); }
+            36% { transform: translateX(8px); }
+            54% { transform: translateX(-6px); }
+            72% { transform: translateX(6px); }
+            90% { transform: translateX(-3px); }
+        }
+        .passcode-shake {
+            animation: passcodeShake 0.42s ease-in-out;
+        }
+
+        /* ==========================================================================
+           PHOTO EXPLOSION STAGE (SCOPED ДЛЯ СЕКРЕТНОГО ФОТО ПІСЛЯ КОДУ 151208)
+           ========================================================================== */
+        .explosion-stage {
+            position: relative;
+            width: 100%;
+            min-width: 210px;
+            height: 295px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            isolation: isolate;
+        }
+
+        .explosion-orbit {
+            position: absolute;
+            width: 215px;
+            height: 215px;
+            border: 3px dashed #ff70ad;
+            border-radius: 50%;
+            opacity: 0.72;
+            pointer-events: none;
+            animation: explosionRotate 18s linear infinite;
+        }
+
+        .explosion-orbit.two {
+            width: 258px;
+            height: 258px;
+            border: 2px dotted #8f75ff;
+            animation-direction: reverse;
+        }
+
+        @keyframes explosionRotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .explosion-photo-frame {
+            position: relative;
+            z-index: 5;
+            width: 176px;
+            height: 224px;
+            padding: 8px 8px 28px;
+            background: #ffffff;
+            border: 3px solid #30213c;
+            border-radius: 8px;
+            box-shadow: 9px 10px 0 #30213c;
+            opacity: 0;
+            transform: scale(0.05) rotate(-25deg);
+            clip-path: circle(0% at 50% 50%);
+        }
+
+        .explosion-photo-frame.show {
+            animation: photoReveal 1.3s cubic-bezier(.17,.89,.32,1.35) forwards;
+        }
+
+        @keyframes photoReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.05) rotate(-25deg);
+                clip-path: circle(0% at 50% 50%);
+            }
+            45% {
+                opacity: 1;
+                transform: scale(1.18) rotate(9deg);
+                clip-path: circle(70% at 50% 50%);
+            }
+            70% {
+                transform: scale(0.94) rotate(-5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(-3deg);
+                clip-path: circle(100% at 50% 50%);
+            }
+        }
+
+        .explosion-flash {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            background: #ffffff;
+            border-radius: 50%;
+            z-index: 4;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .explosion-flash.active {
+            animation: explosionFlash 0.7s ease-out forwards;
+        }
+
+        @keyframes explosionFlash {
+            0% {
+                opacity: 0;
+                transform: scale(0.1);
+                box-shadow: 0 0 0 #ffffff;
+            }
+            30% {
+                opacity: 1;
+                transform: scale(3.5);
+                box-shadow: 0 0 85px 50px #ff83cf;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(10);
+            }
+        }
+
+        .explosion-ring {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border: 10px solid #ffe34e;
+            border-top-color: #ff4fa3;
+            border-right-color: #61d9ff;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .explosion-ring.active {
+            animation: explosionRing 0.9s cubic-bezier(.2,.8,.3,1) forwards;
+        }
+
+        @keyframes explosionRing {
+            0% {
+                opacity: 1;
+                transform: scale(0.1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(5.6) rotate(360deg);
+            }
+        }
+
+        .explosion-sticker {
+            position: absolute;
+            z-index: 7;
+            font-weight: 800;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(2px 3px 0 #30213c);
+            white-space: nowrap;
+        }
+
+        .explosion-sticker.active {
+            animation: stickerPop 0.65s cubic-bezier(.2,1.5,.5,1) forwards;
+        }
+
+        @keyframes stickerPop {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-30deg);
+            }
+            80% {
+                opacity: 1;
+                transform: scale(1.28) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(-5deg);
+            }
+        }
+
+        .explosion-sticker.one {
+            top: 8%;
+            left: 2%;
+            color: #ff4fa3;
+            font-size: 20px;
+            transform: rotate(-12deg);
+        }
+
+        .explosion-sticker.two {
+            right: 0%;
+            top: 16%;
+            color: #7962ee;
+            font-size: 17px;
+        }
+
+        .explosion-sticker.three {
+            bottom: 8%;
+            left: 2%;
+            color: #ff8d3d;
+            font-size: 19px;
+        }
+
+        .explosion-sticker.four {
+            bottom: 6%;
+            right: 2%;
+            color: #ed4f94;
+            font-size: 17px;
+        }
+
+        .explosion-confetti {
+            position: absolute;
+            z-index: 8;
+            left: 50%;
+            top: 50%;
+            width: var(--size);
+            height: var(--size);
+            background: var(--color);
+            border: 1px solid rgba(48, 33, 60, 0.25);
+            border-radius: var(--radius);
+            pointer-events: none;
+            animation: explosionConfettiFly var(--duration) cubic-bezier(.15,.7,.3,1) forwards;
+        }
+
+        @keyframes explosionConfettiFly {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform:
+                    translate(
+                        calc(-50% + var(--x)),
+                        calc(-50% + var(--y))
+                    )
+                    rotate(var(--rotation))
+                    scale(0.1);
+            }
+        }
     </style>
 </head>
 <body class="p-3 sm:p-6 pb-16 relative">
@@ -534,18 +801,128 @@
                 </div>
             </section>
 
-            <!-- 3. ІНДИКАТОР VIBE CHECK (WINDOWS 95) -->
-            <section class="win95-window rounded-lg p-3.5">
-                <div class="flex items-center justify-between mb-1.5">
-                    <span class="font-pixel text-[8px] text-pink-800">VIBE_CHECK_18.SYS</span>
-                    <span class="font-pixel text-[8px] text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">100% ICONIC</span>
+            <!-- 3. IPHONE-СТИЛЬ КОД-ПАРОЛЬ + PHOTO EXPLOSION REVEAL ЗБОКУ -->
+            <section id="ios-vault-section" class="ios-keypad-card rounded-3xl p-4 sm:p-5 die-cut relative transition-all duration-300">
+                <div class="washi-tape w-24 h-5 -top-2.5 left-8 absolute rounded-sm"></div>
+
+                <!-- Контейнер: зліва клавіатура 3x3 + 0, справа з'являється фото з вибуховою анімацією -->
+                <div id="ios-vault-layout" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+                    <!-- ЛІВА ЧАСТИНА: IPHONE РОЗКЛАДКА ЦИФР -->
+                    <div class="w-full max-w-[232px] shrink-0 flex flex-col items-center">
+                        <div class="flex items-center justify-center gap-1.5 mb-2">
+                            <span id="ios-lock-icon" class="text-sm transition-transform duration-300">🔒</span>
+                            <p id="ios-passcode-prompt" class="text-sm font-extrabold text-pink-900 text-center">
+                                Введіть код доступу
+                            </p>
+                        </div>
+
+                        <!-- 6 індикаторів введених цифр -->
+                        <div id="ios-dots-row" class="flex items-center justify-center gap-2.5 mb-3.5 py-1">
+                            <span class="ios-dot w-3 h-3 rounded-full border-2 border-pink-400 bg-white/60 transition-all duration-150"></span>
+                            <span class="ios-dot w-3 h-3 rounded-full border-2 border-pink-400 bg-white/60 transition-all duration-150"></span>
+                            <span class="ios-dot w-3 h-3 rounded-full border-2 border-pink-400 bg-white/60 transition-all duration-150"></span>
+                            <span class="ios-dot w-3 h-3 rounded-full border-2 border-pink-400 bg-white/60 transition-all duration-150"></span>
+                            <span class="ios-dot w-3 h-3 rounded-full border-2 border-pink-400 bg-white/60 transition-all duration-150"></span>
+                            <span class="ios-dot w-3 h-3 rounded-full border-2 border-pink-400 bg-white/60 transition-all duration-150"></span>
+                        </div>
+
+                        <!-- Сітка 3x3 (1-9) + нижній рядок (Скинути, 0, Стерти) -->
+                        <div class="grid grid-cols-3 gap-2.5 place-items-center">
+                            <button type="button" onclick="pressIosDigit('1', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">1</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-400 mt-0.5">&nbsp;</span>
+                            </button>
+                            <button type="button" onclick="pressIosDigit('2', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">2</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">ABC</span>
+                            </button>
+                            <button type="button" onclick="pressIosDigit('3', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">3</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">DEF</span>
+                            </button>
+
+                            <button type="button" onclick="pressIosDigit('4', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">4</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">GHI</span>
+                            </button>
+                            <button type="button" onclick="pressIosDigit('5', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">5</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">JKL</span>
+                            </button>
+                            <button type="button" onclick="pressIosDigit('6', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">6</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">MNO</span>
+                            </button>
+
+                            <button type="button" onclick="pressIosDigit('7', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">7</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">PQRS</span>
+                            </button>
+                            <button type="button" onclick="pressIosDigit('8', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">8</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">TUV</span>
+                            </button>
+                            <button type="button" onclick="pressIosDigit('9', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">9</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">WXYZ</span>
+                            </button>
+
+                            <!-- Нижній рядок: Скинути | 0 | Стерти -->
+                            <button type="button" onclick="clearIosPasscode()" title="Очистити" class="cursor-pointer w-14 h-14 rounded-full flex items-center justify-center text-[10px] font-extrabold text-pink-700 hover:bg-white/60 active:scale-90 transition">
+                                Скинути
+                            </button>
+                            <button type="button" onclick="pressIosDigit('0', this)" class="ios-key-btn cursor-pointer w-14 h-14 rounded-full flex flex-col items-center justify-center text-pink-950">
+                                <span class="text-lg font-extrabold leading-none">0</span>
+                                <span class="text-[7px] font-bold tracking-widest text-pink-500 mt-0.5">+</span>
+                            </button>
+                            <button type="button" onclick="backspaceIosPasscode()" title="Стерти цифру" aria-label="Стерти цифру" class="cursor-pointer w-14 h-14 rounded-full flex items-center justify-center text-base font-extrabold text-pink-700 hover:bg-white/60 active:scale-90 transition">
+                                ⌫
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ПРАВА ЧАСТИНА: PHOTO EXPLOSION STAGE (З'ЯВЛЯЄТЬСЯ ПІСЛЯ ВВЕДЕННЯ 151208) -->
+                    <div id="secret-explosion-container" class="hidden flex-1 w-full">
+                        <div class="explosion-stage" id="secret-photo-stage">
+                            <!-- Декоративні орбіти -->
+                            <div class="explosion-orbit"></div>
+                            <div class="explosion-orbit two"></div>
+
+                            <!-- Світловий спалах та енергетичне кільце -->
+                            <div class="explosion-flash" id="secret-flash"></div>
+                            <div class="explosion-ring" id="secret-ring"></div>
+
+                            <!-- Кнопка закрити/заблокувати знову -->
+                            <button type="button" onclick="lockSecretVault()" title="Заблокувати знову" class="cursor-pointer absolute top-1 right-1 z-20 bg-white/90 hover:bg-white text-pink-700 font-black text-xs w-6 h-6 rounded-full border-2 border-[#30213c] flex items-center justify-center shadow-xs transition">
+                                ✕
+                            </button>
+
+                            <!-- Головна фоторамка з розкриттям по колу -->
+                            <div class="explosion-photo-frame" id="secret-photo-frame">
+                                <label for="secret-photo-input" class="block relative w-full h-full overflow-hidden rounded-[3px] cursor-pointer group bg-pink-50">
+                                    <img id="secret-photo-img" src="secret_bday.jpg" onerror="this.onerror=null;this.src='https://placehold.co/360x480/F5D0FE/86198F?text=Закинь+secret_bday.jpg+на+GitHub+👑';" alt="Секретне фото іменинниці" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-pink-500/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+                                        <span class="bg-white/95 text-pink-800 font-extrabold text-[10px] px-2 py-1 rounded-full shadow">
+                                            📷 Змінити фото
+                                        </span>
+                                    </div>
+                                </label>
+                                <input id="secret-photo-input" type="file" accept="image/*" class="hidden" onchange="loadImagePreview(event, 'secret-photo-img')">
+                                <p class="font-hand text-base font-bold text-center text-[#30213c] mt-0.5 leading-none">
+                                    18 &amp; Iconic 💖
+                                </p>
+                            </div>
+
+                            <!-- 4 спливаючі стікери -->
+                            <div class="explosion-sticker one">WOW!</div>
+                            <div class="explosion-sticker two">✦ CUTIE ✦</div>
+                            <div class="explosion-sticker three">BEST DAY!</div>
+                            <div class="explosion-sticker four">LOVE U ♡</div>
+                        </div>
+                    </div>
+
                 </div>
-                <div class="w-full h-4 bg-white border-2 border-pink-300 rounded overflow-hidden p-0.5">
-                    <div class="h-full w-full bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 rounded-xs"></div>
-                </div>
-                <p class="editable-text text-[11px] font-bold text-pink-900 mt-1.5 text-center">
-                    Рівень головного персонажа: МАКСИМАЛЬНИЙ ✨
-                </p>
             </section>
         </div>
 
@@ -1468,6 +1845,236 @@
                 <p class="editable-text text-xs text-pink-800/80 mt-1">Купон на виконання будь-якої твоєї забаганки!</p>
             `;
             grid.appendChild(div);
+        }
+
+        /* 10. IPHONE PASSCODE (151208) ТА 3D ГОЛОГРАФІЧНИЙ ЕФЕКТ ФОТО */
+        const SECRET_BIRTHDAY_CODE = '151208';
+        let currentIosInput = '';
+        let isVaultUnlocked = false;
+
+        function playIosKeyTone(freq = 620, duration = 0.055) {
+            if (isGlobalMuted) return;
+            try {
+                if (!sharedAudioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    sharedAudioCtx = new AudioCtx();
+                }
+                if (sharedAudioCtx.state === 'suspended') {
+                    sharedAudioCtx.resume();
+                }
+                const now = sharedAudioCtx.currentTime;
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+                osc.connect(gain);
+                gain.connect(sharedAudioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.01);
+            } catch (e) {}
+        }
+
+        function updateIosDotsUI(state = 'normal') {
+            const dots = document.querySelectorAll('#ios-dots-row .ios-dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.remove('bg-pink-500', 'border-pink-500', 'scale-110', 'bg-rose-600', 'border-rose-600', 'bg-emerald-500', 'border-emerald-500', 'bg-white/60', 'border-pink-400');
+                if (state === 'error') {
+                    dot.classList.add('bg-rose-600', 'border-rose-600', 'scale-110');
+                } else if (state === 'success') {
+                    dot.classList.add('bg-emerald-500', 'border-emerald-500', 'scale-110');
+                } else if (idx < currentIosInput.length) {
+                    dot.classList.add('bg-pink-500', 'border-pink-500', 'scale-110');
+                } else {
+                    dot.classList.add('bg-white/60', 'border-pink-400');
+                }
+            });
+        }
+
+        function pressIosDigit(digit, btnEl) {
+            if (currentIosInput.length >= 6) return;
+
+            if (btnEl) {
+                btnEl.classList.add('key-pressed');
+                setTimeout(() => btnEl.classList.remove('key-pressed'), 130);
+            }
+
+            playIosKeyTone(540 + Number(digit) * 28, 0.055);
+            currentIosInput += digit;
+            updateIosDotsUI('normal');
+
+            if (currentIosInput.length === 6) {
+                if (currentIosInput === SECRET_BIRTHDAY_CODE) {
+                    unlockSecretVault();
+                } else {
+                    triggerWrongPasscode();
+                }
+            }
+        }
+
+        function backspaceIosPasscode() {
+            if (currentIosInput.length === 0) return;
+            playIosKeyTone(390, 0.05);
+            currentIosInput = currentIosInput.slice(0, -1);
+            updateIosDotsUI('normal');
+        }
+
+        function clearIosPasscode() {
+            playIosKeyTone(340, 0.05);
+            currentIosInput = '';
+            updateIosDotsUI('normal');
+            const promptEl = document.getElementById('ios-passcode-prompt');
+            if (promptEl && !isVaultUnlocked) {
+                promptEl.textContent = 'Введіть код доступу';
+                promptEl.classList.remove('text-rose-600');
+                promptEl.classList.add('text-pink-900');
+            }
+        }
+
+        function triggerWrongPasscode() {
+            const dotsRow = document.getElementById('ios-dots-row');
+            const promptEl = document.getElementById('ios-passcode-prompt');
+            updateIosDotsUI('error');
+            playIosKeyTone(210, 0.22);
+
+            dotsRow.classList.remove('passcode-shake');
+            void dotsRow.offsetWidth;
+            dotsRow.classList.add('passcode-shake');
+
+            promptEl.textContent = 'Невірний код!';
+            promptEl.classList.remove('text-pink-900');
+            promptEl.classList.add('text-rose-600');
+
+            setTimeout(() => {
+                currentIosInput = '';
+                updateIosDotsUI('normal');
+                promptEl.textContent = 'Введіть код доступу';
+                promptEl.classList.remove('text-rose-600');
+                promptEl.classList.add('text-pink-900');
+            }, 750);
+        }
+
+        let explosionRunning = false;
+
+        function unlockSecretVault() {
+            isVaultUnlocked = true;
+            updateIosDotsUI('success');
+
+            const lockIcon = document.getElementById('ios-lock-icon');
+            const promptEl = document.getElementById('ios-passcode-prompt');
+            const explosionContainer = document.getElementById('secret-explosion-container');
+
+            lockIcon.textContent = '🔓';
+            lockIcon.classList.add('scale-125');
+
+            promptEl.textContent = 'Доступ відкрито! 💖';
+            promptEl.classList.remove('text-rose-600');
+            promptEl.classList.add('text-purple-800');
+
+            explosionContainer.classList.remove('hidden');
+            triggerPhotoExplosion();
+            playSoftChime();
+        }
+
+        function triggerPhotoExplosion() {
+            if (explosionRunning) return;
+            explosionRunning = true;
+
+            const stage = document.getElementById('secret-photo-stage');
+            const frame = document.getElementById('secret-photo-frame');
+            const flash = document.getElementById('secret-flash');
+            const ring = document.getElementById('secret-ring');
+
+            frame.classList.remove('show');
+            flash.classList.remove('active');
+            ring.classList.remove('active');
+
+            stage.querySelectorAll('.explosion-sticker').forEach(s => {
+                s.classList.remove('active');
+            });
+
+            void frame.offsetWidth;
+
+            // Світловий спалах
+            flash.classList.add('active');
+
+            // Енергетичне кільце
+            setTimeout(() => ring.classList.add('active'), 100);
+
+            // Великий вибух конфетті навколо фото
+            createStageConfetti(stage, 85);
+            setTimeout(() => createStageConfetti(stage, 40), 250);
+
+            // Поява фотографії з розкриттям по колу
+            setTimeout(() => {
+                frame.classList.add('show');
+            }, 350);
+
+            // Стікери з'являються послідовно
+            stage.querySelectorAll('.explosion-sticker').forEach((sticker, i) => {
+                setTimeout(() => {
+                    sticker.classList.add('active');
+                }, 850 + i * 160);
+            });
+
+            setTimeout(() => {
+                explosionRunning = false;
+            }, 2200);
+        }
+
+        function createStageConfetti(stageEl, amount) {
+            const colors = [
+                '#ff4fa3',
+                '#ffe34e',
+                '#61d9ff',
+                '#a77aff',
+                '#ff8856',
+                '#76e5ad',
+                '#ffffff'
+            ];
+
+            for (let i = 0; i < amount; i++) {
+                const item = document.createElement('div');
+                item.className = 'explosion-confetti';
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 65 + Math.random() * 145;
+
+                item.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+                item.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+                item.style.setProperty('--size', (5 + Math.random() * 10) + 'px');
+                item.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+                item.style.setProperty('--radius', Math.random() > 0.5 ? '50%' : '2px');
+                item.style.setProperty('--rotation', (Math.random() * 900 - 450) + 'deg');
+                item.style.setProperty('--duration', (1 + Math.random() * 1.1) + 's');
+
+                stageEl.appendChild(item);
+
+                setTimeout(() => item.remove(), 2300);
+            }
+        }
+
+        function lockSecretVault() {
+            isVaultUnlocked = false;
+            explosionRunning = false;
+            currentIosInput = '';
+            updateIosDotsUI('normal');
+
+            const lockIcon = document.getElementById('ios-lock-icon');
+            const promptEl = document.getElementById('ios-passcode-prompt');
+            const explosionContainer = document.getElementById('secret-explosion-container');
+            const frame = document.getElementById('secret-photo-frame');
+
+            lockIcon.textContent = '🔒';
+            lockIcon.classList.remove('scale-125');
+
+            promptEl.textContent = 'Введіть код доступу';
+            promptEl.classList.remove('text-purple-800', 'text-rose-600');
+            promptEl.classList.add('text-pink-900');
+
+            frame.classList.remove('show');
+            explosionContainer.classList.add('hidden');
         }
 
         window.addEventListener('load', () => {
