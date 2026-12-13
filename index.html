@@ -45,7 +45,7 @@
         }
 
         /* Декоративні фонові шари та сліди курсора — строго без блокування кліків */
-        #confetti-canvas, .cursor-sparkle, .bg-float-sticker {
+        #confetti-canvas, .cursor-sparkle, .bg-float-sticker, .glitter-bg-layer {
             pointer-events: none !important;
         }
 
@@ -167,15 +167,6 @@
         .cam-filter-retro { filter: contrast(1.18) saturate(0.85) sepia(0.32) brightness(1.02); }
         .cam-filter-dream { filter: contrast(0.96) saturate(1.3) brightness(1.1) drop-shadow(0 0 6px rgba(255,182,213,0.8)); }
 
-        /* Підсвітка тексту в режимі редагування */
-        [contenteditable="true"] {
-            outline: 2px dashed #ec4899;
-            background-color: rgba(255, 240, 246, 0.9);
-            border-radius: 6px;
-            padding: 1px 4px;
-            cursor: text;
-        }
-
         /* ==========================================================================
            ВХІДНЕ ВІКНО WINDOWS LIVE MESSENGER (ЧИСТИЙ БІЛИЙ ФОН + ЧЕРВОНІ АКЦЕНТИ)
            ========================================================================== */
@@ -214,6 +205,23 @@
         }
         .wlm-pop-anim {
             animation: wlmPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* ==========================================================================
+           СТОРІНКА ТЕХНІЧНОЇ ПІДТРИМКИ (ФОТО ЗІ СПІРАЛЬКАМИ + НАПІВПРОЗОРИЙ БІЛИЙ ЛИСТОК)
+           ========================================================================== */
+        .purple-y2k-overlay {
+            background-color: #2e1065;
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(192, 132, 252, 0.35) 0%, transparent 55%),
+                radial-gradient(circle at 80% 75%, rgba(139, 92, 246, 0.35) 0%, transparent 55%),
+                linear-gradient(135deg, #1e0b44 0%, #3b0764 50%, #2e1065 100%);
+        }
+
+        .support-glass-sheet {
+            background: rgba(255, 255, 255, 0.64);
+            backdrop-filter: blur(12px) saturate(1.25);
+            -webkit-backdrop-filter: blur(12px) saturate(1.25);
         }
 
         /* Леопардовий акцент для касети у розділі «Факти» */
@@ -316,6 +324,65 @@
     </div>
 
     <!-- ==========================================================================
+         СТОРІНКА ТЕХНІЧНОЇ ПІДТРИМКИ (ФОТО ЗІ СПІРАЛЬКАМИ НА ФОНІ + НАПІВПРОЗОРИЙ БІЛИЙ ЛИСТОК)
+         ========================================================================== -->
+    <div id="tech-support-page" class="hidden fixed inset-0 z-50 purple-y2k-overlay flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <!-- Фоновий шар з другою фоткою зі спіральками (bg_swirls.jpg), адаптований під ПК і телефон -->
+        <div class="glitter-bg-layer fixed inset-0 overflow-hidden">
+            <img src="bg_swirls.jpg" onerror="this.style.display='none'" alt="Фон зі спіральками" class="w-full h-full object-cover object-center opacity-95 scale-105">
+            <!-- Легке фіолетове тонування по краях для глибини та гармонії -->
+            <div class="absolute inset-0 bg-purple-950/20"></div>
+        </div>
+
+        <!-- Напівпрозорий білий листок-картка поверх спіральок, крізь який частково видно фон -->
+        <div class="support-glass-sheet rounded-3xl p-4 sm:p-7 die-cut max-w-3xl w-full relative z-10 page-animate border-4 border-white/85 shadow-[0_14px_44px_rgba(46,16,101,0.45)] my-auto">
+            <!-- Скотч зверху -->
+            <div class="washi-tape w-28 h-6 -top-3 left-1/2 -translate-x-1/2 absolute rounded-sm"></div>
+
+            <!-- Верхня панель сторінки -->
+            <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b-2 border-dashed border-purple-300/80 pb-3 mb-4 sm:mb-5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl sm:text-2xl">👾</span>
+                    <span class="font-pixel text-[8px] sm:text-[10px] text-purple-900 bg-white/80 px-2.5 py-1 rounded-full border border-purple-200/80">
+                        SUPPORT_VIP_2008.EXE
+                    </span>
+                </div>
+                <button onclick="closeTechSupportPage()" class="cursor-pointer bg-purple-600/90 hover:bg-purple-700 text-white font-extrabold text-xs px-3.5 py-1.5 rounded-xl border-2 border-white shadow active:scale-95 transition">
+                    ← Назад до подарунка
+                </button>
+            </div>
+
+            <!-- Контент: зображення №3 (photo3.jpg) і текст під ним збоку -->
+            <div class="flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-6">
+                <!-- Фото №3 у напівпрозорій рамці скрапбукінгу -->
+                <div class="w-full md:w-3/5 bg-white/80 backdrop-blur-xs p-2.5 sm:p-3 rounded-2xl border-2 border-white shadow-lg transform -rotate-1">
+                    <div class="aspect-[4/3] rounded-xl overflow-hidden bg-purple-100/70 border border-purple-200/80">
+                        <img id="support-photo-img" src="photo3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E9D5FF/6B21A8?text=Закинь+photo3.jpg+на+GitHub+💜';" alt="Фул хаус подружок" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center justify-between mt-2 px-1">
+                        <span class="font-pixel text-[8px] text-purple-600">FULL_HOUSE_SQUAD</span>
+                        <span class="text-xs font-extrabold text-purple-800">💜 24/7 ONLINE</span>
+                    </div>
+                </div>
+
+                <!-- Текст під фото збоку на напівпрозорій підкладці -->
+                <div class="w-full md:w-2/5 bg-white/75 backdrop-blur-xs border-2 border-white rounded-2xl p-4 sm:p-5 shadow-md">
+                    <div class="inline-block bg-purple-600 text-white font-pixel text-[8px] px-2.5 py-1 rounded-full mb-2.5">
+                        ★ ТЕХПІДТРИМКА ★
+                    </div>
+                    <p class="font-hand text-2xl sm:text-3xl font-bold text-purple-950 leading-snug">
+                        Ти зібрала фул хаус своїх падружок, напиши їм завжди коли треба буде підтримка або смішинка
+                    </p>
+                    <div class="mt-3 pt-2.5 border-t border-purple-300/70 flex items-center justify-between text-xs font-extrabold text-purple-900">
+                        <span>Статус: Завжди на зв'язку</span>
+                        <span>💌✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
          ФІКСОВАНА КНОПКА ВИМКНЕННЯ ЗВУКУ (MUTE) + ШВИДКИЙ ТЕСТ ФОНОВОЇ МЕЛОДІЇ ЗБОКУ
          ========================================================================== -->
     <div class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-2 group">
@@ -355,7 +422,7 @@
     <div class="bg-float-sticker fixed bottom-20 right-6 text-4xl opacity-45 z-0 hidden xl:block" style="animation-delay: 0.8s;">🍰</div>
 
     <!-- ==========================================================================
-         ВЕРХНЯ ПАНЕЛЬ З ЗАГОЛОВКОМ ТА КНОПКАМИ КЕРУВАННЯ
+         ВЕРХНЯ ПАНЕЛЬ З ЗАГОЛОВКОМ ТА КНОПКОЮ КЕРУВАННЯ
          ========================================================================== -->
     <header class="max-w-6xl mx-auto mb-6 relative z-20">
         <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-5 die-cut flex flex-col md:flex-row items-center justify-between gap-4">
@@ -375,11 +442,6 @@
                 <button id="btn-dopamine" onclick="triggerSlowDopamine()" class="cursor-pointer bg-gradient-to-r from-pink-500 via-rose-400 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-white shadow-md active:scale-95 transition flex items-center gap-1.5">
                     <span>✨</span>
                     <span>Екстрений дофамін</span>
-                </button>
-
-                <button id="btn-edit-mode" onclick="toggleEditMode()" class="cursor-pointer bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-pink-300 shadow-sm active:scale-95 transition flex items-center gap-1.5">
-                    <span>✏️</span>
-                    <span id="edit-btn-label">Редагувати тексти</span>
                 </button>
             </div>
         </div>
@@ -406,12 +468,12 @@
                     </div>
 
                     <label for="cam-photo-input" class="block relative aspect-[4/3] bg-pink-50 rounded-2xl border-4 border-slate-700 overflow-hidden cursor-pointer group">
-                        <img id="cam-photo-img" src="https://placehold.co/400x300/FFD1DC/D63384?text=Тицьни,+щоб+додати+наше+фото!+📸" alt="Наше фото" class="w-full h-full object-cover cam-filter-normal transition duration-300">
+                        <img id="cam-photo-img" src="photo1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFD1DC/D63384?text=Закинь+photo1.jpg+на+GitHub+📸';" alt="Наше фото" class="w-full h-full object-cover cam-filter-normal transition duration-300">
                         <div class="absolute inset-0 bg-pink-500/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
                             <span class="bg-white text-pink-700 font-extrabold text-xs px-3 py-1.5 rounded-full shadow">📷 Обрати фото</span>
                         </div>
                         <span class="absolute top-2 left-2 font-pixel text-[8px] text-white bg-black/45 px-1.5 py-0.5 rounded pointer-events-none">REC ●</span>
-                        <span class="absolute bottom-2 right-2 font-pixel text-[8px] text-yellow-200 bg-black/45 px-1.5 py-0.5 rounded pointer-events-none">2005/12/05</span>
+                        <span class="absolute bottom-2 right-2 font-pixel text-[8px] text-yellow-200 bg-black/45 px-1.5 py-0.5 rounded pointer-events-none">12.04.2025</span>
                     </label>
                     <input id="cam-photo-input" type="file" accept="image/*" class="hidden" onchange="loadImagePreview(event, 'cam-photo-img')">
                 </div>
@@ -419,7 +481,7 @@
                 <div class="bg-white rounded-2xl p-3.5 pb-4 die-cut relative transform -rotate-1 hover:rotate-0 transition">
                     <div class="washi-tape w-24 h-6 -top-3 left-1/2 -translate-x-1/2 absolute rounded-sm"></div>
                     <label for="polaroid-photo-input" class="block relative aspect-[4/3] bg-pink-50 rounded-xl overflow-hidden cursor-pointer group border border-pink-100">
-                        <img id="polaroid-photo-img" src="https://placehold.co/400x300/FFE4E6/E11D48?text=Наш+вайб+2026+✨" alt="Полароїд" class="w-full h-full object-cover transition duration-300">
+                        <img id="polaroid-photo-img" src="photo2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFE4E6/E11D48?text=Закинь+photo2.jpg+на+GitHub+✨';" alt="Полароїд" class="w-full h-full object-cover transition duration-300">
                         <div class="absolute inset-0 bg-pink-500/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
                             <span class="bg-white text-pink-700 font-extrabold text-xs px-3 py-1.5 rounded-full shadow">🖼️ Змінити фото</span>
                         </div>
@@ -433,11 +495,14 @@
 
             <!-- 2. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 (SYSTEM ERROR) -->
             <section id="win95-error-box" class="win95-window rounded-lg overflow-hidden relative select-none">
-                <div id="win95-drag-handle" class="win95-titlebar px-3 py-1.5 flex items-center justify-between text-white">
+                <div id="win95-drag-handle" class="win95-titlebar px-3 py-1.5 flex items-center justify-between text-white gap-2">
                     <span class="font-pixel text-[9px] tracking-tight">System_Error.exe</span>
-                    <button onclick="spawnMiniHeartBurst(event)" class="cursor-pointer bg-pink-100 text-pink-900 font-black text-xs w-5 h-5 flex items-center justify-center rounded-sm border border-white">
-                        ×
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-bold text-white/95 tracking-tight">код помилки 31062026</span>
+                        <button onclick="spawnMiniHeartBurst(event)" class="cursor-pointer bg-pink-100 text-pink-900 font-black text-xs w-5 h-5 flex items-center justify-center rounded-sm border border-white">
+                            ×
+                        </button>
+                    </div>
                 </div>
 
                 <div class="p-4">
@@ -445,9 +510,16 @@
                         <div class="w-9 h-9 rounded-full bg-rose-500 text-white font-black text-xl flex items-center justify-center shrink-0 border-2 border-white shadow">
                             !
                         </div>
-                        <p class="editable-text text-xs sm:text-sm font-bold text-pink-950 leading-snug">
-                            <strong>System Error:</strong> Виявлено критичний рівень краси, харизми та гумору. Недоліків не знайдено!
-                        </p>
+                        <div class="editable-text text-xs sm:text-sm font-bold text-pink-950 leading-snug space-y-1">
+                            <p>Виявлено критично низькій рівень hater’s vibe.</p>
+                            <p>
+                                Для вирішення проблеми зверніться в
+                                <a href="#tech-support" onclick="openTechSupportPage(event)" class="underline decoration-2 text-orange-600 hover:text-orange-700 font-extrabold transition cursor-pointer">
+                                    технічну підтримку
+                                </a>
+                            </p>
+                            <p>Напишіть нам, і ми будемо завжди раді вирішити вашу проблему:)</p>
+                        </div>
                     </div>
 
                     <div class="flex items-center justify-center gap-3 relative min-h-[38px]">
@@ -458,7 +530,7 @@
                             Ігнорувати
                         </button>
                     </div>
-                    <p id="win95-feedback" class="text-center text-[11px] font-bold text-pink-600 mt-2 hidden"></p>
+                    <p id="win95-feedback" class="text-center text-xs font-extrabold text-red-900 mt-2.5 hidden"></p>
                 </div>
             </section>
 
@@ -1014,7 +1086,6 @@
         });
 
         /* 3. ШВИДКИЙ САЛЮТ «ЕКСТРЕНИЙ ДОФАМІН» ЗІ ЗВИЧАЙНИМИ СИСТЕМНИМИ СМАЙЛИКАМИ */
-        // 👇 ВПИШИ СЮДИ БУДЬ-ЯКІ СВОЇ СМАЙЛИКИ ДЛЯ САЛЮТУ:
         const DOPAMINE_EMOJIS = ['💖', '✨', '🎀', '🌸', '👑', '🍓', '🦋', '🎉', '🥂', '🧸'];
 
         let confettiParticles = [];
@@ -1157,31 +1228,7 @@
             }
         }
 
-        /* 4. РЕЖИМ РЕДАГУВАННЯ ТЕКСТІВ */
-        let isEditMode = false;
-
-        function toggleEditMode() {
-            isEditMode = !isEditMode;
-            const editables = document.querySelectorAll('.editable-text');
-            const btnLabel = document.getElementById('edit-btn-label');
-            const btn = document.getElementById('btn-edit-mode');
-
-            editables.forEach(el => {
-                el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
-            });
-
-            if (isEditMode) {
-                btnLabel.textContent = 'Зберегти тексти';
-                btn.classList.replace('bg-pink-100', 'bg-emerald-200');
-                btn.classList.replace('text-pink-800', 'text-emerald-900');
-            } else {
-                btnLabel.textContent = 'Редагувати тексти';
-                btn.classList.replace('bg-emerald-200', 'bg-pink-100');
-                btn.classList.replace('text-emerald-900', 'text-pink-800');
-            }
-        }
-
-        /* 5. ЦИФРОВА КАМЕРА Y2K ТА ПОЛАРОЇД */
+        /* 4. ЦИФРОВА КАМЕРА Y2K ТА ПОЛАРОЇД */
         const camFilters = [
             { name: 'Normal', cls: 'cam-filter-normal' },
             { name: 'Y2K Pink', cls: 'cam-filter-pink' },
@@ -1208,7 +1255,18 @@
             reader.readAsDataURL(file);
         }
 
-        /* 6. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 */
+        /* 5. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 + СТОРІНКА ТЕХНІЧНОЇ ПІДТРИМКИ */
+        function openTechSupportPage(e) {
+            if (e) e.preventDefault();
+            const page = document.getElementById('tech-support-page');
+            page.classList.remove('hidden');
+        }
+
+        function closeTechSupportPage() {
+            const page = document.getElementById('tech-support-page');
+            page.classList.add('hidden');
+        }
+
         (function initDraggableWin95() {
             const winBox = document.getElementById('win95-error-box');
             const handle = document.getElementById('win95-drag-handle');
@@ -1242,7 +1300,7 @@
 
         function acceptWin95Error(e) {
             const fb = document.getElementById('win95-feedback');
-            fb.textContent = '💖 Підтверджено! Діагноз: офіційна ікона стилю.';
+            fb.textContent = 'шо окей, в телеграм зайди і абщайся';
             fb.classList.remove('hidden');
             spawnMiniHeartBurst(e);
         }
@@ -1255,7 +1313,7 @@
             }
         }
 
-        /* 7. ПЕРЕМИКАННЯ ВКЛАДОК БЛОКНОТА */
+        /* 6. ПЕРЕМИКАННЯ ВКЛАДОК БЛОКНОТА */
         function switchNotebookTab(tabName) {
             if (activeSectionCassette && activeSectionCassette !== tabName) {
                 stopAllSectionCassettes();
@@ -1284,7 +1342,7 @@
             }
         }
 
-        /* 8. ГЕНЕРАТОР КОМПЛІМЕНТІВ ТА СКРЕТЧ-КАРТКА */
+        /* 7. ГЕНЕРАТОР КОМПЛІМЕНТІВ ТА СКРЕТЧ-КАРТКА */
         const funCompliments = [
             'Ти — людина-свято, з якою навіть мовчати смішно! 💖',
             'Твій вайб настільки потужний, що заряджає телефон на 100% без кабелю ⚡',
@@ -1358,7 +1416,7 @@
             initScratchCard();
         }
 
-        /* 9. КАРТКИ ОРАКУЛА */
+        /* 8. КАРТКИ ОРАКУЛА */
         const oraclePredictions = [
             { icon: '✈️', title: 'Подорож мрії', text: 'Цього року на тебе чекає спонтанна поїздка, з якої ти привезеш 1000+ крутих фото!' },
             { icon: '💸', title: 'Фінансовий магніт', text: 'Гроші будуть знаходити тебе самі, а всі «хотілки» з вішліста почнуть збуватися.' },
@@ -1375,15 +1433,13 @@
 
             cardEl.innerHTML = `
                 <span class="text-3xl mb-1">${pred.icon}</span>
-                <h4 class="editable-text font-extrabold text-sm text-pink-600" ${isEditMode ? 'contenteditable="true"' : ''}>${pred.title}</h4>
-                <p class="editable-text text-xs text-pink-950/85 mt-1 leading-snug" ${isEditMode ? 'contenteditable="true"' : ''}>${pred.text}</p>
+                <h4 class="editable-text font-extrabold text-sm text-pink-600">${pred.title}</h4>
+                <p class="editable-text text-xs text-pink-950/85 mt-1 leading-snug">${pred.text}</p>
             `;
         }
 
-        /* 10. КУПОНИ БАЖАНЬ */
+        /* 9. КУПОНИ БАЖАНЬ */
         function toggleCouponStamp(couponEl) {
-            if (isEditMode) return;
-
             const existingStamp = couponEl.querySelector('.coupon-stamp');
             if (existingStamp) {
                 existingStamp.remove();
@@ -1408,8 +1464,8 @@
                     <span class="font-pixel text-[8px] text-pink-600">COUPON #${numStr}</span>
                     <span class="text-lg">🎁</span>
                 </div>
-                <h3 class="editable-text font-extrabold text-sm text-pink-900" ${isEditMode ? 'contenteditable="true"' : ''}>Твоє особливе бажання</h3>
-                <p class="editable-text text-xs text-pink-800/80 mt-1" ${isEditMode ? 'contenteditable="true"' : ''}>Натисни «Редагувати тексти» зверху, щоб вписати сюди будь-який приз!</p>
+                <h3 class="editable-text font-extrabold text-sm text-pink-900">Твоє особливе бажання</h3>
+                <p class="editable-text text-xs text-pink-800/80 mt-1">Купон на виконання будь-якої твоєї забаганки!</p>
             `;
             grid.appendChild(div);
         }
