@@ -106,6 +106,450 @@
         }
 
         /* ==========================================================================
+           МІНІГРА ВІРТУАЛЬНОГО УЛЮБЛЕНЦЯ РАКЕЛЬ (SCOPED ПІД ЛІВУ КОЛОНКУ)
+           ========================================================================== */
+        .rq-pet-screen {
+            --rq-lcd-cream: #fef6c7;
+            --rq-lcd-cream-light: #fffbe0;
+            --rq-pink-border: #df6d96;
+            --rq-pink-soft: #f9b5cd;
+            --rq-pink-fill: #f4669c;
+            --rq-plum: #3d2148;
+            --rq-floor-lilac: #d6c3e8;
+            --rq-floor-white: #f7f2fc;
+
+            width: 100%;
+            background-color: var(--rq-lcd-cream);
+            border: 3.5px solid var(--rq-plum);
+            border-radius: 18px;
+            box-shadow: 0 7px 0 rgba(61, 33, 72, 0.22), inset 0 0 0 3px #f6e79c;
+            padding: 9px 9px 10px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            color: var(--rq-plum);
+        }
+
+        .rq-pet-screen::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 35;
+            background-image:
+                repeating-linear-gradient(to right, rgba(61, 33, 72, 0.048) 0px, rgba(61, 33, 72, 0.048) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(to bottom, rgba(61, 33, 72, 0.048) 0px, rgba(61, 33, 72, 0.048) 1px, transparent 1px, transparent 3px);
+        }
+
+        .rq-hud-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            z-index: 5;
+        }
+
+        .rq-hud-meta {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 7.5px;
+            line-height: 1.4;
+            color: var(--rq-plum);
+            letter-spacing: -0.3px;
+        }
+
+        .rq-name-banner {
+            background: var(--rq-lcd-cream-light);
+            border: 2.5px solid var(--rq-pink-border);
+            box-shadow: inset 0 0 0 2px var(--rq-pink-soft), 0 2px 0 rgba(223, 109, 150, 0.35);
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: var(--rq-plum);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .rq-name-banner .rq-heart {
+            color: var(--rq-pink-fill);
+            font-size: 9px;
+        }
+
+        .rq-time-battery-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rq-battery-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .rq-battery-btn:active {
+            transform: scale(0.92);
+        }
+
+        .rq-room-stage {
+            position: relative;
+            width: 100%;
+            height: 248px;
+            border: 2.5px solid var(--rq-pink-border);
+            border-radius: 9px;
+            overflow: hidden;
+            background-color: var(--rq-lcd-cream);
+        }
+
+        .rq-pixel-floor {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 76px;
+            border-top: 2px solid #b59ac9;
+            background-color: var(--rq-floor-white);
+            background-image:
+                linear-gradient(45deg, var(--rq-floor-lilac) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--rq-floor-lilac) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--rq-floor-lilac) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--rq-floor-lilac) 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+            z-index: 1;
+        }
+
+        .rq-room-decor-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .rq-left-hud {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            width: 118px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .rq-status-panel {
+            background: rgba(255, 251, 224, 0.94);
+            border: 2px solid var(--rq-pink-border);
+            border-radius: 6px;
+            box-shadow: 2px 2px 0 rgba(61, 33, 72, 0.16);
+            overflow: hidden;
+        }
+
+        .rq-status-header {
+            padding: 3px 5px 2px;
+            border-bottom: 1.5px solid var(--rq-pink-soft);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 7px;
+            color: var(--rq-pink-border);
+        }
+
+        .rq-status-list {
+            padding: 4px 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .rq-stat-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rq-stat-icon {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+
+        .rq-stat-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5px;
+        }
+
+        .rq-stat-name {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 5.8px;
+            color: var(--rq-plum);
+        }
+
+        .rq-stat-pips {
+            display: flex;
+            gap: 1.5px;
+        }
+
+        .rq-pip-heart {
+            font-size: 7.5px;
+            line-height: 1;
+            color: var(--rq-pink-fill);
+        }
+        .rq-pip-heart.empty {
+            color: #e4bfd0;
+        }
+
+        .rq-pip-sq {
+            width: 6px;
+            height: 6px;
+            background: var(--rq-pink-fill);
+            border: 1px solid #b53f6e;
+        }
+        .rq-pip-sq.empty {
+            background: transparent;
+            border: 1.2px solid var(--rq-pink-border);
+        }
+
+        .rq-level-panel {
+            background: rgba(255, 251, 224, 0.95);
+            border: 2px solid var(--rq-pink-border);
+            border-radius: 6px;
+            padding: 4px 5px;
+            box-shadow: 2px 2px 0 rgba(61, 33, 72, 0.16);
+            position: relative;
+        }
+
+        .rq-level-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3px;
+            margin-bottom: 3px;
+        }
+
+        .rq-lv-text {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 6.5px;
+            color: var(--rq-plum);
+            white-space: nowrap;
+        }
+
+        .rq-exp-bar-wrap {
+            flex: 1;
+            height: 7px;
+            background: #fff;
+            border: 1.5px solid var(--rq-plum);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .rq-exp-bar-fill {
+            height: 100%;
+            width: 60%;
+            background: var(--rq-pink-fill);
+            transition: width 0.3s ease;
+        }
+
+        .rq-exp-sub {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 5.8px;
+            color: var(--rq-plum);
+        }
+
+        .rq-stage-wrap {
+            position: absolute;
+            left: 58%;
+            bottom: -5px;
+            transform: translateX(-46%);
+            width: 285px;
+            height: 244px;
+            z-index: 6;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .rq-frame {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            background: transparent;
+            filter: drop-shadow(0 4px 0 rgba(61, 33, 72, 0.22));
+            animation: rqGentleIdle 4s ease-in-out infinite;
+        }
+
+        @keyframes rqGentleIdle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2.5px); }
+        }
+
+        /* Анімація предметів догляду у координатах портрета Ракель (720x480) */
+        @keyframes rqLipstickToLips {
+            0% { opacity: 0; transform: translate(495px, 285px) rotate(-32deg) scale(0.82); }
+            20% { opacity: 1; transform: translate(394px, 232px) rotate(-38deg) scale(1); }
+            38% { opacity: 1; transform: translate(366px, 219px) rotate(-42deg) scale(1.02); }
+            54% { opacity: 1; transform: translate(378px, 224px) rotate(-36deg) scale(1); }
+            70% { opacity: 1; transform: translate(364px, 218px) rotate(-43deg) scale(1.02); }
+            86% { opacity: 1; transform: translate(410px, 242px) rotate(-34deg) scale(0.96); }
+            100% { opacity: 0; transform: translate(505px, 290px) rotate(-28deg) scale(0.8); }
+        }
+
+        @keyframes rqHairbrushAlongStrand {
+            0% { opacity: 0; transform: translate(510px, 110px) rotate(-22deg) scale(0.85); }
+            18% { opacity: 1; transform: translate(432px, 135px) rotate(-14deg) scale(1); }
+            55% { opacity: 1; transform: translate(445px, 255px) rotate(-6deg) scale(1.02); }
+            72% { opacity: 1; transform: translate(436px, 165px) rotate(-12deg) scale(1); }
+            88% { opacity: 1; transform: translate(446px, 245px) rotate(-5deg) scale(0.98); }
+            100% { opacity: 0; transform: translate(515px, 275px) rotate(6deg) scale(0.84); }
+        }
+
+        @keyframes rqTreatsToHand {
+            0% { opacity: 0; transform: translate(495px, 315px) rotate(10deg) scale(0.78); }
+            24% { opacity: 1; transform: translate(342px, 314px) rotate(-3deg) scale(1.03); }
+            45% { opacity: 1; transform: translate(335px, 325px) rotate(0deg) scale(1); }
+            65% { opacity: 1; transform: translate(335px, 317px) rotate(-2deg) scale(1.02); }
+            84% { opacity: 1; transform: translate(335px, 325px) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translate(485px, 335px) rotate(8deg) scale(0.8); }
+        }
+
+        @keyframes rqLipSparklePop {
+            0%, 28% { opacity: 0; transform: scale(0.3); }
+            45%, 72% { opacity: 1; transform: scale(1.15); }
+            100% { opacity: 0; transform: scale(0.4); }
+        }
+
+        .rq-anim-lipstick { animation: rqLipstickToLips 1.55s cubic-bezier(0.25, 0.85, 0.3, 1) forwards; }
+        .rq-anim-hairbrush { animation: rqHairbrushAlongStrand 1.65s cubic-bezier(0.25, 0.85, 0.3, 1) forwards; }
+        .rq-anim-treats { animation: rqTreatsToHand 1.6s cubic-bezier(0.22, 0.9, 0.3, 1) forwards; }
+        .rq-lip-sparkle { transform-origin: center; animation: rqLipSparklePop 1.55s ease-out forwards; }
+
+        .rq-frame svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #rq-eyebrow-left, #rq-eyebrow-right,
+        #rq-pupil-left, #rq-pupil-right,
+        #rq-eyelid-top-left, #rq-eyelid-top-right,
+        #rq-eyelid-bottom-left, #rq-eyelid-bottom-right,
+        #rq-mouth-group, #rq-mouth-interior, #rq-teeth, #rq-tongue,
+        #rq-lips-upper, #rq-lips-lower, #rq-blush-group {
+            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .rq-speech-bubble {
+            position: relative;
+            background: var(--rq-lcd-cream-light);
+            border: 2.5px solid var(--rq-pink-border);
+            box-shadow: inset 0 0 0 2px #fde2ec, 2px 2px 0 rgba(61, 33, 72, 0.16);
+            border-radius: 8px;
+            padding: 7px 10px;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            z-index: 8;
+        }
+
+        .rq-speech-bubble::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 56%;
+            border-width: 0 7px 9px;
+            border-style: solid;
+            border-color: transparent transparent var(--rq-pink-border);
+        }
+
+        .rq-speech-bubble::after {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: calc(56% + 2px);
+            border-width: 0 5px 6px;
+            border-style: solid;
+            border-color: transparent transparent var(--rq-lcd-cream-light);
+        }
+
+        #rq-line {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 800;
+            color: var(--rq-plum);
+            transition: opacity 0.15s ease;
+        }
+
+        .rq-dock-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            z-index: 8;
+        }
+
+        .rq-dock-btn {
+            background: var(--rq-lcd-cream-light);
+            border: 2.5px solid var(--rq-pink-border);
+            box-shadow: inset 0 0 0 2px #fde4ee, 0 2.5px 0 rgba(61, 33, 72, 0.22);
+            border-radius: 8px;
+            padding: 6px 3px 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: transform 0.08s ease, background-color 0.15s ease;
+        }
+        .rq-dock-btn:hover { background: #fff0f6; }
+        .rq-dock-btn:active {
+            transform: translateY(2px);
+            box-shadow: inset 0 0 0 2px #fde4ee, 0 1px 0 rgba(61, 33, 72, 0.22);
+        }
+        .rq-dock-btn svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+        .rq-dock-label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 6.8px;
+            color: var(--rq-plum);
+            letter-spacing: -0.3px;
+        }
+
+        @keyframes rqPixelPopUp {
+            0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+            20% { opacity: 1; transform: translate(-50%, -6px) scale(1.1); }
+            100% { opacity: 0; transform: translate(-50%, -32px) scale(0.95); }
+        }
+
+        .rq-bonus-popup {
+            position: absolute;
+            left: 50%;
+            top: -6px;
+            background: #fef08a;
+            border: 2px solid var(--rq-plum);
+            border-radius: 6px;
+            padding: 2px 5px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 7px;
+            color: #be185d;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 30;
+            animation: rqPixelPopUp 0.95s ease-out forwards;
+        }
+
+        /* ==========================================================================
            КАСЕТНИЙ ПЛЕЄР (C90)
            ========================================================================== */
         @keyframes spinReel {
@@ -731,7 +1175,7 @@
     <!-- ==========================================================================
          ОСНОВНА СІТКА СКРАПБУКІНГУ:
          РЯД 1 (ЗВЕРХУ): 2 ФОТО ПОРУЧ (ЦИФРОВА КАМЕРА + ПОЛАРОЇД)
-         РЯД 2 (ПОСЕРЕДИНІ): SYSTEM_ERROR.EXE + IPHONE КОД-ПАРОЛЬ
+         РЯД 2 (ПОСЕРЕДИНІ): SYSTEM_ERROR.EXE + МІНІГРА РАКЕЛЬ ЗЛІВА | IPHONE КОД-ПАРОЛЬ СПРАВА
          РЯД 3 (ЗНИЗУ): СЕКРЕТНЕ ДОСЬЄ / БЛОКНОТ НА ВСЮ ШИРИНУ
          ========================================================================== -->
     <main class="max-w-6xl mx-auto space-y-6 relative z-10">
@@ -777,50 +1221,442 @@
             </div>
         </section>
 
-        <!-- РЯД 2: ВІКНО SYSTEM_ERROR.EXE ТА БЛОК IPHONE КОД-ПАРОЛЯ ПОРУЧ -->
+        <!-- РЯД 2: ЛІВА КОЛОНКА (SYSTEM_ERROR + МІНІГРА РАКЕЛЬ) ТА ПРАВА КОЛОНКА (IPHONE КОД-ПАРОЛЬ) -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- 2.1 ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 (SYSTEM ERROR) -->
-            <div id="win95-error-box" class="lg:col-span-5 win95-window rounded-lg overflow-hidden relative select-none">
-                <div id="win95-drag-handle" class="win95-titlebar px-3 py-1.5 flex items-center justify-between text-white gap-2">
-                    <span class="font-pixel text-[9px] tracking-tight">System_Error.exe</span>
-                    <div class="flex items-center gap-2">
-                        <span class="text-[10px] sm:text-[11px] font-bold text-white/95 tracking-tight">код помилки 31062026</span>
-                        <button onclick="spawnMiniHeartBurst(event)" class="cursor-pointer bg-pink-100 text-pink-900 font-black text-xs w-5 h-5 flex items-center justify-center rounded-sm border border-white">
-                            ×
-                        </button>
-                    </div>
-                </div>
 
-                <div class="p-4 sm:p-5">
-                    <div class="flex items-start gap-3 mb-4">
-                        <div class="w-9 h-9 rounded-full bg-rose-500 text-white font-black text-xl flex items-center justify-center shrink-0 border-2 border-white shadow">
-                            !
-                        </div>
-                        <div class="editable-text text-xs sm:text-sm font-bold text-pink-950 leading-snug space-y-1">
-                            <p>Виявлено критично низькій рівень hater’s vibe.</p>
-                            <p>
-                                Для вирішення проблеми зверніться в
-                                <a href="#tech-support" onclick="openTechSupportPage(event)" class="underline decoration-2 text-orange-600 hover:text-orange-700 font-extrabold transition cursor-pointer">
-                                    технічну підтримку
-                                </a>
-                            </p>
-                            <p>Напишіть нам, і ми будемо завжди раді вирішити вашу проблему:)</p>
+            <!-- ЛІВА КОЛОНКА (lg:col-span-5): SYSTEM_ERROR.EXE ЗВЕРХУ + МІНІГРА РАКЕЛЬ ЗНИЗУ -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <!-- 2.1 ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 (SYSTEM ERROR) -->
+                <div id="win95-error-box" class="win95-window rounded-lg overflow-hidden relative select-none">
+                    <div id="win95-drag-handle" class="win95-titlebar px-3 py-1.5 flex items-center justify-between text-white gap-2">
+                        <span class="font-pixel text-[9px] tracking-tight">System_Error.exe</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] sm:text-[11px] font-bold text-white/95 tracking-tight">код помилки 31062026</span>
+                            <button onclick="spawnMiniHeartBurst(event)" class="cursor-pointer bg-pink-100 text-pink-900 font-black text-xs w-5 h-5 flex items-center justify-center rounded-sm border border-white">
+                                ×
+                            </button>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-center gap-3 relative min-h-[38px]">
-                        <button onclick="acceptWin95Error(event)" class="win95-btn cursor-pointer px-4 py-1.5 text-xs font-extrabold text-pink-900 rounded">
-                            ОК 💖
+                    <div class="p-4 sm:p-5">
+                        <div class="flex items-start gap-3 mb-4">
+                            <div class="w-9 h-9 rounded-full bg-rose-500 text-white font-black text-xl flex items-center justify-center shrink-0 border-2 border-white shadow">
+                                !
+                            </div>
+                            <div class="editable-text text-xs sm:text-sm font-bold text-pink-950 leading-snug space-y-1">
+                                <p>Виявлено критично низькій рівень hater’s vibe.</p>
+                                <p>
+                                    Для вирішення проблеми зверніться в
+                                    <a href="#tech-support" onclick="openTechSupportPage(event)" class="underline decoration-2 text-orange-600 hover:text-orange-700 font-extrabold transition cursor-pointer">
+                                        технічну підтримку
+                                    </a>
+                                </p>
+                                <p>Напишіть нам, і ми будемо завжди раді вирішити вашу проблему:)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-3 relative min-h-[38px]">
+                            <button onclick="acceptWin95Error(event)" class="win95-btn cursor-pointer px-4 py-1.5 text-xs font-extrabold text-pink-900 rounded">
+                                ОК 💖
+                            </button>
+                            <button id="btn-dodge" onmouseover="dodgeIgnoreButton()" onclick="dodgeIgnoreButton()" class="win95-btn cursor-pointer px-4 py-1.5 text-xs font-extrabold text-slate-600 rounded transition-transform duration-150">
+                                Ігнорувати
+                            </button>
+                        </div>
+                        <p id="win95-feedback" class="text-center text-xs font-extrabold text-red-900 mt-2.5 hidden"></p>
+                    </div>
+                </div>
+
+                <!-- 2.1.Б ПІКСЕЛЬНИЙ ВІРТУАЛЬНИЙ УЛЮБЛЕНЕЦЬ «РАКЕЛЬ» ПІД ТЕХПІДТРИМКОЮ -->
+                <article class="rq-pet-screen" aria-label="Віртуальний улюбленець Ракель">
+                    <!-- Верхній HUD рядок -->
+                    <div class="rq-hud-header">
+                        <div class="rq-hud-meta">DATE<br>15/12</div>
+
+                        <div class="rq-name-banner">
+                            <span class="rq-heart">♥</span>
+                            <span>РАКЕЛЬ</span>
+                            <span class="rq-heart">♥</span>
+                        </div>
+
+                        <div class="rq-time-battery-wrap">
+                            <div class="rq-hud-meta" style="text-align: right;">
+                                TIME<br><span id="rq-hud-clock">07:30</span>
+                            </div>
+                            <button id="rq-sound-btn" class="rq-battery-btn" type="button" onclick="rqToggleSound()" title="Увімкнути / вимкнути звук улюбленця">
+                                <svg width="24" height="15" viewBox="0 0 26 16" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="1" y="2" width="21" height="12" rx="2" fill="#fffbe0" stroke="#3d2148" stroke-width="2"/>
+                                    <rect x="22" y="5" width="3" height="6" fill="#3d2148"/>
+                                    <rect id="rq-bat-b1" x="4" y="4.5" width="3" height="7" fill="#5ec97e"/>
+                                    <rect id="rq-bat-b2" x="8" y="4.5" width="3" height="7" fill="#5ec97e"/>
+                                    <rect id="rq-bat-b3" x="12" y="4.5" width="3" height="7" fill="#5ec97e"/>
+                                    <rect id="rq-bat-b4" x="16" y="4.5" width="3" height="7" fill="#5ec97e"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ігрова кімната зі статусом зліва та Ракель у центрі -->
+                    <div class="rq-room-stage">
+                        <div class="rq-pixel-floor"></div>
+
+                        <!-- Піксельний декор стіни -->
+                        <svg class="rq-room-decor-svg" viewBox="0 0 450 295" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <g fill="#f472a8">
+                                <rect x="215" y="14" width="4" height="4"/><rect x="223" y="14" width="4" height="4"/>
+                                <rect x="211" y="18" width="20" height="4"/><rect x="215" y="22" width="12" height="4"/>
+                                <rect x="219" y="26" width="4" height="4"/>
+
+                                <rect x="160" y="165" width="4" height="4"/><rect x="168" y="165" width="4" height="4"/>
+                                <rect x="156" y="169" width="20" height="4"/><rect x="160" y="173" width="12" height="4"/>
+                                <rect x="164" y="177" width="4" height="4"/>
+                            </g>
+                            <g fill="#e4cf85">
+                                <rect x="172" y="12" width="3" height="9"/><rect x="169" y="15" width="9" height="3"/>
+                                <rect x="330" y="22" width="3" height="9"/><rect x="327" y="25" width="9" height="3"/>
+                            </g>
+
+                            <!-- Вікно з рожевими шторами -->
+                            <g transform="translate(128, 34)">
+                                <rect x="0" y="0" width="76" height="98" fill="#8fd3f4" stroke="#6c4375" stroke-width="2.5"/>
+                                <rect x="14" y="26" width="22" height="8" rx="3" fill="#ffffff"/>
+                                <rect x="44" y="42" width="20" height="7" rx="3" fill="#ffffff"/>
+                                <circle cx="18" cy="88" r="12" fill="#77c385"/>
+                                <circle cx="58" cy="86" r="14" fill="#77c385"/>
+                                <line x1="38" y1="0" x2="38" y2="98" stroke="#6c4375" stroke-width="2.5"/>
+                                <line x1="0" y1="49" x2="76" y2="49" stroke="#6c4375" stroke-width="2.5"/>
+                                <path d="M 0,0 L 22,0 C 18,38 14,68 18,98 L 0,98 Z" fill="#f59ab8" stroke="#6c4375" stroke-width="2"/>
+                                <path d="M 76,0 L 54,0 C 58,38 62,68 58,98 L 76,98 Z" fill="#f59ab8" stroke="#6c4375" stroke-width="2"/>
+                            </g>
+
+                            <!-- Рамка з сердечком праворуч -->
+                            <g transform="translate(364, 30)">
+                                <rect x="0" y="0" width="52" height="58" fill="#fffbe0" stroke="#6c4375" stroke-width="2.5"/>
+                                <rect x="6" y="6" width="40" height="46" fill="#f9d8e6" stroke="#df6d96" stroke-width="1.5"/>
+                                <path d="M 26,38 L 16,28 A 6,6 0 0,1 26,21 A 6,6 0 0,1 36,28 Z" fill="#f4669c"/>
+                            </g>
+
+                            <!-- Поличка з фіолетовим котиком праворуч -->
+                            <g transform="translate(370, 114)">
+                                <rect x="14" y="4" width="7" height="7" fill="#a78bfa" stroke="#4c2c69" stroke-width="2"/>
+                                <rect x="37" y="4" width="7" height="7" fill="#a78bfa" stroke="#4c2c69" stroke-width="2"/>
+                                <rect x="11" y="9" width="36" height="24" rx="5" fill="#b79ef7" stroke="#4c2c69" stroke-width="2"/>
+                                <rect x="19" y="18" width="3" height="4" fill="#3d2148"/>
+                                <rect x="36" y="18" width="3" height="4" fill="#3d2148"/>
+                                <rect x="27" y="21" width="4" height="3" fill="#f4669c"/>
+
+                                <rect x="4" y="33" width="52" height="68" fill="#f59ab8" stroke="#4c2c69" stroke-width="2.5"/>
+                                <rect x="9" y="38" width="42" height="26" fill="#fff3c4" stroke="#4c2c69" stroke-width="1.5"/>
+                                <rect x="13" y="42" width="7" height="21" fill="#7dd3fc" stroke="#4c2c69" stroke-width="1.2"/>
+                                <rect x="21" y="44" width="7" height="19" fill="#86efac" stroke="#4c2c69" stroke-width="1.2"/>
+                                <rect x="29" y="41" width="7" height="22" fill="#f9a8d4" stroke="#4c2c69" stroke-width="1.2"/>
+                                <rect x="9" y="69" width="42" height="26" fill="#fde08d" stroke="#4c2c69" stroke-width="1.5"/>
+                                <path d="M 30,87 L 24,81 A 3.5,3.5 0 0,1 30,77 A 3.5,3.5 0 0,1 36,81 Z" fill="#f4669c"/>
+                            </g>
+                        </svg>
+
+                        <!-- Ліва панель STATUS та LV.18 EXP -->
+                        <aside class="rq-left-hud">
+                            <div class="rq-status-panel">
+                                <div class="rq-status-header">STATUS</div>
+                                <div class="rq-status-list">
+                                    <div class="rq-stat-row">
+                                        <svg class="rq-stat-icon" viewBox="0 0 16 16">
+                                            <path d="M8 14L2 8.2C0.8 7 0.8 4.8 2 3.6C3.2 2.4 5.2 2.4 6.4 3.6L8 5.2L9.6 3.6C10.8 2.4 12.8 2.4 14 3.6C15.2 4.8 15.2 7 14 8.2L8 14Z" fill="#f4669c" stroke="#3d2148" stroke-width="1.5"/>
+                                        </svg>
+                                        <div class="rq-stat-info">
+                                            <span class="rq-stat-name">GLAMOUR</span>
+                                            <div id="rq-pips-glamour" class="rq-stat-pips">
+                                                <span class="rq-pip-heart">♥</span><span class="rq-pip-heart">♥</span><span class="rq-pip-heart">♥</span><span class="rq-pip-heart">♥</span><span class="rq-pip-heart">♥</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="rq-stat-row">
+                                        <svg class="rq-stat-icon" viewBox="0 0 16 16">
+                                            <rect x="3" y="2" width="2" height="6" fill="#4f46e5"/>
+                                            <rect x="6" y="2" width="2" height="6" fill="#4f46e5"/>
+                                            <rect x="4" y="7" width="3" height="7" fill="#4f46e5"/>
+                                            <rect x="11" y="2" width="2" height="12" fill="#4f46e5"/>
+                                        </svg>
+                                        <div class="rq-stat-info">
+                                            <span class="rq-stat-name">HUNGRY</span>
+                                            <div id="rq-pips-hungry" class="rq-stat-pips">
+                                                <span class="rq-pip-sq"></span><span class="rq-pip-sq"></span><span class="rq-pip-sq"></span><span class="rq-pip-sq"></span><span class="rq-pip-sq empty"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="rq-stat-row">
+                                        <svg class="rq-stat-icon" viewBox="0 0 16 16">
+                                            <polygon points="8,1 10,6 15,6 11,9 12.5,14 8,11 3.5,14 5,9 1,6 6,6" fill="#facc15" stroke="#3d2148" stroke-width="1.3"/>
+                                        </svg>
+                                        <div class="rq-stat-info">
+                                            <span class="rq-stat-name">BEAUTY</span>
+                                            <div id="rq-pips-beauty" class="rq-stat-pips">
+                                                <span class="rq-pip-sq"></span><span class="rq-pip-sq"></span><span class="rq-pip-sq"></span><span class="rq-pip-sq"></span><span class="rq-pip-sq empty"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="rq-level-panel" class="rq-level-panel">
+                                <div class="rq-level-top">
+                                    <span class="rq-lv-text">LV.18</span>
+                                    <div class="rq-exp-bar-wrap">
+                                        <div id="rq-exp-bar-fill" class="rq-exp-bar-fill"></div>
+                                    </div>
+                                </div>
+                                <div id="rq-exp-text" class="rq-exp-sub">EXP 120/200</div>
+                            </div>
+                        </aside>
+
+                        <!-- Векторна Ракель по пояс у центрі кімнати -->
+                        <div class="rq-stage-wrap">
+                            <div class="rq-frame">
+                                <svg id="rq-character-svg" viewBox="170 42 380 438" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <radialGradient id="rq-face-grad" cx="48%" cy="42%" r="55%">
+                                            <stop offset="0%" stop-color="#f5d5c6"/>
+                                            <stop offset="68%" stop-color="#e4b7a3"/>
+                                            <stop offset="100%" stop-color="#c8927c"/>
+                                        </radialGradient>
+
+                                        <linearGradient id="rq-neck-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#c38d77"/>
+                                            <stop offset="45%" stop-color="#ebd0c3"/>
+                                            <stop offset="80%" stop-color="#e0b39f"/>
+                                            <stop offset="100%" stop-color="#ba816a"/>
+                                        </linearGradient>
+
+                                        <linearGradient id="rq-arm-grad" x1="0%" y1="0%" x2="100%" y2="20%">
+                                            <stop offset="0%" stop-color="#d29c86"/>
+                                            <stop offset="45%" stop-color="#f2d2c3"/>
+                                            <stop offset="100%" stop-color="#c78e78"/>
+                                        </linearGradient>
+
+                                        <linearGradient id="rq-hair-top-sheen" x1="15%" y1="0%" x2="85%" y2="95%">
+                                            <stop offset="0%" stop-color="#14161d"/>
+                                            <stop offset="28%" stop-color="#2c3545"/>
+                                            <stop offset="44%" stop-color="#879ab5"/>
+                                            <stop offset="56%" stop-color="#374357"/>
+                                            <stop offset="80%" stop-color="#12141b"/>
+                                            <stop offset="100%" stop-color="#090a0e"/>
+                                        </linearGradient>
+
+                                        <linearGradient id="rq-hair-back-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#0e1015"/>
+                                            <stop offset="25%" stop-color="#222a38"/>
+                                            <stop offset="50%" stop-color="#0b0c10"/>
+                                            <stop offset="82%" stop-color="#243145"/>
+                                            <stop offset="100%" stop-color="#0c0e13"/>
+                                        </linearGradient>
+
+                                        <linearGradient id="rq-dress-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#0a0a0d"/>
+                                            <stop offset="35%" stop-color="#2b2e36"/>
+                                            <stop offset="50%" stop-color="#08080a"/>
+                                            <stop offset="75%" stop-color="#363a45"/>
+                                            <stop offset="100%" stop-color="#050507"/>
+                                        </linearGradient>
+
+                                        <radialGradient id="rq-iris-grad" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#522209"/>
+                                            <stop offset="55%" stop-color="#9c4714"/>
+                                            <stop offset="85%" stop-color="#c4621d"/>
+                                            <stop offset="100%" stop-color="#3b1504"/>
+                                        </radialGradient>
+
+                                        <radialGradient id="rq-blush-grad" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#e37b8c" stop-opacity="0.45"/>
+                                            <stop offset="100%" stop-color="#e37b8c" stop-opacity="0"/>
+                                        </radialGradient>
+
+                                        <clipPath id="rq-eye-clip-left">
+                                            <path d="M 304,174 C 314,161 334,161 344,174 C 335,183 314,183 304,174 Z"/>
+                                        </clipPath>
+
+                                        <clipPath id="rq-eye-clip-right">
+                                            <path d="M 372,171 C 383,158 403,158 413,170 C 403,180 383,180 372,171 Z"/>
+                                        </clipPath>
+                                    </defs>
+
+                                    <!-- 1. ЗАДНЄ ВОЛОССЯ -->
+                                    <g id="rq-hair-back">
+                                        <path d="M 315,62 C 255,75 225,190 202,480 L 510,480 C 496,290 486,130 432,74 C 395,46 345,48 315,62 Z" fill="url(#rq-hair-back-grad)"/>
+                                        <path d="M 445,270 C 460,340 465,415 462,480 L 486,480 C 488,405 478,325 462,265 Z" fill="#344c6e" opacity="0.55"/>
+                                        <path d="M 248,260 C 235,340 230,415 228,480 L 246,480 C 250,410 255,335 264,260 Z" fill="#2b3d59" opacity="0.45"/>
+                                    </g>
+
+                                    <!-- 2. ТІЛО, ШИЯ, СУКНЯ ТА РУКА -->
+                                    <g id="rq-body-static">
+                                        <path d="M 332,238 L 330,305 C 345,318 380,318 394,305 L 389,235 Z" fill="url(#rq-neck-grad)"/>
+                                        <path d="M 332,240 C 348,262 376,260 390,238 C 378,249 348,251 332,240 Z" fill="#9c6551" opacity="0.65"/>
+
+                                        <path d="M 262,330 C 285,305 315,298 330,300 C 350,312 375,312 394,300 C 415,298 448,308 468,335 L 485,480 L 235,480 Z" fill="url(#rq-face-grad)"/>
+                                        <path d="M 302,328 Q 332,338 352,333" fill="none" stroke="#c78e78" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                                        <path d="M 424,328 Q 394,338 374,333" fill="none" stroke="#c78e78" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+                                        <path d="M 448,318 C 472,328 486,365 495,480 L 458,480 C 452,415 446,365 438,340 Z" fill="url(#rq-arm-grad)"/>
+                                        <path d="M 442,316 Q 452,338 446,362" fill="none" stroke="#b57a65" stroke-width="1.8" opacity="0.65"/>
+
+                                        <g id="rq-dress">
+                                            <path d="M 306,304 L 316,302 L 323,372 L 311,374 Z" fill="url(#rq-dress-grad)"/>
+                                            <path d="M 310,305 L 312,370" stroke="#7d8596" stroke-width="1.5" opacity="0.7"/>
+                                            <path d="M 416,303 L 427,306 L 414,376 L 403,373 Z" fill="url(#rq-dress-grad)"/>
+                                            <path d="M 421,306 L 410,372" stroke="#7d8596" stroke-width="1.5" opacity="0.7"/>
+
+                                            <path d="M 296,368 C 312,354 344,358 362,380 C 380,358 412,354 428,368 L 436,480 L 288,480 Z" fill="url(#rq-dress-grad)"/>
+                                            <path d="M 308,374 C 322,366 340,372 350,388 C 335,382 318,382 308,374 Z" fill="#ffffff" opacity="0.28"/>
+                                            <path d="M 416,374 C 402,366 384,372 374,388 C 389,382 406,382 416,374 Z" fill="#ffffff" opacity="0.22"/>
+                                            <path d="M 314,415 Q 345,428 365,465" fill="none" stroke="#687082" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+                                        </g>
+
+                                        <g id="rq-right-arm-gesture">
+                                            <path d="M 262,330 C 242,360 218,418 195,480 L 245,480 C 264,435 280,395 292,374 Z" fill="url(#rq-arm-grad)"/>
+                                            <path d="M 284,316 Q 274,340 282,362" fill="none" stroke="#b57a65" stroke-width="1.8" opacity="0.65"/>
+                                            <path d="M 285,365 C 295,352 312,342 325,337 L 365,331 C 370,331 371,336 366,338 L 336,345 L 378,342 C 383,342 383,347 378,349 L 338,354 L 376,353 C 381,353 381,358 376,360 L 336,363 L 366,364 C 370,364 370,369 365,370 L 325,372 C 310,374 296,380 286,388 Z" fill="url(#rq-arm-grad)" stroke="#c78e78" stroke-width="1"/>
+                                            <line x1="336" y1="345" x2="366" y2="339" stroke="#b57a65" stroke-width="1.2"/>
+                                            <line x1="338" y1="354" x2="375" y2="350" stroke="#b57a65" stroke-width="1.2"/>
+                                            <line x1="336" y1="363" x2="373" y2="361" stroke="#b57a65" stroke-width="1.2"/>
+                                        </g>
+                                    </g>
+
+                                    <!-- 3. ГОЛОВА ТА ОБЛИЧЧЯ -->
+                                    <g id="rq-head-group">
+                                        <path d="M 294,132 C 288,165 292,202 308,225 C 324,246 346,254 362,254 C 379,254 401,244 416,222 C 430,198 432,162 425,130 C 405,105 320,105 294,132 Z" fill="url(#rq-face-grad)"/>
+
+                                        <g id="rq-blush-group" opacity="0.65">
+                                            <ellipse cx="315" cy="197" rx="18" ry="11" fill="url(#rq-blush-grad)"/>
+                                            <ellipse cx="406" cy="194" rx="18" ry="11" fill="url(#rq-blush-grad)"/>
+                                        </g>
+
+                                        <g id="rq-nose-static">
+                                            <path d="M 353,168 C 350,182 348,192 351,198 C 354,201 362,202 367,199" fill="none" stroke="#c28872" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                                            <path d="M 359,170 L 358,193" stroke="#fff3ed" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                                            <ellipse cx="353" cy="198" rx="2.5" ry="1.3" fill="#9c624e" opacity="0.75"/>
+                                            <ellipse cx="365" cy="198" rx="2.5" ry="1.3" fill="#9c624e" opacity="0.75"/>
+                                        </g>
+
+                                        <!-- Ліве око -->
+                                        <g id="rq-eye-left">
+                                            <path d="M 304,174 C 314,161 334,161 344,174 C 335,183 314,183 304,174 Z" fill="#fcfaf9"/>
+                                            <g clip-path="url(#rq-eye-clip-left)">
+                                                <g id="rq-pupil-left" transform="translate(2, 0)">
+                                                    <circle cx="325" cy="173" r="9.5" fill="url(#rq-iris-grad)"/>
+                                                    <circle cx="325" cy="173" r="4.5" fill="#120803"/>
+                                                    <circle cx="322" cy="170" r="2.3" fill="#ffffff"/>
+                                                    <circle cx="328" cy="175" r="1.1" fill="#ffffff" opacity="0.8"/>
+                                                </g>
+                                                <rect id="rq-eyelid-top-left" x="298" y="138" width="52" height="24" fill="#d9a590" stroke="#9e6652" stroke-width="1"/>
+                                                <rect id="rq-eyelid-bottom-left" x="298" y="182" width="52" height="20" fill="#e2b39e"/>
+                                            </g>
+                                            <path d="M 301,174 C 312,159 335,159 345,174" fill="none" stroke="#181214" stroke-width="3.2" stroke-linecap="round"/>
+                                            <path d="M 303,172 L 297,168 M 306,169 L 301,164" stroke="#181214" stroke-width="1.8" stroke-linecap="round"/>
+                                            <path d="M 307,161 C 318,154 333,155 342,163" fill="none" stroke="#b57963" stroke-width="1.3" opacity="0.8"/>
+                                        </g>
+
+                                        <!-- Праве око -->
+                                        <g id="rq-eye-right">
+                                            <path d="M 372,171 C 383,158 403,158 413,170 C 403,180 383,180 372,171 Z" fill="#fcfaf9"/>
+                                            <g clip-path="url(#rq-eye-clip-right)">
+                                                <g id="rq-pupil-right" transform="translate(2, 0)">
+                                                    <circle cx="392" cy="170" r="9.5" fill="url(#rq-iris-grad)"/>
+                                                    <circle cx="392" cy="170" r="4.5" fill="#120803"/>
+                                                    <circle cx="389" cy="167" r="2.3" fill="#ffffff"/>
+                                                    <circle cx="395" cy="172" r="1.1" fill="#ffffff" opacity="0.8"/>
+                                                </g>
+                                                <rect id="rq-eyelid-top-right" x="366" y="135" width="54" height="24" fill="#d9a590" stroke="#9e6652" stroke-width="1"/>
+                                                <rect id="rq-eyelid-bottom-right" x="366" y="179" width="54" height="20" fill="#e2b39e"/>
+                                            </g>
+                                            <path d="M 371,171 C 382,156 404,156 415,170" fill="none" stroke="#181214" stroke-width="3.2" stroke-linecap="round"/>
+                                            <path d="M 413,169 L 419,165 M 410,166 L 415,161" stroke="#181214" stroke-width="1.8" stroke-linecap="round"/>
+                                            <path d="M 374,160 C 384,152 400,151 410,158" fill="none" stroke="#b57963" stroke-width="1.3" opacity="0.8"/>
+                                        </g>
+
+                                        <!-- Брови -->
+                                        <path id="rq-eyebrow-left" d="M 301,154 C 312,144 330,144 343,150" fill="none" stroke="#1c1619" stroke-width="3.4" stroke-linecap="round"/>
+                                        <path id="rq-eyebrow-right" d="M 373,148 C 386,141 404,141 416,151" fill="none" stroke="#1c1619" stroke-width="3.4" stroke-linecap="round"/>
+
+                                        <!-- Рот -->
+                                        <g id="rq-mouth-group">
+                                            <path id="rq-mouth-interior" d="M 339,218 Q 360,221 381,217 Q 360,223 339,218 Z" fill="#6e2336"/>
+                                            <path id="rq-teeth" d="M 344,218 Q 360,220 376,218 Q 360,220 344,218 Z" fill="#ffffff" opacity="0"/>
+                                            <path id="rq-tongue" d="M 352,223 Q 360,227 368,223 Z" fill="#f472b6" opacity="0"/>
+                                            <path id="rq-lips-upper" d="M 337,218 C 345,213 354,212 360,214 C 366,212 375,213 383,217 C 372,220 348,220 337,218 Z" fill="#d6829b"/>
+                                            <path id="rq-lips-lower" d="M 338,218 C 348,227 372,227 382,217 C 371,221 349,221 338,218 Z" fill="#e396ad"/>
+                                            <ellipse cx="360" cy="222" rx="8" ry="1.8" fill="#ffd9e5" opacity="0.6"/>
+                                            <path d="M 351,231 Q 360,234 369,231" fill="none" stroke="#b87e69" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+                                        </g>
+                                    </g>
+
+                                    <!-- 4. ПЕРЕДНЄ ВОЛОССЯ (ПОВНА МАКІВКА) -->
+                                    <g id="rq-hair-front">
+                                        <path d="M 326,64 C 348,44 398,46 432,76 C 464,104 478,162 475,235 C 472,290 458,340 445,380 C 442,310 444,230 426,162 C 412,135 375,125 335,124 C 320,124 312,86 326,64 Z" fill="url(#rq-hair-top-sheen)"/>
+                                        <path d="M 326,64 C 312,66 296,76 284,96 C 268,124 256,168 248,235 C 242,295 240,385 238,480 L 276,480 C 278,370 282,265 294,185 C 300,148 312,128 326,118 C 316,102 316,78 326,64 Z" fill="url(#rq-hair-top-sheen)"/>
+                                        <path d="M 326,64 C 318,82 318,104 326,118" fill="none" stroke="#090a0e" stroke-width="2.5" stroke-linecap="round"/>
+                                        <path d="M 335,124 C 378,120 412,132 428,165" fill="none" stroke="#0c0e12" stroke-width="2.5"/>
+                                        <path d="M 338,76 C 376,62 418,76 444,122" fill="none" stroke="#8ea3bf" stroke-width="2.4" opacity="0.5"/>
+                                        <path d="M 344,88 C 380,75 416,88 438,132" fill="none" stroke="#b3c7e3" stroke-width="1.6" opacity="0.38"/>
+                                        <path d="M 318,76 C 296,92 276,134 265,195" fill="none" stroke="#6d829e" stroke-width="1.8" opacity="0.35"/>
+                                    </g>
+
+                                    <!-- 5. АНАТОМІЧНО ПРИВ'ЯЗАНІ ПРЕДМЕТИ ДОГЛЯДУ -->
+                                    <g id="rq-props-layer"></g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Хмаринка репліки Ракель -->
+                    <div class="rq-speech-bubble">
+                        <p id="rq-line">«О, ти помітила? А я думала, це настільки очевидно, що навіть не потребує коментарів».</p>
+                    </div>
+
+                    <!-- 4 піксельні кнопки дій -->
+                    <div class="rq-dock-grid" role="group" aria-label="Дії догляду за Ракель">
+                        <button class="rq-dock-btn" type="button" onclick="rqTriggerAction('makeup')">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="9" y="3" width="6" height="6" rx="1" fill="#f43f5e" stroke="#3d2148" stroke-width="1.8"/>
+                                <rect x="8" y="9" width="8" height="4" fill="#facc15" stroke="#3d2148" stroke-width="1.8"/>
+                                <rect x="7" y="13" width="10" height="8" rx="1" fill="#ec4899" stroke="#3d2148" stroke-width="1.8"/>
+                            </svg>
+                            <span class="rq-dock-label">MAKEUP</span>
                         </button>
-                        <button id="btn-dodge" onmouseover="dodgeIgnoreButton()" onclick="dodgeIgnoreButton()" class="win95-btn cursor-pointer px-4 py-1.5 text-xs font-extrabold text-slate-600 rounded transition-transform duration-150">
-                            Ігнорувати
+
+                        <button class="rq-dock-btn" type="button" onclick="rqTriggerAction('brush')">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="4" width="14" height="5" rx="1.5" fill="#c084fc" stroke="#3d2148" stroke-width="1.8"/>
+                                <line x1="7" y1="9" x2="7" y2="15" stroke="#3d2148" stroke-width="1.8"/>
+                                <line x1="10.5" y1="9" x2="10.5" y2="15" stroke="#3d2148" stroke-width="1.8"/>
+                                <line x1="14" y1="9" x2="14" y2="15" stroke="#3d2148" stroke-width="1.8"/>
+                                <line x1="17.5" y1="9" x2="17.5" y2="15" stroke="#3d2148" stroke-width="1.8"/>
+                                <rect x="10.5" y="15" width="3" height="6" rx="1" fill="#f472b6" stroke="#3d2148" stroke-width="1.5"/>
+                            </svg>
+                            <span class="rq-dock-label">HAIR</span>
+                        </button>
+
+                        <button class="rq-dock-btn" type="button" onclick="rqTriggerAction('feed')">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 3V10M8.5 3V10M11 3V10M6 10H11V12H9.5V21H7.5V12H6V10Z" fill="#6366f1" stroke="#3d2148" stroke-width="1.4"/>
+                                <path d="M15 3C17.5 3 18.5 6 18.5 11H17V21H15V3Z" fill="#818cf8" stroke="#3d2148" stroke-width="1.4"/>
+                            </svg>
+                            <span class="rq-dock-label">FEED</span>
+                        </button>
+
+                        <button class="rq-dock-btn" type="button" onclick="rqTriggerAction('compliment')">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 20.5L3.5 12.2C1.6 10.3 1.6 7.1 3.5 5.2C5.4 3.3 8.5 3.3 10.4 5.2L12 6.8L13.6 5.2C15.5 3.3 18.6 3.3 20.5 5.2C22.4 7.1 22.4 10.3 20.5 12.2L12 20.5Z" fill="#f4669c" stroke="#3d2148" stroke-width="1.8"/>
+                                <rect x="6" y="7" width="2" height="2" fill="#ffffff"/>
+                            </svg>
+                            <span class="rq-dock-label">LOVE</span>
                         </button>
                     </div>
-                    <p id="win95-feedback" class="text-center text-xs font-extrabold text-red-900 mt-2.5 hidden"></p>
-                </div>
+                </article>
             </div>
 
-            <!-- 2.2 IPHONE-СТИЛЬ КОД-ПАРОЛЬ + PHOTO EXPLOSION REVEAL -->
+            <!-- 2.2 ПРАВА КОЛОНКА (lg:col-span-7): IPHONE-СТИЛЬ КОД-ПАРОЛЬ + PHOTO EXPLOSION REVEAL -->
             <div id="ios-vault-section" class="lg:col-span-7 ios-keypad-card rounded-3xl p-4 sm:p-5 die-cut relative transition-all duration-300">
                 <div class="washi-tape w-24 h-5 -top-2.5 left-8 absolute rounded-sm"></div>
 
@@ -2023,22 +2859,16 @@
 
             void frame.offsetWidth;
 
-            // Світловий спалах
             flash.classList.add('active');
-
-            // Енергетичне кільце
             setTimeout(() => ring.classList.add('active'), 100);
 
-            // Великий вибух конфетті навколо фото
             createStageConfetti(stage, 85);
             setTimeout(() => createStageConfetti(stage, 40), 250);
 
-            // Поява фотографії з розкриттям по колу
             setTimeout(() => {
                 frame.classList.add('show');
             }, 350);
 
-            // Стікери з'являються послідовно
             stage.querySelectorAll('.explosion-sticker').forEach((sticker, i) => {
                 setTimeout(() => {
                     sticker.classList.add('active');
@@ -2105,6 +2935,399 @@
             explosionContainer.classList.add('hidden');
             vaultLayout.classList.add('md:flex-row');
         }
+
+        /* 11. МІНІГРА ВІРТУАЛЬНОГО УЛЮБЛЕНЦЯ «РАКЕЛЬ» */
+        const rqEls = {
+            eyebrowL: document.getElementById('rq-eyebrow-left'),
+            eyebrowR: document.getElementById('rq-eyebrow-right'),
+            pupilL: document.getElementById('rq-pupil-left'),
+            pupilR: document.getElementById('rq-pupil-right'),
+            eyelidTopL: document.getElementById('rq-eyelid-top-left'),
+            eyelidTopR: document.getElementById('rq-eyelid-top-right'),
+            eyelidBotL: document.getElementById('rq-eyelid-bottom-left'),
+            eyelidBotR: document.getElementById('rq-eyelid-bottom-right'),
+            mouthInterior: document.getElementById('rq-mouth-interior'),
+            teeth: document.getElementById('rq-teeth'),
+            tongue: document.getElementById('rq-tongue'),
+            lipsUpper: document.getElementById('rq-lips-upper'),
+            lipsLower: document.getElementById('rq-lips-lower'),
+            blush: document.getElementById('rq-blush-group'),
+            line: document.getElementById('rq-line'),
+            expBarFill: document.getElementById('rq-exp-bar-fill'),
+            expText: document.getElementById('rq-exp-text'),
+            levelPanel: document.getElementById('rq-level-panel'),
+            propsLayer: document.getElementById('rq-props-layer'),
+            pipsGlamour: document.getElementById('rq-pips-glamour'),
+            pipsHungry: document.getElementById('rq-pips-hungry'),
+            pipsBeauty: document.getElementById('rq-pips-beauty')
+        };
+
+        const rqEmotions = {
+            neutral: {
+                eyebrowL: "M 301,154 C 312,144 330,144 343,150",
+                eyebrowR: "M 373,148 C 386,141 404,141 416,151",
+                pupilL: "translate(2, 0)",
+                pupilR: "translate(2, 0)",
+                eyelidTopL: 138,
+                eyelidTopR: 135,
+                eyelidBotL: 182,
+                eyelidBotR: 179,
+                mouthInterior: "M 339,218 Q 360,221 381,217 Q 360,223 339,218 Z",
+                teethOpacity: 0,
+                tongueOpacity: 0,
+                lipsUpper: "M 337,218 C 345,213 354,212 360,214 C 366,212 375,213 383,217 C 372,220 348,220 337,218 Z",
+                lipsLower: "M 338,218 C 348,227 372,227 382,217 C 371,221 349,221 338,218 Z",
+                blushOpacity: 0.65
+            },
+            happy: {
+                eyebrowL: "M 301,148 C 312,137 330,137 343,145",
+                eyebrowR: "M 373,143 C 386,134 404,134 416,145",
+                pupilL: "translate(0, -1)",
+                pupilR: "translate(0, -1)",
+                eyelidTopL: 138,
+                eyelidTopR: 135,
+                eyelidBotL: 176,
+                eyelidBotR: 173,
+                mouthInterior: "M 335,215 Q 360,217 385,214 Q 375,233 360,233 Q 345,233 335,215 Z",
+                teethOpacity: 1,
+                tongueOpacity: 0.85,
+                teethPath: "M 341,216 Q 360,218 379,215 Q 374,223 360,223 Q 346,223 341,216 Z",
+                lipsUpper: "M 334,215 C 344,209 354,209 360,211 C 366,209 376,209 386,214 C 374,217 346,217 334,215 Z",
+                lipsLower: "M 335,215 C 346,238 374,238 385,214 C 373,231 347,231 335,215 Z",
+                blushOpacity: 0.95
+            },
+            surprised: {
+                eyebrowL: "M 300,141 C 312,128 331,128 343,138",
+                eyebrowR: "M 373,136 C 385,126 404,126 417,138",
+                pupilL: "translate(0, 0) scale(0.92)",
+                pupilR: "translate(0, 0) scale(0.92)",
+                eyelidTopL: 134,
+                eyelidTopR: 131,
+                eyelidBotL: 184,
+                eyelidBotR: 181,
+                mouthInterior: "M 349,217 C 349,209 371,209 371,217 C 371,229 349,229 349,217 Z",
+                teethOpacity: 0,
+                tongueOpacity: 0.7,
+                lipsUpper: "M 347,217 C 349,207 371,207 373,217 C 368,212 352,212 347,217 Z",
+                lipsLower: "M 347,217 C 349,233 371,233 373,217 C 368,227 352,227 347,217 Z",
+                blushOpacity: 0.5
+            },
+            angry: {
+                eyebrowL: "M 302,147 C 315,149 331,154 345,160",
+                eyebrowR: "M 371,158 C 385,152 401,147 415,145",
+                pupilL: "translate(1, 0)",
+                pupilR: "translate(-1, 0)",
+                eyelidTopL: 147,
+                eyelidTopR: 144,
+                eyelidBotL: 178,
+                eyelidBotR: 175,
+                mouthInterior: "M 342,221 Q 360,216 378,221 Q 360,218 342,221 Z",
+                teethOpacity: 0,
+                tongueOpacity: 0,
+                lipsUpper: "M 340,221 C 349,214 355,214 360,215 C 365,214 371,214 380,221 C 368,217 352,217 340,221 Z",
+                lipsLower: "M 341,221 C 351,226 369,226 379,221 C 368,219 352,219 341,221 Z",
+                blushOpacity: 0.8
+            },
+            wink: {
+                eyebrowL: "M 301,150 C 312,140 330,140 343,147",
+                eyebrowR: "M 373,154 C 386,150 404,150 416,156",
+                pupilL: "translate(1, 0)",
+                pupilR: "translate(0, 0)",
+                eyelidTopL: 138,
+                eyelidTopR: 156,
+                eyelidBotL: 182,
+                eyelidBotR: 171,
+                mouthInterior: "M 338,218 Q 360,221 384,214 Q 362,224 338,218 Z",
+                teethOpacity: 0,
+                tongueOpacity: 0,
+                lipsUpper: "M 336,218 C 345,213 354,212 360,214 C 367,212 376,211 385,213 C 373,219 348,220 336,218 Z",
+                lipsLower: "M 337,218 C 348,227 373,226 384,214 C 372,220 349,221 337,218 Z",
+                blushOpacity: 0.85
+            }
+        };
+
+        const rqActionScripts = {
+            makeup: [
+                { text: "«Стривай! Ти справді збираєшся торкатися мого обличчя цим пензликом?»", emotion: 'surprised' },
+                { text: "«Тільки не переборщи. Я не збираюся виглядати так, ніби мене малювали із заплющеними очима».", emotion: 'angry' },
+                { text: "«Обережно з підводкою! Це мої очі, а не твій творчий експеримент».", emotion: 'angry' },
+                { text: "«Хм... Непогано. Хоча, звісно, моє обличчя й без цього було шедевром».", emotion: 'neutral' },
+                { text: "«Дай дзеркало. Я повинна особисто проконтролювати цей процес».", emotion: 'happy' }
+            ],
+            brush: [
+                { text: "«Акуратніше! Це волосся, а не килим, який ти намагаєшся розплутати».", emotion: 'angry' },
+                { text: "«Тільки не смикай! Я не збираюся жертвувати красою заради твого ентузіазму».", emotion: 'angry' },
+                { text: "«Ти взагалі знаєш, скільки зусиль потрібно, щоб мати такий вигляд?»", emotion: 'surprised' },
+                { text: "«О, нарешті! Хоч хтось сьогодні займається чимось корисним».", emotion: 'neutral' },
+                { text: "«Зачекай, цей локон має лежати ідеально. Я не потерплю волосся з власною думкою».", emotion: 'angry' },
+                { text: "«М-м-м... Продовжуй. Можливо, у тебе навіть є талант».", emotion: 'wink' },
+                { text: "«Чудово! Тепер я знову схожа на себе. Тобто на ідеал».", emotion: 'happy' }
+            ],
+            feed: [
+                { text: "«Сподіваюся, це щось вишукане. Я не звикла їсти абищо».", emotion: 'neutral' },
+                { text: "«О, ти принесла мені їжу? Нарешті хтось розуміє мої потреби».", emotion: 'happy' },
+                { text: "«Хм... Непогано. Але подача могла б бути й кращою».", emotion: 'angry' },
+                { text: "«Ти ж не очікуєш, що я їстиму це без красивої тарілки?»", emotion: 'surprised' },
+                { text: "«Ще трішечки. Я сьогодні витратила стільки енергії на те, щоб бути прекрасною».", emotion: 'wink' },
+                { text: "«Це було смачно. Можеш пишатися собою, я дозволяю».", emotion: 'happy' },
+                { text: "«Що? Я маю сама брати? А для чого тоді ти тут, люба?»", emotion: 'angry' }
+            ],
+            compliment: [
+                { text: "«О, ти помітила? А я думала, це настільки очевидно, що навіть не потребує коментарів».", emotion: 'wink' },
+                { text: "«Мило. Нарешті хтось із хорошим смаком».", emotion: 'neutral' },
+                { text: "«Знаю, люба. Але дякую, що підтвердила».", emotion: 'wink' },
+                { text: "«Обережніше з компліментами, а то я почну думати, що ти в мене закохалася».", emotion: 'happy' },
+                { text: "«Так, сьогодні я особливо неперевершена. Власне, як і завжди».", emotion: 'neutral' },
+                { text: "«Не треба так захоплюватися, я ж не винна, що народилася такою».", emotion: 'wink' },
+                { text: "«Ой, сонечко, тобі ще багато чого доведеться побачити, щоб зрозуміти, наскільки я прекрасна».", emotion: 'happy' }
+            ]
+        };
+
+        const rqLastLineIdx = { makeup: -1, brush: -1, feed: -1, compliment: -1 };
+        let rqCurrentEmotion = 'neutral';
+        let rqIsBlinking = false;
+        let rqExpPoints = 120;
+        const rqMaxExp = 200;
+        let rqComplimentStreak = 0;
+        let rqStats = { glamour: 5, hungry: 4, beauty: 4 };
+        let rqSoundOn = true;
+
+        function rqToggleSound() {
+            rqSoundOn = !rqSoundOn;
+            const fill = rqSoundOn ? '#5ec97e' : '#e4bfd0';
+            ['rq-bat-b1', 'rq-bat-b2', 'rq-bat-b3', 'rq-bat-b4'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('fill', fill);
+            });
+        }
+
+        function rqPlay8BitBeep(type) {
+            if (!rqSoundOn || isGlobalMuted) return;
+            try {
+                if (!sharedAudioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    sharedAudioCtx = new Ctx();
+                }
+                if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                const now = sharedAudioCtx.currentTime;
+                osc.type = 'square';
+
+                if (type === 'compliment') {
+                    osc.frequency.setValueAtTime(587.33, now);
+                    osc.frequency.setValueAtTime(880, now + 0.07);
+                    osc.frequency.setValueAtTime(1174.66, now + 0.14);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.connect(gain);
+                    gain.connect(sharedAudioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else {
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.06);
+                    gain.gain.setValueAtTime(0.035, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                    osc.connect(gain);
+                    gain.connect(sharedAudioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                }
+            } catch (e) {}
+        }
+
+        function rqSetEmotion(emotionName) {
+            rqCurrentEmotion = emotionName;
+            const data = rqEmotions[emotionName];
+            if (!data || !rqEls.eyebrowL) return;
+
+            rqEls.eyebrowL.setAttribute('d', data.eyebrowL);
+            rqEls.eyebrowR.setAttribute('d', data.eyebrowR);
+            rqEls.pupilL.setAttribute('transform', data.pupilL);
+            rqEls.pupilR.setAttribute('transform', data.pupilR);
+
+            if (!rqIsBlinking) {
+                rqEls.eyelidTopL.setAttribute('y', data.eyelidTopL);
+                rqEls.eyelidTopR.setAttribute('y', data.eyelidTopR);
+            }
+            rqEls.eyelidBotL.setAttribute('y', data.eyelidBotL);
+            rqEls.eyelidBotR.setAttribute('y', data.eyelidBotR);
+
+            rqEls.mouthInterior.setAttribute('d', data.mouthInterior);
+            rqEls.teeth.style.opacity = data.teethOpacity;
+            rqEls.tongue.style.opacity = data.tongueOpacity;
+            if (data.teethPath) rqEls.teeth.setAttribute('d', data.teethPath);
+            rqEls.lipsUpper.setAttribute('d', data.lipsUpper);
+            rqEls.lipsLower.setAttribute('d', data.lipsLower);
+            rqEls.blush.style.opacity = data.blushOpacity;
+        }
+
+        function rqTriggerBlink() {
+            if (rqIsBlinking || rqCurrentEmotion === 'wink' || !rqEls.eyelidTopL) return;
+            rqIsBlinking = true;
+
+            rqEls.eyelidTopL.style.transition = 'y 0.09s ease-in';
+            rqEls.eyelidTopR.style.transition = 'y 0.09s ease-in';
+            rqEls.eyelidTopL.setAttribute('y', 161);
+            rqEls.eyelidTopR.setAttribute('y', 158);
+
+            setTimeout(() => {
+                rqEls.eyelidTopL.style.transition = 'y 0.12s ease-out';
+                rqEls.eyelidTopR.style.transition = 'y 0.12s ease-out';
+                rqEls.eyelidTopL.setAttribute('y', rqEmotions[rqCurrentEmotion].eyelidTopL);
+                rqEls.eyelidTopR.setAttribute('y', rqEmotions[rqCurrentEmotion].eyelidTopR);
+
+                setTimeout(() => {
+                    rqEls.eyelidTopL.style.transition = '';
+                    rqEls.eyelidTopR.style.transition = '';
+                    rqIsBlinking = false;
+                }, 130);
+            }, 110);
+        }
+
+        function rqRenderStatPips() {
+            rqEls.pipsGlamour.innerHTML = Array.from({ length: 5 }, (_, i) =>
+                `<span class="rq-pip-heart ${i < rqStats.glamour ? '' : 'empty'}">♥</span>`
+            ).join('');
+
+            rqEls.pipsHungry.innerHTML = Array.from({ length: 5 }, (_, i) =>
+                `<span class="rq-pip-sq ${i < rqStats.hungry ? '' : 'empty'}"></span>`
+            ).join('');
+
+            rqEls.pipsBeauty.innerHTML = Array.from({ length: 5 }, (_, i) =>
+                `<span class="rq-pip-sq ${i < rqStats.beauty ? '' : 'empty'}"></span>`
+            ).join('');
+        }
+
+        function rqSpawnBonusPopup(text) {
+            const pop = document.createElement('div');
+            pop.className = 'rq-bonus-popup';
+            pop.textContent = text;
+            rqEls.levelPanel.appendChild(pop);
+            setTimeout(() => pop.remove(), 980);
+        }
+
+        function rqLaunchActionPropAnimation(category) {
+            if (!rqEls.propsLayer) return;
+            rqEls.propsLayer.innerHTML = '';
+
+            if (category === 'makeup') {
+                rqEls.propsLayer.innerHTML = `
+                    <g class="rq-anim-lipstick">
+                        <path d="M 0,0 L 18,-9 L 36,-3 L 26,15 L 4,11 Z" fill="#e11d48" stroke="#3d2148" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M 1,1 L 17,-7 L 23,-4 L 7,7 Z" fill="#fda4af" opacity="0.75"/>
+                        <rect x="24" y="-8" width="22" height="26" rx="3" transform="rotate(24 24 -8)" fill="#facc15" stroke="#3d2148" stroke-width="2.4"/>
+                        <line x1="29" y1="-4" x2="21" y2="14" stroke="#fef08a" stroke-width="2.2"/>
+                        <rect x="42" y="1" width="44" height="30" rx="5" transform="rotate(24 42 1)" fill="#ec4899" stroke="#3d2148" stroke-width="2.6"/>
+                        <rect x="47" y="5" width="34" height="6" rx="2" transform="rotate(24 47 5)" fill="#f9a8d4" opacity="0.8"/>
+                    </g>
+                    <g class="rq-lip-sparkle" transform="translate(345, 206)">
+                        <polygon points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3" fill="#fffbe0" stroke="#f43f5e" stroke-width="1.5"/>
+                    </g>
+                    <g class="rq-lip-sparkle" transform="translate(382, 226)">
+                        <polygon points="0,-8 2.4,-2.4 8,0 2.4,2.4 0,8 -2.4,2.4 -8,0 -2.4,-2.4" fill="#fef08a" stroke="#ec4899" stroke-width="1.4"/>
+                    </g>
+                `;
+                setTimeout(() => { if (rqEls.propsLayer) rqEls.propsLayer.innerHTML = ''; }, 1600);
+
+            } else if (category === 'brush') {
+                rqEls.propsLayer.innerHTML = `
+                    <g class="rq-anim-hairbrush">
+                        <ellipse cx="0" cy="0" rx="22" ry="32" fill="#f472b6" stroke="#3d2148" stroke-width="2.8"/>
+                        <ellipse cx="-2" cy="0" rx="16" ry="25" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/>
+                        <g fill="#3d2148">
+                            <circle cx="-8" cy="-16" r="2.2"/><circle cx="0" cy="-18" r="2.2"/><circle cx="7" cy="-15" r="2.2"/>
+                            <circle cx="-11" cy="-8" r="2.2"/><circle cx="-2" cy="-9" r="2.2"/><circle cx="7" cy="-7" r="2.2"/>
+                            <circle cx="-12" cy="0" r="2.2"/><circle cx="-3" cy="0" r="2.2"/><circle cx="7" cy="0" r="2.2"/>
+                            <circle cx="-11" cy="8" r="2.2"/><circle cx="-2" cy="9" r="2.2"/><circle cx="7" cy="7" r="2.2"/>
+                            <circle cx="-8" cy="16" r="2.2"/><circle cx="0" cy="18" r="2.2"/><circle cx="7" cy="15" r="2.2"/>
+                        </g>
+                        <path d="M -6,30 L 6,30 L 8,74 C 8,79 -8,79 -8,74 Z" fill="#ec4899" stroke="#3d2148" stroke-width="2.6"/>
+                        <ellipse cx="0" cy="68" rx="2.5" ry="4" fill="#fffbe0"/>
+                    </g>
+                `;
+                setTimeout(() => { if (rqEls.propsLayer) rqEls.propsLayer.innerHTML = ''; }, 1700);
+
+            } else if (category === 'feed') {
+                rqEls.propsLayer.innerHTML = `
+                    <g class="rq-anim-treats">
+                        <ellipse cx="0" cy="14" rx="46" ry="13" fill="#ffffff" stroke="#3d2148" stroke-width="2.6"/>
+                        <ellipse cx="0" cy="13" rx="34" ry="8" fill="none" stroke="#f9a8d4" stroke-width="2"/>
+                        <g transform="translate(-17, -4)">
+                            <polygon points="-11,4 11,4 8,16 -8,16" fill="#f472b6" stroke="#3d2148" stroke-width="2.2" stroke-linejoin="round"/>
+                            <line x1="-4" y1="5" x2="-3" y2="15" stroke="#be185d" stroke-width="1.5"/>
+                            <line x1="4" y1="5" x2="3" y2="15" stroke="#be185d" stroke-width="1.5"/>
+                            <path d="M -13,4 C -14,-5 -5,-9 0,-12 C 5,-9 14,-5 13,4 Z" fill="#fff1f2" stroke="#3d2148" stroke-width="2.2"/>
+                            <circle cx="0" cy="-14" r="4" fill="#e11d48" stroke="#3d2148" stroke-width="1.8"/>
+                        </g>
+                        <g transform="translate(17, -3)">
+                            <polygon points="-14,15 16,15 16,1 -14,5" fill="#fde68a" stroke="#3d2148" stroke-width="2.2" stroke-linejoin="round"/>
+                            <line x1="-14" y1="10" x2="16" y2="8" stroke="#f43f5e" stroke-width="3"/>
+                            <polygon points="-14,5 16,1 4,-10 -14,-3" fill="#f9a8d4" stroke="#3d2148" stroke-width="2.2" stroke-linejoin="round"/>
+                            <circle cx="2" cy="-6" r="3.5" fill="#e11d48" stroke="#3d2148" stroke-width="1.6"/>
+                        </g>
+                    </g>
+                `;
+                setTimeout(() => { if (rqEls.propsLayer) rqEls.propsLayer.innerHTML = ''; }, 1650);
+            }
+        }
+
+        function rqPickLine(category) {
+            const list = rqActionScripts[category];
+            let idx = Math.floor(Math.random() * list.length);
+            if (idx === rqLastLineIdx[category] && list.length > 1) {
+                idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+            }
+            rqLastLineIdx[category] = idx;
+            return list[idx];
+        }
+
+        function rqTriggerAction(category) {
+            const entry = rqPickLine(category);
+            rqEls.line.style.opacity = '0.2';
+            setTimeout(() => {
+                rqEls.line.textContent = entry.text;
+                rqEls.line.style.opacity = '1';
+            }, 100);
+
+            rqSetEmotion(entry.emotion);
+            rqLaunchActionPropAnimation(category);
+            rqPlay8BitBeep(category);
+
+            if (category === 'makeup' || category === 'brush') {
+                rqStats.beauty = Math.min(5, rqStats.beauty + 1);
+            } else if (category === 'feed') {
+                rqStats.hungry = Math.min(5, rqStats.hungry + 1);
+            } else if (category === 'compliment') {
+                rqStats.glamour = 5;
+                rqComplimentStreak++;
+                const bonus = rqComplimentStreak % 3 === 0 ? 5 : 2;
+                rqExpPoints = Math.min(rqMaxExp, rqExpPoints + bonus);
+                const pct = Math.round((rqExpPoints / rqMaxExp) * 100);
+                rqEls.expBarFill.style.width = `${pct}%`;
+                rqEls.expText.textContent = `EXP ${rqExpPoints}/${rqMaxExp}`;
+                rqSpawnBonusPopup(`+${bonus} ♥`);
+            }
+
+            if (category !== 'compliment') {
+                rqComplimentStreak = 0;
+            }
+
+            rqRenderStatPips();
+        }
+
+        function rqUpdateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const clockEl = document.getElementById('rq-hud-clock');
+            if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+        }
+
+        rqUpdateClock();
+        setInterval(rqUpdateClock, 15000);
+        setInterval(rqTriggerBlink, 4200);
 
         window.addEventListener('load', () => {
             initScratchCard();
