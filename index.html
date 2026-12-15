@@ -296,21 +296,26 @@
         /* ==========================================================================
            PHOTO EXPLOSION STAGE (SCOPED ДЛЯ СЕКРЕТНОГО ФОТО ПІСЛЯ КОДУ 151208)
            ========================================================================== */
+        #secret-explosion-container {
+            min-height: 410px;
+        }
+
         .explosion-stage {
             position: relative;
-            width: 100%;
-            min-width: 210px;
-            height: 295px;
+            width: 310px;
+            height: 310px;
             display: flex;
             align-items: center;
             justify-content: center;
             isolation: isolate;
+            transform: scale(1.25);
+            transform-origin: center center;
         }
 
         .explosion-orbit {
             position: absolute;
-            width: 215px;
-            height: 215px;
+            width: 240px;
+            height: 240px;
             border: 3px dashed #ff70ad;
             border-radius: 50%;
             opacity: 0.72;
@@ -319,8 +324,8 @@
         }
 
         .explosion-orbit.two {
-            width: 258px;
-            height: 258px;
+            width: 290px;
+            height: 290px;
             border: 2px dotted #8f75ff;
             animation-direction: reverse;
         }
@@ -332,9 +337,9 @@
         .explosion-photo-frame {
             position: relative;
             z-index: 5;
-            width: 176px;
-            height: 224px;
-            padding: 8px 8px 28px;
+            width: 195px;
+            height: 248px;
+            padding: 8px 8px 30px;
             background: #ffffff;
             border: 3px solid #30213c;
             border-radius: 8px;
@@ -342,6 +347,15 @@
             opacity: 0;
             transform: scale(0.05) rotate(-25deg);
             clip-path: circle(0% at 50% 50%);
+        }
+
+        @media (max-width: 640px) {
+            #secret-explosion-container {
+                min-height: 365px;
+            }
+            .explosion-stage {
+                transform: scale(1.1);
+            }
         }
 
         .explosion-photo-frame.show {
@@ -462,7 +476,7 @@
             top: 8%;
             left: 2%;
             color: #ff4fa3;
-            font-size: 20px;
+            font-size: 22px;
             transform: rotate(-12deg);
         }
 
@@ -470,21 +484,42 @@
             right: 0%;
             top: 16%;
             color: #7962ee;
-            font-size: 17px;
+            font-size: 19px;
         }
 
         .explosion-sticker.three {
             bottom: 8%;
             left: 2%;
             color: #ff8d3d;
-            font-size: 19px;
+            font-size: 21px;
         }
 
         .explosion-sticker.four {
             bottom: 6%;
             right: 2%;
             color: #ed4f94;
-            font-size: 17px;
+            font-size: 19px;
+        }
+
+        .explosion-sticker.two {
+            right: 0%;
+            top: 13%;
+            color: #7962ee;
+            font-size: 21px;
+        }
+
+        .explosion-sticker.three {
+            bottom: 6%;
+            left: 1%;
+            color: #ff8d3d;
+            font-size: 23px;
+        }
+
+        .explosion-sticker.four {
+            bottom: 4%;
+            right: 1%;
+            color: #ed4f94;
+            font-size: 21px;
         }
 
         .explosion-confetti {
@@ -809,7 +844,7 @@
                 <div id="ios-vault-layout" class="flex flex-col sm:flex-row items-center justify-center gap-4">
 
                     <!-- ЛІВА ЧАСТИНА: IPHONE РОЗКЛАДКА ЦИФР -->
-                    <div class="w-full max-w-[232px] shrink-0 flex flex-col items-center">
+                    <div id="ios-keypad-col" class="w-full max-w-[232px] shrink-0 flex flex-col items-center transition-all duration-300">
                         <div class="flex items-center justify-center gap-1.5 mb-2">
                             <span id="ios-lock-icon" class="text-sm transition-transform duration-300">🔒</span>
                             <p id="ios-passcode-prompt" class="text-sm font-extrabold text-pink-900 text-center">
@@ -883,7 +918,7 @@
                     </div>
 
                     <!-- ПРАВА ЧАСТИНА: PHOTO EXPLOSION STAGE (З'ЯВЛЯЄТЬСЯ ПІСЛЯ ВВЕДЕННЯ 151208) -->
-                    <div id="secret-explosion-container" class="hidden flex-1 w-full">
+                    <div id="secret-explosion-container" class="hidden flex-1 w-full flex items-center justify-center py-4">
                         <div class="explosion-stage" id="secret-photo-stage">
                             <!-- Декоративні орбіти -->
                             <div class="explosion-orbit"></div>
@@ -894,22 +929,22 @@
                             <div class="explosion-ring" id="secret-ring"></div>
 
                             <!-- Кнопка закрити/заблокувати знову -->
-                            <button type="button" onclick="lockSecretVault()" title="Заблокувати знову" class="cursor-pointer absolute top-1 right-1 z-20 bg-white/90 hover:bg-white text-pink-700 font-black text-xs w-6 h-6 rounded-full border-2 border-[#30213c] flex items-center justify-center shadow-xs transition">
+                            <button type="button" onclick="lockSecretVault()" title="Заблокувати знову" class="cursor-pointer absolute top-1.5 right-1.5 z-20 bg-white/95 hover:bg-white text-pink-700 font-black text-[10px] w-6 h-6 rounded-full border-2 border-[#30213c] flex items-center justify-center shadow-xs transition">
                                 ✕
                             </button>
 
                             <!-- Головна фоторамка з розкриттям по колу -->
                             <div class="explosion-photo-frame" id="secret-photo-frame">
-                                <label for="secret-photo-input" class="block relative w-full h-full overflow-hidden rounded-[3px] cursor-pointer group bg-pink-50">
-                                    <img id="secret-photo-img" src="secret_bday.jpg" onerror="this.onerror=null;this.src='https://placehold.co/360x480/F5D0FE/86198F?text=Закинь+secret_bday.jpg+на+GitHub+👑';" alt="Секретне фото іменинниці" class="w-full h-full object-cover">
+                                <label for="secret-photo-input" class="block relative w-full h-full overflow-hidden rounded-[4px] cursor-pointer group bg-pink-50">
+                                    <img id="secret-photo-img" src="secret_bday.jpg" onerror="this.onerror=null;this.src='https://placehold.co/480x620/F5D0FE/86198F?text=Закинь+secret_bday.jpg+на+GitHub+👑';" alt="Секретне фото іменинниці" class="w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-pink-500/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
-                                        <span class="bg-white/95 text-pink-800 font-extrabold text-[10px] px-2 py-1 rounded-full shadow">
+                                        <span class="bg-white/95 text-pink-800 font-extrabold text-[10px] px-2.5 py-1 rounded-full shadow">
                                             📷 Змінити фото
                                         </span>
                                     </div>
                                 </label>
                                 <input id="secret-photo-input" type="file" accept="image/*" class="hidden" onchange="loadImagePreview(event, 'secret-photo-img')">
-                                <p class="font-hand text-base font-bold text-center text-[#30213c] mt-0.5 leading-none">
+                                <p class="font-hand text-lg font-bold text-center text-[#30213c] mt-1 leading-none">
                                     18 &amp; Iconic 💖
                                 </p>
                             </div>
@@ -1963,6 +1998,7 @@
 
             const lockIcon = document.getElementById('ios-lock-icon');
             const promptEl = document.getElementById('ios-passcode-prompt');
+            const vaultLayout = document.getElementById('ios-vault-layout');
             const explosionContainer = document.getElementById('secret-explosion-container');
 
             lockIcon.textContent = '🔓';
@@ -1972,6 +2008,7 @@
             promptEl.classList.remove('text-rose-600');
             promptEl.classList.add('text-purple-800');
 
+            vaultLayout.classList.remove('sm:flex-row');
             explosionContainer.classList.remove('hidden');
             triggerPhotoExplosion();
             playSoftChime();
@@ -2039,11 +2076,11 @@
                 item.className = 'explosion-confetti';
 
                 const angle = Math.random() * Math.PI * 2;
-                const distance = 65 + Math.random() * 145;
+                const distance = 85 + Math.random() * 175;
 
                 item.style.setProperty('--x', Math.cos(angle) * distance + 'px');
                 item.style.setProperty('--y', Math.sin(angle) * distance + 'px');
-                item.style.setProperty('--size', (5 + Math.random() * 10) + 'px');
+                item.style.setProperty('--size', (6 + Math.random() * 11) + 'px');
                 item.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
                 item.style.setProperty('--radius', Math.random() > 0.5 ? '50%' : '2px');
                 item.style.setProperty('--rotation', (Math.random() * 900 - 450) + 'deg');
@@ -2063,6 +2100,7 @@
 
             const lockIcon = document.getElementById('ios-lock-icon');
             const promptEl = document.getElementById('ios-passcode-prompt');
+            const vaultLayout = document.getElementById('ios-vault-layout');
             const explosionContainer = document.getElementById('secret-explosion-container');
             const frame = document.getElementById('secret-photo-frame');
 
@@ -2075,6 +2113,7 @@
 
             frame.classList.remove('show');
             explosionContainer.classList.add('hidden');
+            vaultLayout.classList.add('sm:flex-row');
         }
 
         window.addEventListener('load', () => {
