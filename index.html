@@ -1417,42 +1417,45 @@
                             <div class="rq-frame">
                                 <svg id="rq-character-svg" viewBox="170 42 380 438" xmlns="http://www.w3.org/2000/svg">
                                     <defs>
+                                        <!-- Градієнти шкіри (тепліший фарфорово-персиковий тон) -->
                                         <radialGradient id="rq-face-grad" cx="48%" cy="42%" r="55%">
-                                            <stop offset="0%" stop-color="#f5d5c6"/>
-                                            <stop offset="68%" stop-color="#e4b7a3"/>
-                                            <stop offset="100%" stop-color="#c8927c"/>
+                                            <stop offset="0%" stop-color="#f7dac9"/>
+                                            <stop offset="68%" stop-color="#e8bba5"/>
+                                            <stop offset="100%" stop-color="#cc957d"/>
                                         </radialGradient>
 
                                         <linearGradient id="rq-neck-grad" x1="0%" y1="0%" x2="100%" y2="0%">
                                             <stop offset="0%" stop-color="#c38d77"/>
-                                            <stop offset="45%" stop-color="#ebd0c3"/>
-                                            <stop offset="80%" stop-color="#e0b39f"/>
+                                            <stop offset="45%" stop-color="#edd2c5"/>
+                                            <stop offset="80%" stop-color="#e3b6a2"/>
                                             <stop offset="100%" stop-color="#ba816a"/>
                                         </linearGradient>
 
                                         <linearGradient id="rq-arm-grad" x1="0%" y1="0%" x2="100%" y2="20%">
                                             <stop offset="0%" stop-color="#d29c86"/>
-                                            <stop offset="45%" stop-color="#f2d2c3"/>
+                                            <stop offset="45%" stop-color="#f3d5c6"/>
                                             <stop offset="100%" stop-color="#c78e78"/>
                                         </linearGradient>
 
+                                        <!-- Каштанове волосся з теплими мідно-шоколадними відблисками -->
                                         <linearGradient id="rq-hair-top-sheen" x1="15%" y1="0%" x2="85%" y2="95%">
-                                            <stop offset="0%" stop-color="#14161d"/>
-                                            <stop offset="28%" stop-color="#2c3545"/>
-                                            <stop offset="44%" stop-color="#879ab5"/>
-                                            <stop offset="56%" stop-color="#374357"/>
-                                            <stop offset="80%" stop-color="#12141b"/>
-                                            <stop offset="100%" stop-color="#090a0e"/>
+                                            <stop offset="0%" stop-color="#361c11"/>
+                                            <stop offset="28%" stop-color="#59301e"/>
+                                            <stop offset="44%" stop-color="#8c5439"/>
+                                            <stop offset="56%" stop-color="#613420"/>
+                                            <stop offset="80%" stop-color="#3b1e12"/>
+                                            <stop offset="100%" stop-color="#241109"/>
                                         </linearGradient>
 
                                         <linearGradient id="rq-hair-back-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                            <stop offset="0%" stop-color="#0e1015"/>
-                                            <stop offset="25%" stop-color="#222a38"/>
-                                            <stop offset="50%" stop-color="#0b0c10"/>
-                                            <stop offset="82%" stop-color="#243145"/>
-                                            <stop offset="100%" stop-color="#0c0e13"/>
+                                            <stop offset="0%" stop-color="#29140c"/>
+                                            <stop offset="25%" stop-color="#4d2818"/>
+                                            <stop offset="50%" stop-color="#26120a"/>
+                                            <stop offset="82%" stop-color="#592f1c"/>
+                                            <stop offset="100%" stop-color="#241109"/>
                                         </linearGradient>
 
+                                        <!-- Градієнт чорної лакованої сукні -->
                                         <linearGradient id="rq-dress-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                                             <stop offset="0%" stop-color="#0a0a0d"/>
                                             <stop offset="35%" stop-color="#2b2e36"/>
@@ -1461,32 +1464,35 @@
                                             <stop offset="100%" stop-color="#050507"/>
                                         </linearGradient>
 
+                                        <!-- Градієнт очей (глибокі темно-карі) -->
                                         <radialGradient id="rq-iris-grad" cx="50%" cy="50%" r="50%">
-                                            <stop offset="0%" stop-color="#522209"/>
-                                            <stop offset="55%" stop-color="#9c4714"/>
-                                            <stop offset="85%" stop-color="#c4621d"/>
-                                            <stop offset="100%" stop-color="#3b1504"/>
+                                            <stop offset="0%" stop-color="#261005"/>
+                                            <stop offset="55%" stop-color="#592810"/>
+                                            <stop offset="85%" stop-color="#7a3918"/>
+                                            <stop offset="100%" stop-color="#1f0a03"/>
                                         </radialGradient>
 
+                                        <!-- Рум'янець -->
                                         <radialGradient id="rq-blush-grad" cx="50%" cy="50%" r="50%">
                                             <stop offset="0%" stop-color="#e37b8c" stop-opacity="0.45"/>
                                             <stop offset="100%" stop-color="#e37b8c" stop-opacity="0"/>
                                         </radialGradient>
 
+                                        <!-- Маски для очей (витонченіший мигдалеподібний розріз) -->
                                         <clipPath id="rq-eye-clip-left">
-                                            <path d="M 304,174 C 314,161 334,161 344,174 C 335,183 314,183 304,174 Z"/>
+                                            <path d="M 301,173 C 313,164 333,164 345,175 C 334,181 313,180 301,173 Z"/>
                                         </clipPath>
 
                                         <clipPath id="rq-eye-clip-right">
-                                            <path d="M 372,171 C 383,158 403,158 413,170 C 403,180 383,180 372,171 Z"/>
+                                            <path d="M 372,172 C 383,162 403,162 415,170 C 404,178 384,179 372,172 Z"/>
                                         </clipPath>
                                     </defs>
 
-                                    <!-- 1. ЗАДНЄ ВОЛОССЯ -->
+                                    <!-- 1. ЗАДНЄ ВОЛОССЯ (КАШТАНОВЕ) -->
                                     <g id="rq-hair-back">
                                         <path d="M 315,62 C 255,75 225,190 202,480 L 510,480 C 496,290 486,130 432,74 C 395,46 345,48 315,62 Z" fill="url(#rq-hair-back-grad)"/>
-                                        <path d="M 445,270 C 460,340 465,415 462,480 L 486,480 C 488,405 478,325 462,265 Z" fill="#344c6e" opacity="0.55"/>
-                                        <path d="M 248,260 C 235,340 230,415 228,480 L 246,480 C 250,410 255,335 264,260 Z" fill="#2b3d59" opacity="0.45"/>
+                                        <path d="M 445,270 C 460,340 465,415 462,480 L 486,480 C 488,405 478,325 462,265 Z" fill="#733f26" opacity="0.5"/>
+                                        <path d="M 248,260 C 235,340 230,415 228,480 L 246,480 C 250,410 255,335 264,260 Z" fill="#693822" opacity="0.42"/>
                                     </g>
 
                                     <!-- 2. ТІЛО, ШИЯ, СУКНЯ ТА РУКА -->
@@ -1532,52 +1538,53 @@
                                             <ellipse cx="406" cy="194" rx="18" ry="11" fill="url(#rq-blush-grad)"/>
                                         </g>
 
+                                        <!-- Акуратніший, делікатний носик -->
                                         <g id="rq-nose-static">
-                                            <path d="M 353,168 C 350,182 348,192 351,198 C 354,201 362,202 367,199" fill="none" stroke="#c28872" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-                                            <path d="M 359,170 L 358,193" stroke="#fff3ed" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
-                                            <ellipse cx="353" cy="198" rx="2.5" ry="1.3" fill="#9c624e" opacity="0.75"/>
-                                            <ellipse cx="365" cy="198" rx="2.5" ry="1.3" fill="#9c624e" opacity="0.75"/>
+                                            <path d="M 354,173 C 351,184 349,192 352,197 C 355,200 362,200 366,198" fill="none" stroke="#c28872" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+                                            <path d="M 359,174 L 358,192" stroke="#fff3ed" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                                            <ellipse cx="353" cy="197" rx="2.2" ry="1.1" fill="#9c624e" opacity="0.7"/>
+                                            <ellipse cx="364" cy="197" rx="2.2" ry="1.1" fill="#9c624e" opacity="0.7"/>
                                         </g>
 
-                                        <!-- Ліве око -->
+                                        <!-- Ліве око (мигдалеподібний розріз) -->
                                         <g id="rq-eye-left">
-                                            <path d="M 304,174 C 314,161 334,161 344,174 C 335,183 314,183 304,174 Z" fill="#fcfaf9"/>
+                                            <path d="M 301,173 C 313,164 333,164 345,175 C 334,181 313,180 301,173 Z" fill="#fcfaf9"/>
                                             <g clip-path="url(#rq-eye-clip-left)">
                                                 <g id="rq-pupil-left" transform="translate(2, 0)">
-                                                    <circle cx="325" cy="173" r="9.5" fill="url(#rq-iris-grad)"/>
-                                                    <circle cx="325" cy="173" r="4.5" fill="#120803"/>
-                                                    <circle cx="322" cy="170" r="2.3" fill="#ffffff"/>
-                                                    <circle cx="328" cy="175" r="1.1" fill="#ffffff" opacity="0.8"/>
+                                                    <circle cx="325" cy="173" r="8.8" fill="url(#rq-iris-grad)"/>
+                                                    <circle cx="325" cy="173" r="4.2" fill="#0d0502"/>
+                                                    <circle cx="322" cy="170" r="2.2" fill="#ffffff"/>
+                                                    <circle cx="328" cy="175" r="1" fill="#ffffff" opacity="0.8"/>
                                                 </g>
-                                                <rect id="rq-eyelid-top-left" x="298" y="138" width="52" height="24" fill="#d9a590" stroke="#9e6652" stroke-width="1"/>
-                                                <rect id="rq-eyelid-bottom-left" x="298" y="182" width="52" height="20" fill="#e2b39e"/>
+                                                <rect id="rq-eyelid-top-left" x="296" y="140" width="54" height="26" fill="#dfb09c" stroke="#9e6652" stroke-width="1"/>
+                                                <rect id="rq-eyelid-bottom-left" x="296" y="180" width="54" height="20" fill="#e6bca8"/>
                                             </g>
-                                            <path d="M 301,174 C 312,159 335,159 345,174" fill="none" stroke="#181214" stroke-width="3.2" stroke-linecap="round"/>
-                                            <path d="M 303,172 L 297,168 M 306,169 L 301,164" stroke="#181214" stroke-width="1.8" stroke-linecap="round"/>
-                                            <path d="M 307,161 C 318,154 333,155 342,163" fill="none" stroke="#b57963" stroke-width="1.3" opacity="0.8"/>
+                                            <path d="M 297,171 C 311,161 334,162 346,175" fill="none" stroke="#181214" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M 299,171 L 293,167" stroke="#181214" stroke-width="1.8" stroke-linecap="round"/>
+                                            <path d="M 308,165 C 318,161 330,162 339,167" fill="none" stroke="#bd8670" stroke-width="1" opacity="0.5"/>
                                         </g>
 
-                                        <!-- Праве око -->
+                                        <!-- Праве око (мигдалеподібний розріз) -->
                                         <g id="rq-eye-right">
-                                            <path d="M 372,171 C 383,158 403,158 413,170 C 403,180 383,180 372,171 Z" fill="#fcfaf9"/>
+                                            <path d="M 372,172 C 383,162 403,162 415,170 C 404,178 384,179 372,172 Z" fill="#fcfaf9"/>
                                             <g clip-path="url(#rq-eye-clip-right)">
                                                 <g id="rq-pupil-right" transform="translate(2, 0)">
-                                                    <circle cx="392" cy="170" r="9.5" fill="url(#rq-iris-grad)"/>
-                                                    <circle cx="392" cy="170" r="4.5" fill="#120803"/>
-                                                    <circle cx="389" cy="167" r="2.3" fill="#ffffff"/>
-                                                    <circle cx="395" cy="172" r="1.1" fill="#ffffff" opacity="0.8"/>
+                                                    <circle cx="392" cy="171" r="8.8" fill="url(#rq-iris-grad)"/>
+                                                    <circle cx="392" cy="171" r="4.2" fill="#0d0502"/>
+                                                    <circle cx="389" cy="168" r="2.2" fill="#ffffff"/>
+                                                    <circle cx="395" cy="173" r="1" fill="#ffffff" opacity="0.8"/>
                                                 </g>
-                                                <rect id="rq-eyelid-top-right" x="366" y="135" width="54" height="24" fill="#d9a590" stroke="#9e6652" stroke-width="1"/>
-                                                <rect id="rq-eyelid-bottom-right" x="366" y="179" width="54" height="20" fill="#e2b39e"/>
+                                                <rect id="rq-eyelid-top-right" x="366" y="138" width="54" height="26" fill="#dfb09c" stroke="#9e6652" stroke-width="1"/>
+                                                <rect id="rq-eyelid-bottom-right" x="366" y="178" width="54" height="20" fill="#e6bca8"/>
                                             </g>
-                                            <path d="M 371,171 C 382,156 404,156 415,170" fill="none" stroke="#181214" stroke-width="3.2" stroke-linecap="round"/>
-                                            <path d="M 413,169 L 419,165 M 410,166 L 415,161" stroke="#181214" stroke-width="1.8" stroke-linecap="round"/>
-                                            <path d="M 374,160 C 384,152 400,151 410,158" fill="none" stroke="#b57963" stroke-width="1.3" opacity="0.8"/>
+                                            <path d="M 371,173 C 382,160 405,159 419,168" fill="none" stroke="#181214" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M 417,168 L 423,164" stroke="#181214" stroke-width="1.8" stroke-linecap="round"/>
+                                            <path d="M 376,164 C 385,159 398,159 407,163" fill="none" stroke="#bd8670" stroke-width="1" opacity="0.5"/>
                                         </g>
 
-                                        <!-- Брови -->
-                                        <path id="rq-eyebrow-left" d="M 301,154 C 312,144 330,144 343,150" fill="none" stroke="#1c1619" stroke-width="3.4" stroke-linecap="round"/>
-                                        <path id="rq-eyebrow-right" d="M 373,148 C 386,141 404,141 416,151" fill="none" stroke="#1c1619" stroke-width="3.4" stroke-linecap="round"/>
+                                        <!-- Брови (у тон каштанового волосся) -->
+                                        <path id="rq-eyebrow-left" d="M 301,154 C 313,148 330,147 343,151" fill="none" stroke="#402114" stroke-width="3.2" stroke-linecap="round"/>
+                                        <path id="rq-eyebrow-right" d="M 373,150 C 386,145 403,145 416,151" fill="none" stroke="#402114" stroke-width="3.2" stroke-linecap="round"/>
 
                                         <!-- Рот -->
                                         <g id="rq-mouth-group">
@@ -1591,15 +1598,15 @@
                                         </g>
                                     </g>
 
-                                    <!-- 4. ПЕРЕДНЄ ВОЛОССЯ (ПОВНА МАКІВКА) -->
+                                    <!-- 4. ПЕРЕДНЄ ВОЛОССЯ (КАШТАНОВЕ, КОРОТШІ ПЕРЕДНІ ПАСМА) -->
                                     <g id="rq-hair-front">
-                                        <path d="M 326,64 C 348,44 398,46 432,76 C 464,104 478,162 475,235 C 472,290 458,340 445,380 C 442,310 444,230 426,162 C 412,135 375,125 335,124 C 320,124 312,86 326,64 Z" fill="url(#rq-hair-top-sheen)"/>
-                                        <path d="M 326,64 C 312,66 296,76 284,96 C 268,124 256,168 248,235 C 242,295 240,385 238,480 L 276,480 C 278,370 282,265 294,185 C 300,148 312,128 326,118 C 316,102 316,78 326,64 Z" fill="url(#rq-hair-top-sheen)"/>
-                                        <path d="M 326,64 C 318,82 318,104 326,118" fill="none" stroke="#090a0e" stroke-width="2.5" stroke-linecap="round"/>
-                                        <path d="M 335,124 C 378,120 412,132 428,165" fill="none" stroke="#0c0e12" stroke-width="2.5"/>
-                                        <path d="M 338,76 C 376,62 418,76 444,122" fill="none" stroke="#8ea3bf" stroke-width="2.4" opacity="0.5"/>
-                                        <path d="M 344,88 C 380,75 416,88 438,132" fill="none" stroke="#b3c7e3" stroke-width="1.6" opacity="0.38"/>
-                                        <path d="M 318,76 C 296,92 276,134 265,195" fill="none" stroke="#6d829e" stroke-width="1.8" opacity="0.35"/>
+                                        <path d="M 326,64 C 348,44 398,46 432,76 C 462,102 472,158 468,215 C 465,248 454,274 438,292 C 436,245 438,195 422,155 C 410,132 375,125 335,124 C 320,124 312,86 326,64 Z" fill="url(#rq-hair-top-sheen)"/>
+                                        <path d="M 326,64 C 312,66 296,76 284,96 C 268,124 258,162 254,210 C 251,245 256,274 274,296 C 272,250 280,210 292,175 C 299,144 312,128 326,118 C 316,102 316,78 326,64 Z" fill="url(#rq-hair-top-sheen)"/>
+                                        <path d="M 326,64 C 318,82 318,104 326,118" fill="none" stroke="#26120a" stroke-width="2.5" stroke-linecap="round"/>
+                                        <path d="M 335,124 C 378,120 412,132 428,165" fill="none" stroke="#2e170d" stroke-width="2.2"/>
+                                        <path d="M 338,76 C 376,62 418,76 444,122" fill="none" stroke="#a66949" stroke-width="2.4" opacity="0.55"/>
+                                        <path d="M 344,88 C 380,75 416,88 438,132" fill="none" stroke="#c48766" stroke-width="1.6" opacity="0.4"/>
+                                        <path d="M 318,76 C 296,92 276,134 265,195" fill="none" stroke="#8f5436" stroke-width="1.8" opacity="0.4"/>
                                     </g>
 
                                     <!-- 5. АНАТОМІЧНО ПРИВ'ЯЗАНІ ПРЕДМЕТИ ДОГЛЯДУ -->
@@ -1611,7 +1618,7 @@
 
                     <!-- Хмаринка репліки Ракель -->
                     <div class="rq-speech-bubble">
-                        <p id="rq-line">«О, ти помітила? А я думала, це настільки очевидно, що навіть не потребує коментарів».</p>
+                        <p id="rq-line">Я Ракель, зі мною можна бавитись і я дуже крута</p>
                     </div>
 
                     <!-- 4 піксельні кнопки дій -->
@@ -2142,78 +2149,63 @@
             const modal = document.getElementById('entry-modal');
             modal.classList.add('modal-hidden');
             startIntroMusic();
+            triggerSlowDopamine(false);
         }
 
         function startIntroMusic() {
-            stopAllSectionCassettes();
-            stopFallbackChiptune();
+            if (isIntroPlaying) return;
             isIntroPlaying = true;
+            if (!introAudioEl) return;
+
             introAudioEl.muted = isGlobalMuted;
+            introAudioEl.volume = 0.75;
 
             const playPromise = introAudioEl.play();
             if (playPromise !== undefined) {
                 playPromise.catch(() => {
-                    startFallbackChiptune(fallbackMelodies.intro, 'triangle', 380, null);
+                    startFallbackChiptune('intro');
                 });
             }
         }
 
         function handleIntroTestUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            introAudioEl.src = URL.createObjectURL(file);
+            const file = event.target.files?.[0];
+            if (!file || !introAudioEl) return;
+            const url = URL.createObjectURL(file);
+            introAudioEl.src = url;
+            stopFallbackChiptune();
+            isIntroPlaying = false;
             startIntroMusic();
         }
 
         function toggleGlobalMute() {
             isGlobalMuted = !isGlobalMuted;
-            introAudioEl.muted = isGlobalMuted;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', isGlobalMuted);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', !isGlobalMuted);
 
-            ['facts', 'oracle', 'coupons'].forEach(sec => {
-                const el = document.getElementById(`audio-${sec}`);
-                if (el) el.muted = isGlobalMuted;
+            if (introAudioEl) {
+                introAudioEl.muted = isGlobalMuted;
+            }
+            ['facts', 'oracle', 'coupons'].forEach((sec) => {
+                const aud = document.getElementById(`audio-${sec}`);
+                if (aud) aud.muted = isGlobalMuted;
             });
-
-            const iconOn = document.getElementById('icon-sound-on');
-            const iconOff = document.getElementById('icon-sound-off');
-
             if (isGlobalMuted) {
-                iconOn.classList.add('hidden');
-                iconOff.classList.remove('hidden');
-            } else {
-                iconOn.classList.remove('hidden');
-                iconOff.classList.add('hidden');
+                stopFallbackChiptune();
             }
         }
 
-        function startFallbackChiptune(notesArray, waveType, tempoMs, sectionName) {
+        function startFallbackChiptune(melodyKey) {
             stopFallbackChiptune();
+            if (isGlobalMuted) return;
+            const notes = fallbackMelodies[melodyKey] || fallbackMelodies.intro;
             chiptuneStep = 0;
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            const ctx = new AudioCtx();
 
             chiptuneTimer = setInterval(() => {
                 if (isGlobalMuted) return;
-                const freq = notesArray[chiptuneStep % notesArray.length];
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = waveType;
-                osc.frequency.setValueAtTime(freq, ctx.currentTime);
-                gain.gain.setValueAtTime(0.075, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.35);
-
+                playSingleTone(notes[chiptuneStep % notes.length], 0.18, 'triangle', 0.035);
                 chiptuneStep++;
-                if (sectionName) {
-                    const prog = document.getElementById(`prog-${sectionName}`);
-                    if (prog) {
-                        prog.value = ((chiptuneStep % notesArray.length) / notesArray.length) * 100;
-                    }
-                }
-            }, tempoMs);
+            }, 340);
         }
 
         function stopFallbackChiptune() {
@@ -2223,106 +2215,137 @@
             }
         }
 
-        function setSectionCassetteVisuals(sec, playing) {
-            const reelL = document.getElementById(`reel-${sec}-l`);
-            const reelR = document.getElementById(`reel-${sec}-r`);
-            const statusEl = document.getElementById(`status-${sec}`);
-            const btnEl = document.getElementById(`btn-play-${sec}`);
+        let globalAudioCtx = null;
+        function playSingleTone(freq, duration = 0.15, type = 'sine', gainVal = 0.05) {
+            if (isGlobalMuted) return;
+            try {
+                if (!globalAudioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    globalAudioCtx = new Ctx();
+                }
+                if (globalAudioCtx.state === 'suspended') globalAudioCtx.resume();
+                const osc = globalAudioCtx.createOscillator();
+                const gain = globalAudioCtx.createGain();
+                const now = globalAudioCtx.currentTime;
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(gainVal, now);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+                osc.connect(gain);
+                gain.connect(globalAudioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.01);
+            } catch (e) {}
+        }
 
-            const defaultLabels = {
-                facts: '▶ Увімкнути вайб розділу',
-                oracle: '▶ Увімкнути магічний вайб',
-                coupons: '▶ Увімкнути затишний вайб'
-            };
+        function toggleSectionCassette(section) {
+            const audio = document.getElementById(`audio-${section}`);
+            const btn = document.getElementById(`btn-play-${section}`);
+            const status = document.getElementById(`status-${section}`);
+            const reelL = document.getElementById(`reel-${section}-l`);
+            const reelR = document.getElementById(`reel-${section}-r`);
 
-            if (playing) {
-                reelL.classList.add('reel-spinning');
-                reelR.classList.add('reel-spinning');
-                statusEl.textContent = '🎶 Грає касета';
-                btnEl.textContent = '⏸ Зупинити касету';
-            } else {
-                reelL.classList.remove('reel-spinning');
-                reelR.classList.remove('reel-spinning');
-                statusEl.textContent = '⏸ На паузі';
-                btnEl.textContent = defaultLabels[sec];
+            if (activeSectionCassette && activeSectionCassette !== section) {
+                pauseSectionCassette(activeSectionCassette);
             }
-        }
 
-        function stopAllSectionCassettes() {
-            stopFallbackChiptune();
-            ['facts', 'oracle', 'coupons'].forEach(sec => {
-                const el = document.getElementById(`audio-${sec}`);
-                if (el) el.pause();
-                setSectionCassetteVisuals(sec, false);
-            });
-            activeSectionCassette = null;
-        }
-
-        function toggleSectionCassette(sec) {
-            const audioEl = document.getElementById(`audio-${sec}`);
-            if (!audioEl) return;
-
-            if (activeSectionCassette === sec && (!audioEl.paused || chiptuneTimer)) {
-                stopAllSectionCassettes();
+            const isCurrentlyPlaying = btn.dataset.playing === 'true';
+            if (isCurrentlyPlaying) {
+                pauseSectionCassette(section);
+                activeSectionCassette = null;
                 return;
             }
 
-            if (isIntroPlaying && !introAudioEl.paused) {
+            if (introAudioEl && !introAudioEl.paused) {
                 introAudioEl.pause();
             }
+            stopFallbackChiptune();
 
-            stopAllSectionCassettes();
-            activeSectionCassette = sec;
-            audioEl.muted = isGlobalMuted;
-            setSectionCassetteVisuals(sec, true);
+            btn.dataset.playing = 'true';
+            btn.textContent = '⏸ Поставити на паузу';
+            status.textContent = '▶ Грає касета';
+            reelL.classList.add('reel-spinning');
+            reelR.classList.add('reel-spinning');
+            activeSectionCassette = section;
 
-            const waveMap = { facts: 'square', oracle: 'sine', coupons: 'triangle' };
-            const playPromise = audioEl.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    startFallbackChiptune(fallbackMelodies[sec], waveMap[sec], 300, sec);
-                });
+            if (audio) {
+                audio.muted = isGlobalMuted;
+                const p = audio.play();
+                if (p !== undefined) {
+                    p.catch(() => {
+                        startFallbackChiptune(section);
+                    });
+                }
+            } else {
+                startFallbackChiptune(section);
             }
         }
 
-        function uploadSectionAudio(sec, event) {
-            const file = event.target.files[0];
+        function pauseSectionCassette(section) {
+            const audio = document.getElementById(`audio-${section}`);
+            const btn = document.getElementById(`btn-play-${section}`);
+            const status = document.getElementById(`status-${section}`);
+            const reelL = document.getElementById(`reel-${section}-l`);
+            const reelR = document.getElementById(`reel-${section}-r`);
+
+            if (audio && !audio.paused) audio.pause();
+            stopFallbackChiptune();
+
+            if (btn) {
+                btn.dataset.playing = 'false';
+                btn.textContent = section === 'facts'
+                    ? '▶ Увімкнути вайб розділу'
+                    : section === 'oracle'
+                        ? '▶ Увімкнути магічний вайб'
+                        : '▶ Увімкнути затишний вайб';
+            }
+            if (status) status.textContent = '⏸ На паузі';
+            if (reelL) reelL.classList.remove('reel-spinning');
+            if (reelR) reelR.classList.remove('reel-spinning');
+        }
+
+        function uploadSectionAudio(section, event) {
+            const file = event.target.files?.[0];
             if (!file) return;
-            const audioEl = document.getElementById(`audio-${sec}`);
-            const titleEl = document.getElementById(`title-${sec}`);
-            audioEl.src = URL.createObjectURL(file);
-            titleEl.textContent = `🎵 ${file.name}`;
-            stopAllSectionCassettes();
-            toggleSectionCassette(sec);
-        }
+            const audio = document.getElementById(`audio-${section}`);
+            const titleEl = document.getElementById(`title-${section}`);
+            const progEl = document.getElementById(`prog-${section}`);
+            if (!audio) return;
 
-        function seekSectionAudio(sec, percent) {
-            const audioEl = document.getElementById(`audio-${sec}`);
-            if (audioEl && audioEl.duration) {
-                audioEl.currentTime = (percent / 100) * audioEl.duration;
+            pauseSectionCassette(section);
+            audio.src = URL.createObjectURL(file);
+            if (progEl) progEl.value = 0;
+            if (titleEl) {
+                const cleanName = file.name.replace(/\.[^/.]+$/, '');
+                titleEl.textContent = `🎵 ${cleanName}`;
             }
+            toggleSectionCassette(section);
         }
 
-        ['facts', 'oracle', 'coupons'].forEach(sec => {
-            const audioEl = document.getElementById(`audio-${sec}`);
-            const progEl = document.getElementById(`prog-${sec}`);
-            if (!audioEl || !progEl) return;
+        function seekSectionAudio(section, value) {
+            const audio = document.getElementById(`audio-${section}`);
+            if (!audio || !audio.duration || isNaN(audio.duration)) return;
+            audio.currentTime = (Number(value) / 100) * audio.duration;
+        }
 
-            audioEl.addEventListener('timeupdate', () => {
-                if (audioEl.duration) {
-                    progEl.value = (audioEl.currentTime / audioEl.duration) * 100;
+        ['facts', 'oracle', 'coupons'].forEach((sec) => {
+            const aud = document.getElementById(`audio-${sec}`);
+            const prog = document.getElementById(`prog-${sec}`);
+            if (!aud) return;
+            aud.addEventListener('timeupdate', () => {
+                if (prog && aud.duration) {
+                    prog.value = Math.round((aud.currentTime / aud.duration) * 100);
                 }
             });
-
-            audioEl.addEventListener('ended', () => {
-                setSectionCassetteVisuals(sec, false);
-                progEl.value = 0;
-                activeSectionCassette = null;
+            aud.addEventListener('ended', () => {
+                pauseSectionCassette(sec);
+                if (prog) prog.value = 0;
+                if (activeSectionCassette === sec) activeSectionCassette = null;
             });
         });
 
         /* 3. ШВИДКИЙ САЛЮТ «ЕКСТРЕНИЙ ДОФАМІН» ЗІ ЗВИЧАЙНИМИ СИСТЕМНИМИ СМАЙЛИКАМИ */
-        const DOPAMINE_EMOJIS = ['💖', '✨', '🎀', '🌸', '👑', '🍓', '💋', '🥂', '🪷'];
+        const DOPAMINE_EMOJIS = ['💖', '✨', '🎀', '🌸', '👑', '🍓', '🥂', '🪷'];
 
         let confettiParticles = [];
         let confettiAnimId = null;
@@ -2464,62 +2487,99 @@
             }
         }
 
-        /* 4. ЦИФРОВА КАМЕРА Y2K ТА ПОЛАРОЇД */
-        const camFilters = [
-            { name: 'Normal', cls: 'cam-filter-normal' },
-            { name: 'Y2K Pink', cls: 'cam-filter-pink' },
-            { name: 'Retro 2005', cls: 'cam-filter-retro' },
-            { name: 'Soft Dream', cls: 'cam-filter-dream' }
+        /* 4. ЦИФРОВА КАМЕРА Y2K ТА ЗАВАНТАЖЕННЯ ФОТО */
+        const cameraFilters = [
+            { name: 'Normal', className: 'cam-filter-normal' },
+            { name: 'Pink Glow', className: 'cam-filter-pink' },
+            { name: 'Retro 2008', className: 'cam-filter-retro' },
+            { name: 'Dreamy Soft', className: 'cam-filter-dream' }
         ];
         let currentFilterIdx = 0;
 
         function cycleCameraFilter() {
             const img = document.getElementById('cam-photo-img');
-            img.classList.remove(camFilters[currentFilterIdx].cls);
-            currentFilterIdx = (currentFilterIdx + 1) % camFilters.length;
-            img.classList.add(camFilters[currentFilterIdx].cls);
-            document.getElementById('filter-name').textContent = camFilters[currentFilterIdx].name;
+            const label = document.getElementById('filter-name');
+            if (!img || !label) return;
+
+            img.classList.remove(cameraFilters[currentFilterIdx].className);
+            currentFilterIdx = (currentFilterIdx + 1) % cameraFilters.length;
+            img.classList.add(cameraFilters[currentFilterIdx].className);
+            label.textContent = cameraFilters[currentFilterIdx].name;
+            playSingleTone(660, 0.08, 'sine', 0.04);
         }
 
         function loadImagePreview(event, targetImgId) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById(targetImgId).src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            const file = event.target.files?.[0];
+            const img = document.getElementById(targetImgId);
+            if (!file || !img) return;
+            img.src = URL.createObjectURL(file);
         }
 
-        /* 5. ПЕРЕТЯГУВАНЕ ВІКНО WINDOWS 95 + СТОРІНКА ТЕХНІЧНОЇ ПІДТРИМКИ */
-        function openTechSupportPage(e) {
-            if (e) e.preventDefault();
+        /* 5. WINDOWS 95 ERROR.EXE ТА ТЕХНІЧНА ПІДТРИМКА */
+        function openTechSupportPage(event) {
+            if (event) event.preventDefault();
             const page = document.getElementById('tech-support-page');
-            page.classList.remove('hidden');
+            if (page) page.classList.remove('hidden');
+            playSingleTone(523.25, 0.12, 'triangle', 0.05);
         }
 
         function closeTechSupportPage() {
             const page = document.getElementById('tech-support-page');
-            page.classList.add('hidden');
+            if (page) page.classList.add('hidden');
         }
 
-        (function initDraggableWin95() {
-            const winBox = document.getElementById('win95-error-box');
+        function acceptWin95Error(event) {
+            const fb = document.getElementById('win95-feedback');
+            if (fb) {
+                fb.textContent = '💖 Рівень hater’s vibe знижено до 0%! Ти неперевершена!';
+                fb.classList.remove('hidden');
+            }
+            spawnMiniHeartBurst(event);
+            playSingleTone(784, 0.14, 'triangle', 0.05);
+        }
+
+        function dodgeIgnoreButton() {
+            const btn = document.getElementById('btn-dodge');
+            if (!btn) return;
+            const dx = (Math.random() - 0.5) * 110;
+            const dy = (Math.random() - 0.5) * 34;
+            btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        }
+
+        function spawnMiniHeartBurst(event) {
+            const x = event?.clientX || window.innerWidth / 2;
+            const y = event?.clientY || window.innerHeight / 2;
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    spawnCursorSparkle(x + (Math.random() - 0.5) * 60, y + (Math.random() - 0.5) * 40);
+                }, i * 50);
+            }
+        }
+
+        // Плавне перетягування вікна System_Error.exe
+        (function initWin95Drag() {
+            const box = document.getElementById('win95-error-box');
             const handle = document.getElementById('win95-drag-handle');
+            if (!box || !handle) return;
+
             let isDragging = false;
-            let startX = 0, startY = 0, offsetX = 0, offsetY = 0;
+            let startX = 0, startY = 0, origX = 0, origY = 0;
 
             handle.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button')) return;
                 isDragging = true;
-                startX = e.clientX - offsetX;
-                startY = e.clientY - offsetY;
+                startX = e.clientX;
+                startY = e.clientY;
+                const match = box.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+                origX = match ? parseFloat(match[1]) : 0;
+                origY = match ? parseFloat(match[2]) : 0;
             });
 
             document.addEventListener('mousemove', (e) => {
                 if (!isDragging) return;
-                offsetX = e.clientX - startX;
-                offsetY = e.clientY - startY;
-                winBox.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                box.style.transform = `translate(${origX + dx}px, ${origY + dy}px)`;
             });
 
             document.addEventListener('mouseup', () => {
@@ -2527,85 +2587,200 @@
             });
         })();
 
-        function dodgeIgnoreButton() {
-            const btn = document.getElementById('btn-dodge');
-            const randomX = (Math.random() - 0.5) * 90;
-            const randomY = (Math.random() - 0.5) * 36;
-            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        /* 6. IPHONE PASSCODE (151208) ТА PHOTO EXPLOSION STAGE */
+        const SECRET_PASSCODE = '151208';
+        let enteredPasscode = '';
+
+        function updateIosDots() {
+            const dots = document.querySelectorAll('#ios-dots-row .ios-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < enteredPasscode.length) {
+                    dot.classList.remove('bg-white/60');
+                    dot.classList.add('bg-pink-500', 'scale-110');
+                } else {
+                    dot.classList.add('bg-white/60');
+                    dot.classList.remove('bg-pink-500', 'scale-110');
+                }
+            });
         }
 
-        function acceptWin95Error(e) {
-            const fb = document.getElementById('win95-feedback');
-            fb.textContent = 'шо окей, в телеграм зайди і абщайся';
-            fb.classList.remove('hidden');
-            spawnMiniHeartBurst(e);
-        }
+        function pressIosDigit(digit, btnEl) {
+            if (enteredPasscode.length >= 6) return;
+            enteredPasscode += digit;
+            updateIosDots();
+            playSingleTone(520 + Number(digit) * 28, 0.06, 'sine', 0.04);
 
-        function spawnMiniHeartBurst(e) {
-            for (let i = 0; i < 8; i++) {
-                const ox = (Math.random() - 0.5) * 60;
-                const oy = (Math.random() - 0.5) * 60;
-                spawnCursorSparkle(e.clientX + ox, e.clientY + oy);
+            if (btnEl) {
+                btnEl.classList.add('key-pressed');
+                setTimeout(() => btnEl.classList.remove('key-pressed'), 130);
+            }
+
+            if (enteredPasscode.length === 6) {
+                if (enteredPasscode === SECRET_PASSCODE) {
+                    unlockSecretVault();
+                } else {
+                    const dotsRow = document.getElementById('ios-dots-row');
+                    const promptEl = document.getElementById('ios-passcode-prompt');
+                    if (dotsRow) {
+                        dotsRow.classList.remove('passcode-shake');
+                        void dotsRow.offsetWidth;
+                        dotsRow.classList.add('passcode-shake');
+                    }
+                    if (promptEl) promptEl.textContent = 'Спробуй дату народження 😉';
+                    playSingleTone(220, 0.18, 'sawtooth', 0.04);
+                    setTimeout(() => {
+                        enteredPasscode = '';
+                        updateIosDots();
+                        if (promptEl) promptEl.textContent = 'Введіть код доступу';
+                    }, 700);
+                }
             }
         }
 
-        /* 6. ПЕРЕМИКАННЯ ВКЛАДОК БЛОКНОТА */
+        function backspaceIosPasscode() {
+            if (!enteredPasscode.length) return;
+            enteredPasscode = enteredPasscode.slice(0, -1);
+            updateIosDots();
+            playSingleTone(380, 0.05, 'sine', 0.03);
+        }
+
+        function clearIosPasscode() {
+            enteredPasscode = '';
+            updateIosDots();
+            const promptEl = document.getElementById('ios-passcode-prompt');
+            if (promptEl) promptEl.textContent = 'Введіть код доступу';
+        }
+
+        function unlockSecretVault() {
+            const lockIcon = document.getElementById('ios-lock-icon');
+            const promptEl = document.getElementById('ios-passcode-prompt');
+            const container = document.getElementById('secret-explosion-container');
+
+            if (lockIcon) lockIcon.textContent = '🔓';
+            if (promptEl) promptEl.textContent = 'Доступ відкрито! 👑';
+            if (container) container.classList.remove('hidden');
+
+            triggerPhotoExplosion();
+        }
+
+        function lockSecretVault() {
+            const lockIcon = document.getElementById('ios-lock-icon');
+            const promptEl = document.getElementById('ios-passcode-prompt');
+            const container = document.getElementById('secret-explosion-container');
+
+            if (lockIcon) lockIcon.textContent = '🔒';
+            if (promptEl) promptEl.textContent = 'Введіть код доступу';
+            if (container) container.classList.add('hidden');
+            clearIosPasscode();
+        }
+
+        function triggerPhotoExplosion() {
+            const stage = document.getElementById('secret-photo-stage');
+            const flash = document.getElementById('secret-flash');
+            const ring = document.getElementById('secret-ring');
+            const frame = document.getElementById('secret-photo-frame');
+            const stickers = stage ? stage.querySelectorAll('.explosion-sticker') : [];
+
+            if (!stage || !frame) return;
+
+            playSingleTone(659.25, 0.12, 'triangle', 0.06);
+            setTimeout(() => playSingleTone(987.77, 0.22, 'triangle', 0.06), 100);
+
+            [flash, ring, frame, ...stickers].forEach((el) => {
+                if (!el) return;
+                el.classList.remove('active', 'show');
+                void el.offsetWidth;
+            });
+
+            if (flash) flash.classList.add('active');
+            if (ring) ring.classList.add('active');
+            frame.classList.add('show');
+            stickers.forEach((st, idx) => {
+                setTimeout(() => st.classList.add('active'), 260 + idx * 90);
+            });
+
+            const burstColors = ['#ff4fa3', '#ffe34e', '#61d9ff', '#c084fc', '#fb7185', '#ffffff'];
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'explosion-confetti';
+                const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
+                const dist = 95 + Math.random() * 90;
+                piece.style.setProperty('--x', `${Math.cos(angle) * dist}px`);
+                piece.style.setProperty('--y', `${Math.sin(angle) * dist}px`);
+                piece.style.setProperty('--rotation', `${(Math.random() - 0.5) * 720}deg`);
+                piece.style.setProperty('--size', `${6 + Math.random() * 7}px`);
+                piece.style.setProperty('--radius', Math.random() > 0.5 ? '50%' : '2px');
+                piece.style.setProperty('--color', burstColors[i % burstColors.length]);
+                piece.style.setProperty('--duration', `${0.75 + Math.random() * 0.45}s`);
+                stage.appendChild(piece);
+                setTimeout(() => piece.remove(), 1250);
+            }
+        }
+
+        /* 7. БЛОКНОТ: ВКЛАДКИ, КОМПЛІМЕНТИ, SCRATCH CARD, ОРАКУЛ ТА КУПОНИ */
         function switchNotebookTab(tabName) {
-            if (activeSectionCassette && activeSectionCassette !== tabName) {
-                stopAllSectionCassettes();
-            }
-
             const tabs = ['facts', 'oracle', 'coupons'];
-            tabs.forEach(t => {
+            tabs.forEach((t) => {
                 const btn = document.getElementById(`tab-${t}`);
                 const panel = document.getElementById(`panel-${t}`);
+                const isActive = t === tabName;
 
-                if (t === tabName) {
-                    btn.classList.remove('bg-pink-200/90', 'text-pink-800', 'border-white/70');
-                    btn.classList.add('bg-white', 'text-pink-600', 'border-white', '-translate-y-0.5');
-                    panel.classList.remove('hidden', 'page-animate');
-                    void panel.offsetWidth;
-                    panel.classList.add('page-animate');
-                } else {
-                    btn.classList.add('bg-pink-200/90', 'text-pink-800', 'border-white/70');
-                    btn.classList.remove('bg-white', 'text-pink-600', 'border-white', '-translate-y-0.5');
-                    panel.classList.add('hidden');
+                if (btn) {
+                    btn.className = isActive
+                        ? 'cursor-pointer bg-white text-pink-600 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white shadow-sm transition transform -translate-y-0.5'
+                        : 'cursor-pointer bg-pink-200/90 hover:bg-pink-100 text-pink-800 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white/70 transition';
+                }
+                if (panel) {
+                    panel.classList.toggle('hidden', !isActive);
+                    if (isActive) {
+                        panel.classList.remove('page-animate');
+                        void panel.offsetWidth;
+                        panel.classList.add('page-animate');
+                    }
                 }
             });
 
             if (tabName === 'facts') {
-                setTimeout(initScratchCard, 50);
+                setTimeout(initScratchCard, 60);
             }
         }
 
-        /* 7. ГЕНЕРАТОР КОМПЛІМЕНТІВ ТА СКРЕТЧ-КАРТКА */
-        const funCompliments = [
+        const complimentsPool = [
             'Ти — людина-свято, з якою навіть мовчати смішно! 💖',
-            'Твій вайб настільки потужний, що заряджає телефон на 100% без кабелю ⚡',
-            'Навіть якби ми потрапили на безлюдний острів, ми б знайшли там кав’ярню і попліткували ☕',
-            'Ти робиш цей світ на 200% яскравішим просто своєю присутністю 🌸',
-            'Офіційно: ти найкращий подарунок долі у моєму житті! 👑'
+            'Твоя енергія заряджає краще за подвійне еспресо та шопінг разом! ✨',
+            'У 18 років ти офіційно стаєш головною іконою цього всесвіту! 👑',
+            'З тобою будь-який день автоматично перетворюється на кіно преміум-класу! 🎬',
+            'Твоє почуття гумору має охоронятися як національний скарб! 🍓',
+            'Дякую, що ти є — найкраща подруга на всі 1000%! 🦋'
         ];
-        let complimentIdx = 0;
+        let lastComplimentIdx = 0;
 
         function generateRandomCompliment() {
-            complimentIdx = (complimentIdx + 1) % funCompliments.length;
             const el = document.getElementById('compliment-display');
+            if (!el) return;
+            let idx = Math.floor(Math.random() * complimentsPool.length);
+            if (idx === lastComplimentIdx) idx = (idx + 1) % complimentsPool.length;
+            lastComplimentIdx = idx;
+
             el.style.opacity = '0';
             setTimeout(() => {
-                el.textContent = funCompliments[complimentIdx];
+                el.textContent = complimentsPool[idx];
                 el.style.opacity = '1';
             }, 150);
+            playSingleTone(659.25, 0.1, 'sine', 0.04);
         }
 
+        // Scratch Card (Скретч-картка)
         function initScratchCard() {
             const canvas = document.getElementById('scratch-canvas');
             if (!canvas) return;
             const rect = canvas.parentElement.getBoundingClientRect();
-            canvas.width = rect.width || 240;
-            canvas.height = rect.height || 96;
+            if (!rect.width || !rect.height) return;
 
+            canvas.width = rect.width;
+            canvas.height = rect.height;
             const ctx = canvas.getContext('2d');
+
             const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
             grad.addColorStop(0, '#f472b6');
             grad.addColorStop(0.5, '#c084fc');
@@ -2616,327 +2791,119 @@
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 13px Nunito, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('✨ Потри тут, щоб відкрити ✨', canvas.width / 2, canvas.height / 2 + 4);
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✨ Зітри мене пальцем або мишкою ✨', canvas.width / 2, canvas.height / 2);
 
-            let scratching = false;
-
+            let isScratching = false;
             const scratchAt = (clientX, clientY) => {
-                const bounds = canvas.getBoundingClientRect();
-                const x = clientX - bounds.left;
-                const y = clientY - bounds.top;
+                const r = canvas.getBoundingClientRect();
+                const x = clientX - r.left;
+                const y = clientY - r.top;
                 ctx.globalCompositeOperation = 'destination-out';
                 ctx.beginPath();
-                ctx.arc(x, y, 16, 0, Math.PI * 2);
+                ctx.arc(x, y, 18, 0, Math.PI * 2);
                 ctx.fill();
             };
 
-            canvas.onmousedown = (e) => { scratching = true; scratchAt(e.clientX, e.clientY); };
-            canvas.onmousemove = (e) => { if (scratching) scratchAt(e.clientX, e.clientY); };
-            window.addEventListener('mouseup', () => { scratching = false; });
+            canvas.onmousedown = (e) => { isScratching = true; scratchAt(e.clientX, e.clientY); };
+            canvas.onmousemove = (e) => { if (isScratching) scratchAt(e.clientX, e.clientY); };
+            window.addEventListener('mouseup', () => { isScratching = false; });
 
             canvas.ontouchstart = (e) => {
-                scratching = true;
+                isScratching = true;
                 const t = e.touches[0];
-                scratchAt(t.clientX, t.clientY);
+                if (t) scratchAt(t.clientX, t.clientY);
             };
             canvas.ontouchmove = (e) => {
-                if (!scratching) return;
-                e.preventDefault();
+                if (!isScratching) return;
                 const t = e.touches[0];
-                scratchAt(t.clientX, t.clientY);
+                if (t) scratchAt(t.clientX, t.clientY);
             };
-            canvas.ontouchend = () => { scratching = false; };
+            canvas.ontouchend = () => { isScratching = false; };
         }
 
         function resetScratchCard() {
             initScratchCard();
         }
+        window.addEventListener('load', initScratchCard);
 
-        /* 8. КАРТКИ ОРАКУЛА */
+        // Картки Оракула
         const oraclePredictions = [
-            { icon: '✈️', title: 'Подорож мрії', text: 'Цього року на тебе чекає спонтанна поїздка, з якої ти привезеш 1000+ крутих фото!' },
-            { icon: '💸', title: 'Фінансовий магніт', text: 'Гроші будуть знаходити тебе самі, а всі «хотілки» з вішліста почнуть збуватися.' },
-            { icon: '🥂', title: 'Море сміху', text: 'На тебе чекають вечори, після яких болітиме прес від сміху до сліз.' },
-            { icon: '✨', title: 'Головний апгрейд', text: 'Усі двері відкриватимуться з першого разу — це твій рік сяяти на максимум!' }
+            {
+                icon: '✈️',
+                title: 'ПОДОРОЖІ МРІЇ',
+                text: 'Цього року на тебе чекає спонтанна поїздка, з якої ти привезеш сотні естетичних фото і нових історій!'
+            },
+            {
+                icon: '💸',
+                title: 'УСПІХ І УДАЧА',
+                text: 'Усі твої сміливі ідеї почнуть приносити круті результати, а потрібні двері відчинятимуться самі!'
+            },
+            {
+                icon: '💖',
+                title: 'МАГНІТ ДЛЯ ЩАСТЯ',
+                text: 'Поруч будуть тільки щирі, теплі люди, які цінують твою унікальність і підтримують кожен крок!'
+            },
+            {
+                icon: '👑',
+                title: 'ГОЛОВНА РОЛЬ',
+                text: '18-й рік пройде під девізом «Я можу все!» — максимум впевненості, краси та яскравих моментів!'
+            }
         ];
 
         function flipOracleCard(cardEl, index) {
-            if (cardEl.classList.contains('flipped')) return;
-            const pred = oraclePredictions[index];
+            if (!cardEl || cardEl.dataset.flipped === 'true') return;
+            const item = oraclePredictions[index];
+            if (!item) return;
+
+            cardEl.dataset.flipped = 'true';
             cardEl.classList.add('flipped');
-            cardEl.classList.remove('from-pink-400', 'to-rose-500', 'from-purple-400', 'to-pink-500', 'from-rose-400', 'to-amber-400', 'from-indigo-400', 'to-purple-500', 'text-white');
-            cardEl.classList.add('bg-white', 'text-pink-900', 'border-pink-300');
-
+            cardEl.className = 'oracle-card flipped bg-white text-pink-950 rounded-2xl p-5 border-4 border-pink-300 shadow-lg min-h-[150px] flex flex-col items-center justify-center text-center';
             cardEl.innerHTML = `
-                <span class="text-3xl mb-1">${pred.icon}</span>
-                <h4 class="editable-text font-extrabold text-sm text-pink-600">${pred.title}</h4>
-                <p class="editable-text text-xs text-pink-950/85 mt-1 leading-snug">${pred.text}</p>
+                <span class="text-3xl mb-1.5">${item.icon}</span>
+                <span class="font-pixel text-[8px] text-pink-600 mb-1.5">${item.title}</span>
+                <p class="text-xs font-extrabold leading-snug text-pink-900">${item.text}</p>
             `;
+            playSingleTone(784, 0.14, 'triangle', 0.05);
         }
 
-        /* 9. КУПОНИ БАЖАНЬ */
+        // Купони бажань
         function toggleCouponStamp(couponEl) {
-            const existingStamp = couponEl.querySelector('.coupon-stamp');
-            if (existingStamp) {
-                existingStamp.remove();
-            } else {
-                const stamp = document.createElement('div');
-                stamp.className = 'coupon-stamp pointer-events-none absolute top-1/2 left-1/2 border-4 border-pink-600 text-pink-600 bg-white/90 font-pixel text-[10px] px-2.5 py-1 rounded-lg shadow-md whitespace-nowrap';
-                stamp.textContent = 'ВИКОРИСТАНО 💖';
-                couponEl.appendChild(stamp);
+            if (!couponEl) return;
+            const existing = couponEl.querySelector('.coupon-stamp');
+            if (existing) {
+                existing.remove();
+                return;
             }
+            const stamp = document.createElement('div');
+            stamp.className = 'coupon-stamp pointer-events-none absolute top-1/2 left-1/2 border-4 border-rose-600 text-rose-600 font-pixel text-[10px] px-3 py-1.5 rounded-lg bg-white/90 shadow-md uppercase tracking-wider';
+            stamp.textContent = 'ВИКОРИСТАНО 💖';
+            couponEl.appendChild(stamp);
+            playSingleTone(523.25, 0.1, 'square', 0.04);
         }
 
-        let couponCount = 4;
+        let couponCounter = 4;
         function addNewCoupon() {
-            couponCount++;
             const grid = document.getElementById('coupons-grid');
-            const numStr = String(couponCount).padStart(2, '0');
-            const div = document.createElement('div');
-            div.setAttribute('onclick', 'toggleCouponStamp(this)');
-            div.className = 'coupon-item cursor-pointer relative bg-gradient-to-r from-pink-100 to-purple-50 border-2 border-dashed border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden page-animate';
-            div.innerHTML = `
+            if (!grid) return;
+            couponCounter++;
+            const num = String(couponCounter).padStart(2, '0');
+            const card = document.createElement('div');
+            card.setAttribute('onclick', 'toggleCouponStamp(this)');
+            card.className = 'coupon-item cursor-pointer relative bg-gradient-to-r from-rose-100 to-purple-50 border-2 border-dashed border-rose-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden page-animate';
+            card.innerHTML = `
                 <div class="flex justify-between items-center mb-1">
-                    <span class="font-pixel text-[8px] text-pink-600">COUPON #${numStr}</span>
+                    <span class="font-pixel text-[8px] text-rose-600">COUPON #${num}</span>
                     <span class="text-lg">🎁</span>
                 </div>
-                <h3 class="editable-text font-extrabold text-sm text-pink-900">Твоє особливе бажання</h3>
-                <p class="editable-text text-xs text-pink-800/80 mt-1">Купон на виконання будь-якої твоєї забаганки!</p>
+                <h3 class="editable-text font-extrabold text-sm text-rose-900">Секретне VIP-бажання</h3>
+                <p class="editable-text text-xs text-rose-800/80 mt-1">Впиши сюди будь-яку свою мрію — діє без терміну придатності!</p>
             `;
-            grid.appendChild(div);
+            grid.appendChild(card);
+            playSingleTone(659.25, 0.1, 'triangle', 0.05);
         }
 
-        /* 10. IPHONE PASSCODE (151208) ТА PHOTO EXPLOSION REVEAL */
-        const SECRET_BIRTHDAY_CODE = '151208';
-        let currentIosInput = '';
-        let isVaultUnlocked = false;
-
-        function playIosKeyTone(freq = 620, duration = 0.055) {
-            if (isGlobalMuted) return;
-            try {
-                if (!sharedAudioCtx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    sharedAudioCtx = new AudioCtx();
-                }
-                if (sharedAudioCtx.state === 'suspended') {
-                    sharedAudioCtx.resume();
-                }
-                const now = sharedAudioCtx.currentTime;
-                const osc = sharedAudioCtx.createOscillator();
-                const gain = sharedAudioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, now);
-                gain.gain.setValueAtTime(0.06, now);
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-                osc.connect(gain);
-                gain.connect(sharedAudioCtx.destination);
-                osc.start(now);
-                osc.stop(now + duration + 0.01);
-            } catch (e) {}
-        }
-
-        function updateIosDotsUI(state = 'normal') {
-            const dots = document.querySelectorAll('#ios-dots-row .ios-dot');
-            dots.forEach((dot, idx) => {
-                dot.classList.remove('bg-pink-500', 'border-pink-500', 'scale-110', 'bg-rose-600', 'border-rose-600', 'bg-emerald-500', 'border-emerald-500', 'bg-white/60', 'border-pink-400');
-                if (state === 'error') {
-                    dot.classList.add('bg-rose-600', 'border-rose-600', 'scale-110');
-                } else if (state === 'success') {
-                    dot.classList.add('bg-emerald-500', 'border-emerald-500', 'scale-110');
-                } else if (idx < currentIosInput.length) {
-                    dot.classList.add('bg-pink-500', 'border-pink-500', 'scale-110');
-                } else {
-                    dot.classList.add('bg-white/60', 'border-pink-400');
-                }
-            });
-        }
-
-        function pressIosDigit(digit, btnEl) {
-            if (currentIosInput.length >= 6) return;
-
-            if (btnEl) {
-                btnEl.classList.add('key-pressed');
-                setTimeout(() => btnEl.classList.remove('key-pressed'), 130);
-            }
-
-            playIosKeyTone(540 + Number(digit) * 28, 0.055);
-            currentIosInput += digit;
-            updateIosDotsUI('normal');
-
-            if (currentIosInput.length === 6) {
-                if (currentIosInput === SECRET_BIRTHDAY_CODE) {
-                    unlockSecretVault();
-                } else {
-                    triggerWrongPasscode();
-                }
-            }
-        }
-
-        function backspaceIosPasscode() {
-            if (currentIosInput.length === 0) return;
-            playIosKeyTone(390, 0.05);
-            currentIosInput = currentIosInput.slice(0, -1);
-            updateIosDotsUI('normal');
-        }
-
-        function clearIosPasscode() {
-            playIosKeyTone(340, 0.05);
-            currentIosInput = '';
-            updateIosDotsUI('normal');
-            const promptEl = document.getElementById('ios-passcode-prompt');
-            if (promptEl && !isVaultUnlocked) {
-                promptEl.textContent = 'Введіть код доступу';
-                promptEl.classList.remove('text-rose-600');
-                promptEl.classList.add('text-pink-900');
-            }
-        }
-
-        function triggerWrongPasscode() {
-            const dotsRow = document.getElementById('ios-dots-row');
-            const promptEl = document.getElementById('ios-passcode-prompt');
-            updateIosDotsUI('error');
-            playIosKeyTone(210, 0.22);
-
-            dotsRow.classList.remove('passcode-shake');
-            void dotsRow.offsetWidth;
-            dotsRow.classList.add('passcode-shake');
-
-            promptEl.textContent = 'Невірний код!';
-            promptEl.classList.remove('text-pink-900');
-            promptEl.classList.add('text-rose-600');
-
-            setTimeout(() => {
-                currentIosInput = '';
-                updateIosDotsUI('normal');
-                promptEl.textContent = 'Введіть код доступу';
-                promptEl.classList.remove('text-rose-600');
-                promptEl.classList.add('text-pink-900');
-            }, 750);
-        }
-
-        let explosionRunning = false;
-
-        function unlockSecretVault() {
-            isVaultUnlocked = true;
-            updateIosDotsUI('success');
-
-            const lockIcon = document.getElementById('ios-lock-icon');
-            const promptEl = document.getElementById('ios-passcode-prompt');
-            const vaultLayout = document.getElementById('ios-vault-layout');
-            const explosionContainer = document.getElementById('secret-explosion-container');
-
-            lockIcon.textContent = '🔓';
-            lockIcon.classList.add('scale-125');
-
-            promptEl.textContent = 'Доступ відкрито! 💖';
-            promptEl.classList.remove('text-rose-600');
-            promptEl.classList.add('text-purple-800');
-
-            vaultLayout.classList.remove('md:flex-row');
-            explosionContainer.classList.remove('hidden');
-            triggerPhotoExplosion();
-            if (!isGlobalMuted) {
-                playSoftChime();
-            }
-        }
-
-        function triggerPhotoExplosion() {
-            if (explosionRunning) return;
-            explosionRunning = true;
-
-            const stage = document.getElementById('secret-photo-stage');
-            const frame = document.getElementById('secret-photo-frame');
-            const flash = document.getElementById('secret-flash');
-            const ring = document.getElementById('secret-ring');
-
-            frame.classList.remove('show');
-            flash.classList.remove('active');
-            ring.classList.remove('active');
-
-            stage.querySelectorAll('.explosion-sticker').forEach(s => {
-                s.classList.remove('active');
-            });
-
-            void frame.offsetWidth;
-
-            flash.classList.add('active');
-            setTimeout(() => ring.classList.add('active'), 100);
-
-            createStageConfetti(stage, 85);
-            setTimeout(() => createStageConfetti(stage, 40), 250);
-
-            setTimeout(() => {
-                frame.classList.add('show');
-            }, 350);
-
-            stage.querySelectorAll('.explosion-sticker').forEach((sticker, i) => {
-                setTimeout(() => {
-                    sticker.classList.add('active');
-                }, 850 + i * 160);
-            });
-
-            setTimeout(() => {
-                explosionRunning = false;
-            }, 2200);
-        }
-
-        function createStageConfetti(stageEl, amount) {
-            const colors = [
-                '#ff4fa3',
-                '#ffe34e',
-                '#61d9ff',
-                '#a77aff',
-                '#ff8856',
-                '#76e5ad',
-                '#ffffff'
-            ];
-
-            for (let i = 0; i < amount; i++) {
-                const item = document.createElement('div');
-                item.className = 'explosion-confetti';
-
-                const angle = Math.random() * Math.PI * 2;
-                const distance = 85 + Math.random() * 175;
-
-                item.style.setProperty('--x', Math.cos(angle) * distance + 'px');
-                item.style.setProperty('--y', Math.sin(angle) * distance + 'px');
-                item.style.setProperty('--size', (6 + Math.random() * 11) + 'px');
-                item.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
-                item.style.setProperty('--radius', Math.random() > 0.5 ? '50%' : '2px');
-                item.style.setProperty('--rotation', (Math.random() * 900 - 450) + 'deg');
-                item.style.setProperty('--duration', (1 + Math.random() * 1.1) + 's');
-
-                stageEl.appendChild(item);
-
-                setTimeout(() => item.remove(), 2300);
-            }
-        }
-
-        function lockSecretVault() {
-            isVaultUnlocked = false;
-            explosionRunning = false;
-            currentIosInput = '';
-            updateIosDotsUI('normal');
-
-            const lockIcon = document.getElementById('ios-lock-icon');
-            const promptEl = document.getElementById('ios-passcode-prompt');
-            const vaultLayout = document.getElementById('ios-vault-layout');
-            const explosionContainer = document.getElementById('secret-explosion-container');
-            const frame = document.getElementById('secret-photo-frame');
-
-            lockIcon.textContent = '🔒';
-            lockIcon.classList.remove('scale-125');
-
-            promptEl.textContent = 'Введіть код доступу';
-            promptEl.classList.remove('text-purple-800', 'text-rose-600');
-            promptEl.classList.add('text-pink-900');
-
-            frame.classList.remove('show');
-            explosionContainer.classList.add('hidden');
-            vaultLayout.classList.add('md:flex-row');
-        }
-
-        /* 11. МІНІГРА ВІРТУАЛЬНОГО УЛЮБЛЕНЦЯ «РАКЕЛЬ» */
+        /* 8. МІНІГРА ВІРТУАЛЬНОГО УЛЮБЛЕНЦЯ «РАКЕЛЬ» */
         const rqEls = {
             eyebrowL: document.getElementById('rq-eyebrow-left'),
             eyebrowR: document.getElementById('rq-eyebrow-right'),
@@ -2964,14 +2931,14 @@
 
         const rqEmotions = {
             neutral: {
-                eyebrowL: "M 301,154 C 312,144 330,144 343,150",
-                eyebrowR: "M 373,148 C 386,141 404,141 416,151",
+                eyebrowL: "M 301,154 C 313,148 330,147 343,151",
+                eyebrowR: "M 373,150 C 386,145 403,145 416,151",
                 pupilL: "translate(2, 0)",
                 pupilR: "translate(2, 0)",
-                eyelidTopL: 138,
-                eyelidTopR: 135,
-                eyelidBotL: 182,
-                eyelidBotR: 179,
+                eyelidTopL: 140,
+                eyelidTopR: 138,
+                eyelidBotL: 180,
+                eyelidBotR: 178,
                 mouthInterior: "M 339,218 Q 360,221 381,217 Q 360,223 339,218 Z",
                 teethOpacity: 0,
                 tongueOpacity: 0,
@@ -2980,14 +2947,14 @@
                 blushOpacity: 0.65
             },
             happy: {
-                eyebrowL: "M 301,148 C 312,137 330,137 343,145",
-                eyebrowR: "M 373,143 C 386,134 404,134 416,145",
+                eyebrowL: "M 301,149 C 313,141 330,141 343,146",
+                eyebrowR: "M 373,145 C 386,138 403,138 416,146",
                 pupilL: "translate(0, -1)",
                 pupilR: "translate(0, -1)",
-                eyelidTopL: 138,
-                eyelidTopR: 135,
-                eyelidBotL: 176,
-                eyelidBotR: 173,
+                eyelidTopL: 140,
+                eyelidTopR: 138,
+                eyelidBotL: 174,
+                eyelidBotR: 172,
                 mouthInterior: "M 335,215 Q 360,217 385,214 Q 375,233 360,233 Q 345,233 335,215 Z",
                 teethOpacity: 1,
                 tongueOpacity: 0.85,
@@ -2997,14 +2964,14 @@
                 blushOpacity: 0.95
             },
             surprised: {
-                eyebrowL: "M 300,141 C 312,128 331,128 343,138",
-                eyebrowR: "M 373,136 C 385,126 404,126 417,138",
+                eyebrowL: "M 300,142 C 312,132 331,132 343,140",
+                eyebrowR: "M 373,138 C 385,129 404,129 417,140",
                 pupilL: "translate(0, 0) scale(0.92)",
                 pupilR: "translate(0, 0) scale(0.92)",
-                eyelidTopL: 134,
-                eyelidTopR: 131,
-                eyelidBotL: 184,
-                eyelidBotR: 181,
+                eyelidTopL: 136,
+                eyelidTopR: 134,
+                eyelidBotL: 182,
+                eyelidBotR: 180,
                 mouthInterior: "M 349,217 C 349,209 371,209 371,217 C 371,229 349,229 349,217 Z",
                 teethOpacity: 0,
                 tongueOpacity: 0.7,
@@ -3013,13 +2980,13 @@
                 blushOpacity: 0.5
             },
             angry: {
-                eyebrowL: "M 302,147 C 315,149 331,154 345,160",
-                eyebrowR: "M 371,158 C 385,152 401,147 415,145",
+                eyebrowL: "M 302,148 C 315,150 331,154 345,159",
+                eyebrowR: "M 371,157 C 385,152 401,148 415,146",
                 pupilL: "translate(1, 0)",
                 pupilR: "translate(-1, 0)",
                 eyelidTopL: 147,
-                eyelidTopR: 144,
-                eyelidBotL: 178,
+                eyelidTopR: 145,
+                eyelidBotL: 177,
                 eyelidBotR: 175,
                 mouthInterior: "M 342,221 Q 360,216 378,221 Q 360,218 342,221 Z",
                 teethOpacity: 0,
@@ -3029,14 +2996,14 @@
                 blushOpacity: 0.8
             },
             wink: {
-                eyebrowL: "M 301,150 C 312,140 330,140 343,147",
-                eyebrowR: "M 373,154 C 386,150 404,150 416,156",
+                eyebrowL: "M 301,151 C 313,144 330,144 343,148",
+                eyebrowR: "M 373,155 C 386,151 403,151 416,156",
                 pupilL: "translate(1, 0)",
                 pupilR: "translate(0, 0)",
-                eyelidTopL: 138,
-                eyelidTopR: 156,
-                eyelidBotL: 182,
-                eyelidBotR: 171,
+                eyelidTopL: 140,
+                eyelidTopR: 155,
+                eyelidBotL: 180,
+                eyelidBotR: 170,
                 mouthInterior: "M 338,218 Q 360,221 384,214 Q 362,224 338,218 Z",
                 teethOpacity: 0,
                 tongueOpacity: 0,
@@ -3095,7 +3062,7 @@
         function rqToggleSound() {
             rqSoundOn = !rqSoundOn;
             const fill = rqSoundOn ? '#5ec97e' : '#e4bfd0';
-            ['rq-bat-b1', 'rq-bat-b2', 'rq-bat-b3', 'rq-bat-b4'].forEach(id => {
+            ['rq-bat-b1', 'rq-bat-b2', 'rq-bat-b3', 'rq-bat-b4'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) el.setAttribute('fill', fill);
             });
@@ -3103,38 +3070,14 @@
 
         function rqPlay8BitBeep(type) {
             if (!rqSoundOn || isGlobalMuted) return;
-            try {
-                if (!sharedAudioCtx) {
-                    const Ctx = window.AudioContext || window.webkitAudioContext;
-                    sharedAudioCtx = new Ctx();
-                }
-                if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
-                const osc = sharedAudioCtx.createOscillator();
-                const gain = sharedAudioCtx.createGain();
-                const now = sharedAudioCtx.currentTime;
-                osc.type = 'square';
-
-                if (type === 'compliment') {
-                    osc.frequency.setValueAtTime(587.33, now);
-                    osc.frequency.setValueAtTime(880, now + 0.07);
-                    osc.frequency.setValueAtTime(1174.66, now + 0.14);
-                    gain.gain.setValueAtTime(0.04, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-                    osc.connect(gain);
-                    gain.connect(sharedAudioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.25);
-                } else {
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.setValueAtTime(659.25, now + 0.06);
-                    gain.gain.setValueAtTime(0.035, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-                    osc.connect(gain);
-                    gain.connect(sharedAudioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.15);
-                }
-            } catch (e) {}
+            if (type === 'compliment') {
+                playSingleTone(587.33, 0.08, 'square', 0.03);
+                setTimeout(() => playSingleTone(880, 0.08, 'square', 0.03), 70);
+                setTimeout(() => playSingleTone(1174.66, 0.1, 'square', 0.03), 140);
+            } else {
+                playSingleTone(523.25, 0.07, 'square', 0.03);
+                setTimeout(() => playSingleTone(659.25, 0.08, 'square', 0.03), 60);
+            }
         }
 
         function rqSetEmotion(emotionName) {
@@ -3169,7 +3112,7 @@
 
             rqEls.eyelidTopL.style.transition = 'y 0.09s ease-in';
             rqEls.eyelidTopR.style.transition = 'y 0.09s ease-in';
-            rqEls.eyelidTopL.setAttribute('y', 161);
+            rqEls.eyelidTopL.setAttribute('y', 160);
             rqEls.eyelidTopR.setAttribute('y', 158);
 
             setTimeout(() => {
@@ -3187,6 +3130,7 @@
         }
 
         function rqRenderStatPips() {
+            if (!rqEls.pipsGlamour) return;
             rqEls.pipsGlamour.innerHTML = Array.from({ length: 5 }, (_, i) =>
                 `<span class="rq-pip-heart ${i < rqStats.glamour ? '' : 'empty'}">♥</span>`
             ).join('');
@@ -3201,6 +3145,7 @@
         }
 
         function rqSpawnBonusPopup(text) {
+            if (!rqEls.levelPanel) return;
             const pop = document.createElement('div');
             pop.className = 'rq-bonus-popup';
             pop.textContent = text;
@@ -3230,7 +3175,6 @@
                     </g>
                 `;
                 setTimeout(() => { if (rqEls.propsLayer) rqEls.propsLayer.innerHTML = ''; }, 1600);
-
             } else if (category === 'brush') {
                 rqEls.propsLayer.innerHTML = `
                     <g class="rq-anim-hairbrush">
@@ -3248,7 +3192,6 @@
                     </g>
                 `;
                 setTimeout(() => { if (rqEls.propsLayer) rqEls.propsLayer.innerHTML = ''; }, 1700);
-
             } else if (category === 'feed') {
                 rqEls.propsLayer.innerHTML = `
                     <g class="rq-anim-treats">
@@ -3285,11 +3228,13 @@
 
         function rqTriggerAction(category) {
             const entry = rqPickLine(category);
-            rqEls.line.style.opacity = '0.2';
-            setTimeout(() => {
-                rqEls.line.textContent = entry.text;
-                rqEls.line.style.opacity = '1';
-            }, 100);
+            if (rqEls.line) {
+                rqEls.line.style.opacity = '0.2';
+                setTimeout(() => {
+                    rqEls.line.textContent = entry.text;
+                    rqEls.line.style.opacity = '1';
+                }, 100);
+            }
 
             rqSetEmotion(entry.emotion);
             rqLaunchActionPropAnimation(category);
@@ -3305,8 +3250,8 @@
                 const bonus = rqComplimentStreak % 3 === 0 ? 5 : 2;
                 rqExpPoints = Math.min(rqMaxExp, rqExpPoints + bonus);
                 const pct = Math.round((rqExpPoints / rqMaxExp) * 100);
-                rqEls.expBarFill.style.width = `${pct}%`;
-                rqEls.expText.textContent = `EXP ${rqExpPoints}/${rqMaxExp}`;
+                if (rqEls.expBarFill) rqEls.expBarFill.style.width = `${pct}%`;
+                if (rqEls.expText) rqEls.expText.textContent = `EXP ${rqExpPoints}/${rqMaxExp}`;
                 rqSpawnBonusPopup(`+${bonus} ♥`);
             }
 
@@ -3318,20 +3263,17 @@
         }
 
         function rqUpdateClock() {
+            const clockEl = document.getElementById('rq-hud-clock');
+            if (!clockEl) return;
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
-            const clockEl = document.getElementById('rq-hud-clock');
-            if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+            clockEl.textContent = `${hh}:${mm}`;
         }
 
         rqUpdateClock();
         setInterval(rqUpdateClock, 15000);
         setInterval(rqTriggerBlink, 4200);
-
-        window.addEventListener('load', () => {
-            initScratchCard();
-        });
     </script>
 </body>
 </html>
