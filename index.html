@@ -293,13 +293,6 @@
         }
         .page-animate { animation: pageFlipIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-        @keyframes stampSlam {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(2.4) rotate(-25deg); }
-            70% { opacity: 1; transform: translate(-50%, -50%) scale(0.92) rotate(-12deg); }
-            100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-14deg); }
-        }
-        .coupon-stamp { animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
         .cam-filter-normal { filter: none; }
         .cam-filter-pink { filter: contrast(1.08) saturate(1.25) sepia(0.18) hue-rotate(-18deg) brightness(1.05); }
         .cam-filter-retro { filter: contrast(1.18) saturate(0.85) sepia(0.32) brightness(1.02); }
@@ -323,13 +316,6 @@
                 linear-gradient(135deg, #1e0b44 0%, #3b0764 50%, #2e1065 100%);
         }
         .support-glass-sheet { background: rgba(255, 255, 255, 0.64); backdrop-filter: blur(12px) saturate(1.25); -webkit-backdrop-filter: blur(12px) saturate(1.25); }
-
-        .cassette-theme-coupons {
-            background:
-                linear-gradient(90deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
-                linear-gradient(135deg, #bae6fd 0%, #fce7f3 55%, #e0f2fe 100%);
-            background-size: 24px 24px, 100% 100%;
-        }
 
         /* ==========================================================================
            TWITTER / X БЛОГ ПРИВІТАНЬ (ВКЛАДКА 1)
@@ -1096,7 +1082,6 @@
             <nav class="flex flex-wrap gap-2 px-3 relative z-10">
                 <button id="tab-facts" onclick="switchNotebookTab('facts')" class="cursor-pointer bg-white text-pink-600 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white shadow-sm transition transform -translate-y-0.5">💬 Блог привітань</button>
                 <button id="tab-oracle" onclick="switchNotebookTab('oracle')" class="cursor-pointer bg-pink-200/90 hover:bg-pink-100 text-pink-800 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white/70 transition">🔮 Оракул на рік</button>
-                <button id="tab-coupons" onclick="switchNotebookTab('coupons')" class="cursor-pointer bg-pink-200/90 hover:bg-pink-100 text-pink-800 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-t-2xl border-t-4 border-x-4 border-white/70 transition">🎟️ Купони бажань</button>
             </nav>
 
             <div class="notebook-paper rounded-3xl p-5 sm:p-7 die-cut relative min-h-[500px]">
@@ -1191,57 +1176,6 @@
                             </section>
                         </div>
                     </div>
-
-                    <!-- ВКЛАДКА 3: КУПОНИ БАЖАНЬ -->
-                    <div id="panel-coupons" class="hidden space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 bg-pink-100/90 border border-pink-200 rounded-2xl p-3">
-                            <p class="text-xs font-extrabold text-pink-900">🎟️ Натисни на купон, щоб активувати його (поставити штамп)!</p>
-                            <button onclick="addNewCoupon()" class="cursor-pointer bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl shadow active:scale-95 transition">+ Додати купон</button>
-                        </div>
-                        <div class="cassette-theme-coupons rounded-2xl p-3.5 border-2 border-white shadow-md">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="font-pixel text-[8px] text-sky-900 bg-white/85 px-2 py-0.5 rounded">🍓 STRAWBERRY SKY C90</span>
-                                <span id="status-coupons" class="text-[11px] font-extrabold text-sky-900 bg-white/90 px-2 py-0.5 rounded-full">⏸ На паузі</span>
-                            </div>
-                            <div class="bg-white/95 border border-sky-300 rounded-xl p-2.5 flex items-center justify-between gap-3">
-                                <div id="reel-coupons-l" class="w-9 h-9 rounded-full bg-sky-100 border-2 border-sky-400 flex items-center justify-center shrink-0"><div class="w-3 h-3 rounded-full bg-sky-500"></div></div>
-                                <div class="flex-1 min-w-0">
-                                    <div id="title-coupons" class="font-hand text-lg font-bold text-sky-800 truncate">🍓 Sweet VIP Pass (coupons.mp3)</div>
-                                    <input id="prog-coupons" type="range" min="0" max="100" value="0" oninput="seekSectionAudio('coupons', this.value)" class="w-full accent-sky-500 cursor-pointer h-1 bg-sky-200 rounded">
-                                </div>
-                                <div id="reel-coupons-r" class="w-9 h-9 rounded-full bg-sky-100 border-2 border-sky-400 flex items-center justify-center shrink-0"><div class="w-3 h-3 rounded-full bg-sky-500"></div></div>
-                            </div>
-                            <div class="flex items-center gap-2 mt-2">
-                                <button id="btn-play-coupons" onclick="toggleSectionCassette('coupons')" class="flex-1 cursor-pointer bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs py-1.5 px-3 rounded-xl shadow active:scale-95 transition">▶ Увімкнути затишний вайб</button>
-                                <label for="upload-coupons" class="cursor-pointer bg-white/90 hover:bg-white text-sky-800 font-extrabold text-[11px] py-1.5 px-2.5 rounded-xl border border-dashed border-sky-400 transition">📼 Свій MP3</label>
-                                <input id="upload-coupons" type="file" accept="audio/*" class="hidden" onchange="uploadSectionAudio('coupons', event)">
-                            </div>
-                            <audio id="audio-coupons" src="coupons.mp3" preload="metadata" class="hidden"></audio>
-                        </div>
-
-                        <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-pink-100 to-rose-50 border-2 border-dashed border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
-                                <div class="flex justify-between items-center mb-1"><span class="font-pixel text-[8px] text-pink-600">COUPON #01</span><span class="text-lg">☕</span></div>
-                                <h3 class="editable-text font-extrabold text-sm text-pink-900">Кава / матча + десерт</h3>
-                                <p class="editable-text text-xs text-pink-800/80 mt-1">Повністю за мій рахунок у будь-який день, коли захочеш солоденького.</p>
-                            </div>
-                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-purple-100 to-pink-50 border-2 border-dashed border-purple-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
-                                <div class="flex justify-between items-center mb-1"><span class="font-pixel text-[8px] text-purple-600">COUPON #02</span><span class="text-lg">🚕</span></div>
-                                <h3 class="editable-text font-extrabold text-sm text-purple-900">Будь-яка авантюра</h3>
-                                <p class="editable-text text-xs text-purple-800/80 mt-1">Я погоджуюся на твою ідею без зайвих питань (навіть якщо це фотосесія о 7 ранку).</p>
-                            </div>
-                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-amber-100 to-pink-50 border-2 border-dashed border-amber-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
-                                <div class="flex justify-between items-center mb-1"><span class="font-pixel text-[8px] text-amber-600">COUPON #03</span><span class="text-lg">📸</span></div>
-                                <h3 class="editable-text font-extrabold text-sm text-amber-900">Особистий фотограф</h3>
-                                <p class="editable-text text-xs text-amber-800/80 mt-1">100 кадрів з різних ракурсів, поки не вийде той самий ідеальний для аватарки.</p>
-                            </div>
-                            <div onclick="toggleCouponStamp(this)" class="coupon-item cursor-pointer relative bg-gradient-to-r from-sky-100 to-purple-50 border-2 border-dashed border-sky-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden">
-                                <div class="flex justify-between items-center mb-1"><span class="font-pixel text-[8px] text-sky-600">COUPON #04</span><span class="text-lg">🍿</span></div>
-                                <h3 class="editable-text font-extrabold text-sm text-sky-900">Кіновечір + смаколики</h3>
-                                <p class="editable-text text-xs text-sky-800/80 mt-1">Ти обираєш фільм або серіал, я приношу улюблені снеки та плед.</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1271,12 +1205,10 @@
         const introAudioEl = document.getElementById('intro-audio-player');
         let isGlobalMuted = false;
         let isIntroPlaying = false;
-        let activeSectionCassette = null;
         let chiptuneTimer = null;
         let chiptuneStep = 0;
         const fallbackMelodies = {
-            intro: [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 261.63, 261.63, 293.66, 261.63, 392.00, 349.23],
-            coupons: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63]
+            intro: [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 261.63, 261.63, 293.66, 261.63, 392.00, 349.23]
         };
 
         let isWarningWlmOpen = false;
@@ -1314,7 +1246,6 @@
             }, 180);
         }
         function startIntroMusic() {
-            stopAllSectionCassettes();
             stopFallbackChiptune();
             isIntroPlaying = true;
             introAudioEl.muted = isGlobalMuted;
@@ -1326,10 +1257,6 @@
         function toggleGlobalMute() {
             isGlobalMuted = !isGlobalMuted;
             introAudioEl.muted = isGlobalMuted;
-            ['coupons'].forEach(sec => {
-                const el = document.getElementById(`audio-${sec}`);
-                if (el) el.muted = isGlobalMuted;
-            });
             document.getElementById('icon-sound-on').classList.toggle('hidden', isGlobalMuted);
             document.getElementById('icon-sound-off').classList.toggle('hidden', !isGlobalMuted);
         }
@@ -1363,75 +1290,6 @@
         function stopFallbackChiptune() {
             if (chiptuneTimer) { clearInterval(chiptuneTimer); chiptuneTimer = null; }
         }
-        function setSectionCassetteVisuals(sec, playing) {
-            const reelL = document.getElementById(`reel-${sec}-l`);
-            const reelR = document.getElementById(`reel-${sec}-r`);
-            const statusEl = document.getElementById(`status-${sec}`);
-            const btnEl = document.getElementById(`btn-play-${sec}`);
-            if (!reelL || !reelR || !statusEl || !btnEl) return;
-            const defaultLabels = { coupons: '▶ Увімкнути затишний вайб' };
-            reelL.classList.toggle('reel-spinning', playing);
-            reelR.classList.toggle('reel-spinning', playing);
-            statusEl.textContent = playing ? '🎶 Грає касета' : '⏸ На паузі';
-            btnEl.textContent = playing ? '⏸ Зупинити касету' : defaultLabels[sec];
-        }
-        function stopAllSectionCassettes() {
-            stopFallbackChiptune();
-            ['coupons'].forEach(sec => {
-                const el = document.getElementById(`audio-${sec}`);
-                if (el) el.pause();
-                setSectionCassetteVisuals(sec, false);
-            });
-            activeSectionCassette = null;
-        }
-        function toggleSectionCassette(sec) {
-            const audioEl = document.getElementById(`audio-${sec}`);
-            if (!audioEl) return;
-            if (activeSectionCassette === sec && (!audioEl.paused || chiptuneTimer)) {
-                stopAllSectionCassettes();
-                return;
-            }
-            if (isIntroPlaying && !introAudioEl.paused) introAudioEl.pause();
-            stopAllSectionCassettes();
-            activeSectionCassette = sec;
-            audioEl.muted = isGlobalMuted;
-            setSectionCassetteVisuals(sec, true);
-            const waveMap = { coupons: 'triangle' };
-            const playPromise = audioEl.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(() => startFallbackChiptune(fallbackMelodies[sec], waveMap[sec], 300, sec));
-            }
-        }
-        function uploadSectionAudio(sec, event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const audioEl = document.getElementById(`audio-${sec}`);
-            const titleEl = document.getElementById(`title-${sec}`);
-            if (!audioEl || !titleEl) return;
-            audioEl.src = URL.createObjectURL(file);
-            titleEl.textContent = `🎵 ${file.name}`;
-            stopAllSectionCassettes();
-            toggleSectionCassette(sec);
-        }
-        function seekSectionAudio(sec, percent) {
-            const audioEl = document.getElementById(`audio-${sec}`);
-            if (audioEl && audioEl.duration) {
-                audioEl.currentTime = (percent / 100) * audioEl.duration;
-            }
-        }
-        ['coupons'].forEach(sec => {
-            const audioEl = document.getElementById(`audio-${sec}`);
-            const progEl = document.getElementById(`prog-${sec}`);
-            if (!audioEl || !progEl) return;
-            audioEl.addEventListener('timeupdate', () => {
-                if (audioEl.duration) progEl.value = (audioEl.currentTime / audioEl.duration) * 100;
-            });
-            audioEl.addEventListener('ended', () => {
-                setSectionCassetteVisuals(sec, false);
-                progEl.value = 0;
-                activeSectionCassette = null;
-            });
-        });
 
         /* 3. «ЕКСТРЕНИЙ ДОФАМІН» */
         const DOPAMINE_EMOJIS = ['💖', '✨', '🎀', '🌸', '👑', '🍓', '🥂', '🪷'];
@@ -1580,8 +1438,7 @@
 
         /* 6. ВКЛАДКИ БЛОКНОТА */
         function switchNotebookTab(tabName) {
-            if (activeSectionCassette && activeSectionCassette !== tabName) stopAllSectionCassettes();
-            ['facts', 'oracle', 'coupons'].forEach(t => {
+            ['facts', 'oracle'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 const panel = document.getElementById(`panel-${t}`);
                 if (t === tabName) {
@@ -2107,27 +1964,6 @@
         if (tarotResetBtn) tarotResetBtn.addEventListener("click", tarotResetGame);
         if (tarotDeckStack) tarotDeckStack.addEventListener("click", () => { if (tarotDrawn.length < 3) tarotDrawCard(); else tarotShuffleAndReset(); });
         tarotShuffleArr(tarotDeck); tarotUpdateButtons();
-
-        /* 9. КУПОНИ */
-        function toggleCouponStamp(couponEl) {
-            const existingStamp = couponEl.querySelector('.coupon-stamp');
-            if (existingStamp) existingStamp.remove();
-            else {
-                const stamp = document.createElement('div');
-                stamp.className = 'coupon-stamp pointer-events-none absolute top-1/2 left-1/2 border-4 border-pink-600 text-pink-600 bg-white/90 font-pixel text-[10px] px-2.5 py-1 rounded-lg shadow-md whitespace-nowrap';
-                stamp.textContent = 'ВИКОРИСТАНО 💖';
-                couponEl.appendChild(stamp);
-            }
-        }
-        let couponCount = 4;
-        function addNewCoupon() {
-            couponCount++;
-            const div = document.createElement('div');
-            div.setAttribute('onclick', 'toggleCouponStamp(this)');
-            div.className = 'coupon-item cursor-pointer relative bg-gradient-to-r from-pink-100 to-purple-50 border-2 border-dashed border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow transition overflow-hidden page-animate';
-            div.innerHTML = `<div class="flex justify-between items-center mb-1"><span class="font-pixel text-[8px] text-pink-600">COUPON #${String(couponCount).padStart(2, '0')}</span><span class="text-lg">🎁</span></div><h3 class="editable-text font-extrabold text-sm text-pink-900">Твоє особливе бажання</h3><p class="editable-text text-xs text-pink-800/80 mt-1">Купон на виконання будь-якої твоєї забаганки!</p>`;
-            document.getElementById('coupons-grid').appendChild(div);
-        }
 
         /* 10. IPHONE PASSCODE (151208) */
         const SECRET_BIRTHDAY_CODE = '151208';
