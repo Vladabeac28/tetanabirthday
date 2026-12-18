@@ -317,16 +317,9 @@
         }
         .support-glass-sheet { background: rgba(255, 255, 255, 0.64); backdrop-filter: blur(12px) saturate(1.25); -webkit-backdrop-filter: blur(12px) saturate(1.25); }
 
-        /* ==========================================================================
-           TWITTER / X БЛОГ ПРИВІТАНЬ (ВКЛАДКА 1)
-           ========================================================================== */
-        .avatar-zoom-wrap {
-            position: relative;
-            z-index: 1;
-        }
-        .avatar-zoom-wrap:hover {
-            z-index: 50;
-        }
+        /* TWITTER / X БЛОГ ПРИВІТАНЬ (ВКЛАДКА 1) */
+        .avatar-zoom-wrap { position: relative; z-index: 1; }
+        .avatar-zoom-wrap:hover { z-index: 50; }
         .avatar-zoom-preview {
             position: absolute;
             top: 50%;
@@ -347,47 +340,19 @@
             justify-content: center;
             padding: 4px;
         }
-        .avatar-zoom-wrap:hover .avatar-zoom-preview {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-        .tg-sticker {
-            filter: drop-shadow(0 4px 8px rgba(157, 23, 77, 0.18));
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            user-select: none;
-        }
-        .tg-sticker:hover {
-            transform: scale(1.12) rotate(-4deg);
-        }
-        @keyframes heartPop {
-            0% { transform: scale(1); }
-            45% { transform: scale(1.38); }
-            100% { transform: scale(1); }
-        }
-        .heart-pop {
-            animation: heartPop 0.28s ease-out;
-        }
+        .avatar-zoom-wrap:hover .avatar-zoom-preview { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .tg-sticker { filter: drop-shadow(0 4px 8px rgba(157, 23, 77, 0.18)); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); user-select: none; }
+        .tg-sticker:hover { transform: scale(1.12) rotate(-4deg); }
+        @keyframes heartPop { 0% { transform: scale(1); } 45% { transform: scale(1.38); } 100% { transform: scale(1); } }
+        .heart-pop { animation: heartPop 0.28s ease-out; }
 
         /* МОДАЛЬНЕ ВІКНО ЗБІЛЬШЕНОЇ АВАТАРКИ ЗІ СТРІЛОЧКАМИ */
-        #avatar-modal {
-            background: rgba(92, 36, 60, 0.72);
-            backdrop-filter: blur(8px);
-            transition: opacity 0.22s ease, visibility 0.22s ease;
-        }
-        #avatar-modal.hidden {
-            display: none;
-        }
-        @keyframes avatarModalPop {
-            0% { opacity: 0; transform: scale(0.86) translateY(8px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .avatar-modal-card {
-            animation: avatarModalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        #avatar-modal { background: rgba(92, 36, 60, 0.72); backdrop-filter: blur(8px); transition: opacity 0.22s ease, visibility 0.22s ease; }
+        #avatar-modal.hidden { display: none; }
+        @keyframes avatarModalPop { 0% { opacity: 0; transform: scale(0.86) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        .avatar-modal-card { animation: avatarModalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-        /* ==========================================================================
-           ІНТЕГРОВАНИЙ «ТАРО РАЙДЕРА-ВЕЙТА • SCROLL DIVE EDITION» (SCOPED)
-           ========================================================================== */
+        /* ІНТЕГРОВАНИЙ «ТАРО РАЙДЕРА-ВЕЙТА • SCROLL DIVE EDITION» */
         .tarot-scroll-wrap {
             --t-bg-orange: #ff6b1a;
             --t-neon-lime: #e5ff4a;
@@ -614,14 +579,8 @@
 
             <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-pink-50 border-2 border-pink-200 flex items-center justify-center">
                 <img id="avatar-modal-img" src="" alt="Збільшене фото профілю" class="w-full h-full object-cover transition-opacity duration-200">
-
-                <!-- Стрілочка Вліво -->
                 <button id="avatar-prev-btn" type="button" onclick="stepAvatarModal(-1, event)" aria-label="Попереднє фото" class="hidden cursor-pointer absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-pink-700 font-black text-xl shadow-md border border-pink-200 flex items-center justify-center active:scale-90 transition">‹</button>
-
-                <!-- Стрілочка Вправо -->
                 <button id="avatar-next-btn" type="button" onclick="stepAvatarModal(1, event)" aria-label="Наступне фото" class="hidden cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-pink-700 font-black text-xl shadow-md border border-pink-200 flex items-center justify-center active:scale-90 transition">›</button>
-
-                <!-- Індикатор 1 / 2 -->
                 <span id="avatar-modal-counter" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/60 text-white font-pixel text-[8px] px-2.5 py-1 rounded-full">1 / 2</span>
             </div>
 
@@ -673,7 +632,7 @@
     </header>
 
     <main class="max-w-6xl mx-auto space-y-6 relative z-10">
-        <!-- РЯД 1: ДВА ФОТО (БЕЗ ПРОПОЗИЦІЇ ЗАМІНИ ПРИ НАВЕДЕННІ) -->
+        <!-- РЯД 1: ДВА ФОТО -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             <div class="bg-gradient-to-br from-sky-200 via-blue-100 to-pink-200 rounded-3xl p-4 sm:p-5 die-cut relative flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2.5">
@@ -729,7 +688,7 @@
                     </div>
                 </div>
 
-                <!-- МІНІГРА «РАКЕЛЬ» З ОНОВЛЕНОЮ ЗОВНІШНІСТЮ -->
+                <!-- МІНІГРА «РАКЕЛЬ» -->
                 <article class="rq-pet-screen" aria-label="Віртуальний улюбленець Ракель">
                     <div class="rq-hud-header">
                         <div class="rq-hud-meta">DATE<br>15/12</div>
@@ -829,7 +788,7 @@
                             </div>
                         </aside>
 
-                        <!-- ОНОВЛЕНА ВЕКТОРНА РАКЕЛЬ (КАШТАНОВЕ ВОЛОССЯ, БЕЗ ФІОЛЕТОВОГО ФОНУ) -->
+                        <!-- ВЕКТОРНА РАКЕЛЬ -->
                         <div class="rq-stage-wrap">
                             <div class="rq-frame">
                                 <svg id="rq-character-svg" viewBox="170 42 380 438" xmlns="http://www.w3.org/2000/svg">
@@ -1097,20 +1056,8 @@
 
                 <div class="sm:pl-5">
                     <!-- ВКЛАДКА 1: TWITTER / X БЛОГ ПРИВІТАНЬ -->
-                    <!--
-                        ЯК ПІДСТАВИТИ РЕАЛЬНІ ДАНІ:
-                        У <script> нижче знайди масив `BIRTHDAY_TWEETS` — там зручно міняти:
-                        - name: ім'я подруги (жирним)
-                        - handle: @нікнейм
-                        - time: час публікації
-                        - avatar: файл аватарки (наприклад, 'ava_anna.jpg')
-                        - text: точний текст привітання
-                        - photo: (необов'язково) файл фото, напр. 'tweet_photo1.jpg'
-                        - sticker: (необов'язково) об'єкт { src: 'sticker1.webp', alt: 'Стікер', emoji: '🎀' } для Telegram-стікера
-                    -->
                     <div id="panel-facts" class="page-animate">
                         <div class="max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl border-2 border-pink-200 shadow-lg overflow-visible">
-                            <!-- Хедер стрічки у стилі Twitter / X -->
                             <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-pink-50 via-white to-purple-50 border-b border-pink-200 rounded-t-3xl flex flex-wrap items-center justify-between gap-2">
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2">
@@ -1125,8 +1072,6 @@
                                 </div>
                                 <span class="shrink-0 bg-pink-500 text-white font-pixel text-[7px] sm:text-[8px] px-2.5 py-1.5 rounded-full shadow-xs">LIVE FEED</span>
                             </div>
-
-                            <!-- Контейнер для ланцюжка твітів (рендериться з JS масиву BIRTHDAY_TWEETS) -->
                             <div id="twitter-feed-list" class="divide-y divide-pink-100/70"></div>
                         </div>
                     </div>
@@ -1181,9 +1126,33 @@
         </section>
     </main>
 
+    <!-- СТОРІНКА ТЕХНІЧНОЇ ПІДТРИМКИ (ФУЛ ХАУС ПАДРУЖОК) -->
+    <div id="tech-support-page" class="hidden fixed inset-0 z-50 purple-y2k-overlay overflow-y-auto flex items-center justify-center p-4 sm:p-6">
+        <img src="bg_swirls.jpg" onerror="this.style.display='none'" alt="" class="fixed inset-0 w-full h-full object-cover pointer-events-none select-none opacity-90 z-0">
+        <div class="relative z-10 w-full max-w-2xl win95-window rounded-2xl overflow-hidden shadow-2xl my-auto">
+            <div class="bg-gradient-to-r from-purple-700 via-fuchsia-600 to-purple-500 px-4 py-2.5 flex items-center justify-between text-white">
+                <span class="font-pixel text-[9px] sm:text-[10px] tracking-tight">SUPPORT_VIP_2008.EXE</span>
+                <button onclick="closeTechSupportPage()" aria-label="Закрити" class="cursor-pointer bg-purple-100 text-purple-900 font-black text-xs w-6 h-6 flex items-center justify-center rounded border border-white">×</button>
+            </div>
+            <div class="support-glass-sheet p-5 sm:p-8 flex flex-col items-center gap-6">
+                <div class="w-full max-w-md bg-white/95 rounded-2xl p-3 sm:p-4 die-cut shadow-xl">
+                    <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-purple-50 border-2 border-purple-200">
+                        <img id="support-photo-img" src="photo3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x450/F3E8FF/6B21A8?text=Закинь+photo3.jpg+на+GitHub+💜';" alt="Фул хаус падружок" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <p class="font-hand text-2xl sm:text-4xl font-bold text-center text-purple-950 leading-snug max-w-xl drop-shadow-sm">
+                    Ти зібрала фул хаус своїх падружок, напиши їм завжди коли треба буде підтримка або смішинка
+                </p>
+                <button onclick="closeTechSupportPage()" class="win95-btn cursor-pointer px-6 py-2.5 rounded-xl text-sm font-extrabold text-purple-950 hover:bg-purple-100 active:scale-95 transition">
+                    ← Повернутися назад
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         /* 1. СЛІД КУРСОРА */
-        const sparkleIcons = ['✨', '💖', '🌸', '🎀', '⭐'];
+        const sparkleIcons = ['✨', '💖', '🎀', '🌸', '⭐'];
         let lastSparkleTime = 0;
         document.addEventListener('mousemove', (e) => {
             const now = Date.now();
@@ -1455,7 +1424,7 @@
             });
         }
 
-        /* 7. TWITTER / X БЛОГ ПРИВІТАНЬ (ДАНІ ТА РЕНДЕР) */
+        /* 7. TWITTER / X БЛОГ ПРИВІТАНЬ */
         const BIRTHDAY_TWEETS = [
             {
                 id: 1,
@@ -1633,12 +1602,10 @@
 
                 return `
                     <article class="flex gap-3 sm:gap-3.5 px-4 sm:px-5 pt-4 pb-3 hover:bg-pink-50/40 transition-colors">
-                        <!-- Ліва колонка: аватарка + назва файлу + вертикальна лінія треду -->
                         <div class="flex flex-col items-center shrink-0">
                             <div onclick="openAvatarModal(${t.id})" class="avatar-zoom-wrap w-11 h-11 sm:w-12 sm:h-12 cursor-pointer" title="Натисни, щоб збільшити${t.avatar2 ? ' (є 2 фото)' : ''}">
                                 <img src="${t.avatar}" onerror="this.onerror=null;this.src='${t.avatarFallback}';" alt="${t.handle}" class="w-full h-full rounded-full object-cover border-2 border-pink-300 shadow-xs bg-pink-50">
                                 ${doubleBadge}
-                                <!-- Збільшене квадратне фото при наведенні -->
                                 <div class="avatar-zoom-preview">
                                     <img src="${t.avatar}" onerror="this.onerror=null;this.src='${t.avatarFallback}';" alt="${t.handle} (збільшено)" class="w-full h-full object-contain rounded-[12px]">
                                 </div>
@@ -1647,7 +1614,6 @@
                             ${isLast ? '' : '<div class="w-0.5 flex-1 bg-pink-300/90 mt-1.5 rounded-full min-h-[24px]"></div>'}
                         </div>
 
-                        <!-- Права колонка: чорний нік, текст, фото, стікер, кнопки -->
                         <div class="flex-1 min-w-0 pb-1">
                             <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                                 <span class="font-bold text-sm sm:text-[15px] text-[#0f1419]">${t.handle}</span>
@@ -1660,7 +1626,6 @@
                             ${photoHtml}
                             ${stickerHtml}
 
-                            <!-- Нижня панель дій у стилі Twitter -->
                             <div class="mt-2.5 flex items-center gap-6 text-xs font-bold text-pink-400 select-none">
                                 <span class="inline-flex items-center gap-1.5 hover:text-sky-500 transition cursor-default" title="Відповіді">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
@@ -1703,7 +1668,7 @@
             if (countSpan) countSpan.textContent = tweet.likes;
         }
 
-        /* 8. ТАРО РАЙДЕРА-ВЕЙТА (SCROLL DIVE EDITION) */
+        /* 8. ТАРО РАЙДЕРА-ВЕЙТА */
         const TAROT_SHEET_FILES = {
             major: { src: "major.png", cols: 7, rows: 3 },
             wands: { src: "wands.png", cols: 7, rows: 2 },
@@ -1823,7 +1788,6 @@
                 return;
             }
 
-            // Резервна стильна Y2K-карта, якщо спрайт-лист ще не завантажено
             const bg = card.isMajor ? "#ffe4ec" : "#fffdf5";
             const accent = card.isMajor ? "#ff1f7a" : card.suit.color;
             ctx.fillStyle = bg;
