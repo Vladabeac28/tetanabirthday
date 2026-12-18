@@ -1716,54 +1716,145 @@
         function tarotShuffleAndReset() { tarotResetGame(); tarotShuffleDeck(); }
         function tarotRenderCard(canvas, card) {
             const ctx = canvas.getContext("2d");
-            const CARD_W = 64, CARD_H = 112;
-            canvas.width = CARD_W; canvas.height = CARD_H;
-            ctx.imageSmoothingEnabled = false;
-            const sheet = tarotLoadedSheets[card.sheetKey];
-            const cfg = TAROT_SHEET_FILES[card.sheetKey];
-            if (sheet && cfg) {
-                const cellW = sheet.width / cfg.cols, cellH = sheet.height / cfg.rows;
-                const col = card.sheetIdx % cfg.cols;
-                const row = Math.min(Math.floor(card.sheetIdx / cfg.cols), cfg.rows - 1);
-                const sx = col * cellW + cellW * 0.05, sy = row * cellH + cellH * 0.03;
-                const sw = cellW * 0.90, sh = cellH * 0.82;
-                const scale = Math.max(CARD_W / sw, CARD_H / sh);
-                const dw = Math.round(sw * scale), dh = Math.round(sh * scale);
-                ctx.drawImage(sheet, sx, sy, sw, sh, Math.round((CARD_W - dw) / 2), Math.round((CARD_H - dh) / 2), dw, dh);
+            const w = canvas.width = 240;
+            const h = canvas.height = 420;
+            const sheetCfg = TAROT_SHEET_FILES[card.sheetKey];
+            const sheetImg = tarotLoadedSheets[card.sheetKey];
+
+            if (sheetImg && sheetCfg) {
+                const sw = sheetImg.naturalWidth / sheetCfg.cols;
+                const sh = sheetImg.naturalHeight / sheetCfg.rows;
+                const col = card.sheetIdx % sheetCfg.cols;
+                const row = Math.floor(card.sheetIdx / sheetCfg.cols);
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(sheetImg, col * sw, row * sh, sw, sh, 0, 0, w, h);
                 return;
             }
-            ctx.fillStyle = card.isMajor ? "#e5ff4a" : card.suit.accent; ctx.fillRect(0, 0, CARD_W, CARD_H);
-            ctx.fillStyle = "#111111"; ctx.fillRect(3, 3, CARD_W - 6, CARD_H - 6);
-            ctx.fillStyle = card.isMajor ? "#ff1f7a" : card.suit.color; ctx.fillRect(6, 6, CARD_W - 12, CARD_H - 12);
-            ctx.fillStyle = "#e5ff4a"; ctx.fillRect(20, 36, 24, 40);
-            ctx.fillStyle = "#111111"; ctx.fillRect(25, 42, 14, 28);
+
+            // Резервна стильна Y2K-карта, якщо спрайт-лист ще не завантажено
+            const bg = card.isMajor ? "#ffe4ec" : "#fffdf5";
+            const accent = card.isMajor ? "#ff1f7a" : card.suit.color;
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = "#111111";
+            ctx.lineWidth = 8;
+            ctx.strokeRect(10, 10, w - 20, h - 20);
+
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(22, 22, w - 44, h - 44);
+
+            ctx.fillStyle = accent;
+            ctx.beginPath();
+            ctx.arc(w / 2, h / 2 - 20, 48, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#111111";
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            ctx.fillStyle = "#e5ff4a";
+            ctx.font = "bold 46px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(card.isMajor ? "★" : "✦", w / 2, h / 2 - 18);
+
+            ctx.fillStyle = "#111111";
+            ctx.font = "bold 18px sans-serif";
+            const words = card.name.split(" ");
+            let line = "", y = h - 92;
+            words.forEach((word) => {
+                const test = line ? `${line} ${word}` : word;
+                if (test.length > 14 && line) {
+                    ctx.fillText(line, w / 2, y);
+                    line = word;
+                    y += 24;
+                } else {
+                    line = test;
+                }
+            });
+            if (line) ctx.fillText(line, w / 2, y);
         }
+
         function tarotDrawCard() {
-            if (tarotDrawn.length >= 3 || tarotShuffling) return;
-            if (tarotDeck.length === 0) tarotDeck = tarotBuildDeck();
+            if (tarotShuffling || tarotDrawn.length >= 3 || tarotDeck.length === 0) return;
+            const slotIdx = tarotDrawn.length;
             const card = tarotDeck.pop();
-            const idx = tarotDrawn.length;
             tarotDrawn.push(card);
-            const slot = document.querySelector(`.tarot-slot[data-tarot-i="${idx}"]`);
-            if (!slot) return;
-            const box = slot.querySelector(".tarot-card-box");
-            const caption = slot.querySelector(".tarot-caption");
-            box.classList.remove("empty"); box.classList.add("revealed");
-            box.innerHTML = `<canvas class="tarot-pixel-card"></canvas>`;
-            tarotRenderCard(box.querySelector("canvas"), card);
-            caption.innerHTML = `<div class="tarot-card-name">${card.name}</div><div class="tarot-card-desc">${card.desc}</div>`;
-            requestAnimationFrame(() => caption.classList.add("visible"));
-            if (tarotStatusEl) tarotStatusEl.textContent = tarotDrawn.length < 3 ? `Відкрито карт: ${tarotDrawn.length} / 3` : "Готово! Лови свій прогноз нижче ↓";
+
+            const slot = document.querySelector(`.tarot-slot[data-tarot-i="${slotIdx}"]`);
+            if (slot) {
+                const box = slot.querySelector(".tarot-card-box");
+                const caption = slot.querySelector(".tarot-caption");
+                box.className = "tarot-card-box revealed";
+                box.innerHTML = "";
+                const canvas = document.createElement("canvas");
+                canvas.className = "tarot-pixel-card";
+                tarotRenderCard(canvas, card);
+                box.appendChild(canvas);
+
+                caption.innerHTML = `<div class="tarot-card-name">${card.name}</div><div class="tarot-card-desc">${card.desc}</div>`;
+                requestAnimationFrame(() => caption.classList.add("visible"));
+            }
+
+            if (tarotDrawn.length < 3) {
+                if (tarotStatusEl) tarotStatusEl.textContent = `Відкрито ${tarotDrawn.length} з 3. Тягни далі!`;
+            } else {
+                if (tarotStatusEl) tarotStatusEl.textContent = "Усі 3 карти відкрито! ✨";
+                tarotShowForecast();
+            }
             tarotUpdateButtons();
-            if (tarotDrawn.length === 3) setTimeout(tarotShowForecast, 400);
         }
-        function tarotShowForecast() {
-            const starts = ["Попереду на вас чекає драйвовий і світлий етап, коли події складаються точно на вашу користь!", "Найближчий час принесе заряд легкості, гарного настрою та приємних несподіваних поворотів.", "На горизонті з’являються круті можливості й новини, які подарують впевненість та натхнення."];
-            const middles = ["Ваші старання й щирість дадуть яскраві плоди, а впевненість допоможе легко рухатися до бажаного.", "Довіряйте своїм ідеям і серцю — попереду багато приємних моментів, підтримки та вдалих рішень.", "Усе складається гармонійно: навіть несподіванки цього періоду відкриють для вас нові, ще кращі шляхи."];
-            const ends = ["На вас чекає світлий результат, спокій і море приводів для усмішки!", "Зберігайте тепло у серці та рухайтеся вперед — попереду успіх і добрі подарунки долі!", "Цей час подарує вам радість, гармонію та нову енергію для здійснення найсміливіших мрій!"];
-            const rand = (list) => list[Math.floor(Math.random() * list.length)];
-            if (tarotForecastText) tarotForecastText.textContent = `${rand(starts)} ${rand(middles)} ${rand(ends)}`;
-            if (tarotForecastEl) { tarotForecastEl.classList.add("visible"); tarotForecastEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+
+        async function tarotShowForecast() {
+            if (!tarotForecastEl || !tarotForecastText) return;
+
+            tarotForecastText.textContent = "✨ Зірки складаються в єдиний візерунок... Читаємо твій розклад...";
+            tarotForecastEl.classList.add("visible");
+            tarotForecastEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+            const cardsSummary = tarotDrawn
+                .map((c, i) => `${i + 1}. ${c.name} (${c.desc})`)
+                .join("\n");
+
+            const systemPrompt = "Ти — тепла, стильна та мудра подруга-тарологиня на 18-річчі найкращої подруги. Пиши українською мовою, щиро, з легкою іскрою свята, без води й шаблонів. Дай цілісний, підбадьорливий і точний висновок (3–4 речення), який органічно пов'язує саме ці три випалі карти в одну історію про найближчий рік.";
+            const userQuery = `Ось 3 карти Таро Райдера-Вейта, які випали іменинниці:\n${cardsSummary}\n\nНапиши унікальний загальний прогноз, який поєднує значення цих трьох карт.`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const fallbackForecast = () => {
+                const names = tarotDrawn.map(c => c.name).join(", ");
+                return `Поєднання карт ${names} створює дуже світлий і цілісний сценарій! Перша карта задає свіжий імпульс, друга допомагає впевнено втілити задумане, а третя обіцяє теплий результат і море приводів для усмішки. Довіряй собі — цей рік точно зіграє на твою користь!`;
+            };
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                    if (text) {
+                        tarotForecastText.textContent = text;
+                        return;
+                    }
+                } catch (err) {
+                    if (attempt < 2) {
+                        await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+                    }
+                }
+            }
+
+            tarotForecastText.textContent = fallbackForecast();
         }
         function tarotResetGame() {
             tarotDrawn = []; tarotDeck = tarotBuildDeck(); tarotShuffleArr(tarotDeck);
@@ -2083,7 +2174,6 @@
         setInterval(rqTriggerBlink, 4200);
         window.addEventListener('load', () => {
             initScratchCard();
-            triggerSlowDopamine(false);
         });
     </script>
 </body>
